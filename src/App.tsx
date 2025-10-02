@@ -1,8 +1,19 @@
-import React from "react";
+import React, { useState } from "react";
 import Login from "./components/login";
+import Signup from "./components/signup";
 
 function App() {
-  return <Login />;
+  const [showLogin, setShowLogin] = useState(true);
+
+  return (
+    <>
+      {showLogin ? (
+        <Login onToggle={() => setShowLogin(false)} />
+      ) : (
+        <Signup onToggle={() => setShowLogin(true)} />
+      )}
+    </>
+  );
 }
 
 export default App;

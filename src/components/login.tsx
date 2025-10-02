@@ -4,7 +4,11 @@ interface LoginResponse {
   message: string;
 }
 
-const Login: React.FC = () => {
+interface LoginProps {
+  onToggle: () => void;
+}
+
+const Login: React.FC<LoginProps> = ({ onToggle }) => {
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [error, setError] = useState<string>("");
@@ -34,36 +38,55 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-100">
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white p-8 rounded-2xl shadow-md w-80"
-      >
-        <h2 className="text-xl font-bold mb-6 text-center">Login</h2>
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="w-full p-2 mb-4 border rounded-lg"
-          required
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="w-full p-2 mb-4 border rounded-lg"
-          required
-        />
-        {error && <p className="text-red-500 mb-4">{error}</p>}
-        <button
-          type="submit"
-          className="w-full bg-blue-500 text-white p-2 rounded-lg hover:bg-blue-600"
+    <div className="relative w-full h-screen bg-gradient-to-br from-blue-400 via-purple-500 to-pink-500 overflow-hidden">
+      
+      <div className="absolute top-[-50px] left-[-50px] w-96 h-96 bg-white/20 rounded-full filter blur-3xl animate-pulse"></div>
+      <div className="absolute bottom-[-50px] right-[-50px] w-96 h-96 bg-pink-300/20 rounded-full filter blur-3xl animate-pulse"></div>
+
+      
+      <div className="flex items-center justify-center min-h-screen relative z-10">
+        <form
+          onSubmit={handleSubmit}
+          className="backdrop-blur-md bg-white/20 p-10 rounded-3xl shadow-xl border border-white/30 w-96"
         >
-          Login
-        </button>
-      </form>
+          <h2 className="text-2xl font-bold mb-6 text-center text-white drop-shadow-lg">
+            Login
+          </h2>
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full p-3 mb-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-300"
+            required
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full p-3 mb-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-300"
+            required
+          />
+          {error && <p className="text-red-500 mb-4">{error}</p>}
+          <button
+            type="submit"
+            className="w-full bg-blue-500 text-white p-3 rounded-lg hover:bg-blue-600 transition-all"
+          >
+            Login
+          </button>
+          <p className="text-center mt-4 text-white">
+            Don't have an account?{" "}
+            <button
+              type="button"
+              className="text-yellow-300 underline hover:text-yellow-200"
+              onClick={onToggle}
+            >
+              Sign Up
+            </button>
+          </p>
+        </form>
+      </div>
     </div>
   );
 };
