@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-
-interface LoginResponse {
-  message: string;
-}
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../firebase";
+import { useNavigate } from "react-router-dom";
+import { Zap } from "lucide-react";
 
 interface LoginProps {
   onToggle: () => void;
@@ -12,28 +12,32 @@ const Login: React.FC<LoginProps> = ({ onToggle }) => {
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [error, setError] = useState<string>("");
+  const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
     try {
-      const response = await fetch("http://localhost:8000/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
-
-      if (!response.ok) {
-        const data = await response.json();
-        setError(data.detail || "Login failed");
-        return;
+      await signInWithEmailAndPassword(auth, email, password);
+      navigate("/dashboard");
+    } catch (error: any) {
+      switch (error.code) {
+        case "auth/user-not-found":
+          setError("No account found with this email");
+          break;
+        case "auth/wrong-password":
+          setError("Incorrect password");
+          break;
+        case "auth/invalid-credential":
+          setError("Incorrect email or password");
+          break;
+        case "auth/invalid-email":
+          setError("Invalid email address");
+          break;
+        default:
+          setError(error.message || "Login failed");
       }
-
-      const data: LoginResponse = await response.json();
-      alert(data.message);
-    } catch {
-      setError("Server error");
     }
   };
 
@@ -49,9 +53,20 @@ const Login: React.FC<LoginProps> = ({ onToggle }) => {
           onSubmit={handleSubmit}
           className="backdrop-blur-md bg-white/20 p-10 rounded-3xl shadow-xl border border-white/30 w-96"
         >
+          <div className="flex items-center justify-center gap-3 mb-2">
+            <div className="p-2 bg-gradient-to-br from-blue-400 to-cyan-400 rounded-lg">
+              <Zap size={28} className="text-white" />
+            </div>
+          </div>
           <h2 className="text-2xl font-bold mb-6 text-center text-white drop-shadow-lg">
             Login
           </h2>
+          <h1 className="text-5xl font-black text-center mb-1 bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
+            FitTrack
+          </h1>
+          <p className="text-center text-gray-300 text-sm mb-8">
+            Unleash Your Potential
+          </p>
           <input
             type="email"
             placeholder="Email"
