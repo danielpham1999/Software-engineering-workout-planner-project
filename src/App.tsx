@@ -1,18 +1,37 @@
-import React, { useState } from "react";
-import Login from "./components/login";
-import Signup from "./components/signup";
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import { useAuth } from './context/AuthContext';
+import AuthPage from './pages/AuthPage';
+import Dashboard from './pages/Dashboard';
+import ProtectedRoute from './components/ProtectedRoute';
 
-function App() {
-  const [showLogin, setShowLogin] = useState(true);
+function AppRoutes() {
+  const { currentUser, loading } = useAuth();
+
+  if (loading) return <div>Loading...</div>;
 
   return (
-    <>
-      {showLogin ? (
-        <Login onToggle={() => setShowLogin(false)} />
-      ) : (
-        <Signup onToggle={() => setShowLogin(true)} />
-      )}
-    </>
+    <Routes>
+      <Route path="/auth" element={<AuthPage />} />
+      <Route 
+        path="/dashboard" 
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        } 
+      />
+      {/* Redirect to auth if not logged in, dashboard if logged in */}
+      <Route path="/" element={currentUser ? <Navigate to="/dashboard" /> : <Navigate to="/auth" />} />
+    </Routes>
+  );
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <AppRoutes />
+    </AuthProvider>
   );
 }
 
