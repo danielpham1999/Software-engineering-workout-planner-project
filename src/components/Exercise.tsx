@@ -20,7 +20,7 @@ export default function Exercise({ name, onRequestDelete }:ExerciseProps) {
             <div className="flex items-center gap-2">
                 <p className="text-sm text-gray-300">Sets</p>
                 <select className="bg-white/10 border border-white/20 rounded-md px-2 py-1 text-sm text-white focus:ring-2 focus:ring-blue-500 outline-none">
-                    {[2, 3, 4, 5].map((n) => (
+                    {["--",2, 3, 4, 5].map((n) => (
                     <option key={n} value={n} className="bg-gray-800 text-white">
                     {n}
                     </option>
@@ -32,7 +32,7 @@ export default function Exercise({ name, onRequestDelete }:ExerciseProps) {
             <div className="flex items-center gap-2">
                 <p className="text-sm text-gray-300">Reps</p>
                 <select className="bg-white/10 border border-white/20 rounded-md px-2 py-1 text-sm text-white focus:ring-2 focus:ring-blue-500 outline-none">
-                    {[6, 8, 10, 12].map((n) => (
+                    {["--",6, 8, 10, 12].map((n) => (
                     <option key={n} value={n} className="bg-gray-800 text-white">
                     {n}
                     </option>

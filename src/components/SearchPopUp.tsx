@@ -5,10 +5,12 @@ interface SearchPopUpProps {
     show: boolean
     onClose: () => void
     onSelectExercise: (exercise: ExerciseData) => void;
+    onCreateExercise: () => void;
+    query: string;
+    setQuery: (value:string) => void
 }
 
-export default function SearchPopUp({ show, onClose, onSelectExercise}: SearchPopUpProps) {
-    const [query, setQuery] = useState("")
+export default function SearchPopUp({ show, onClose, onSelectExercise, onCreateExercise, query, setQuery}: SearchPopUpProps) {
     const [filterOpen, setFilterOpen] = useState(false)
     const [muscleGroup, setMuscleGroup] = useState("Muscle group")
     const [equipment, setEquipment] = useState("Machine")
@@ -112,7 +114,13 @@ export default function SearchPopUp({ show, onClose, onSelectExercise}: SearchPo
                 {showResult &&
                     <div className="max-h-72 overflow-y-auto space-y-2 scrollbar-thin scrollbar-thumb-white/20">
                         {filtered.length === 0 && (
-                            <p className="text-gray-400 text-center py-3">No exercises found</p>
+                          <div className="text-center py-3 space-y-3">
+                            <p className="text-gray-400">No exercises found</p>
+                            <button
+                                onClick={onCreateExercise}
+                                className="px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white"                        
+                            >Create</button>
+                          </div>
                         )}
                         {filtered.map((exercise) => (
                             <button

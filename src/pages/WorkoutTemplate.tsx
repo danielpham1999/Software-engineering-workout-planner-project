@@ -7,9 +7,22 @@ import { useNavigate } from 'react-router-dom'
 import ConfirmModal from '../components/ComfirmModal'
 
 export default function WorkoutTemplate() {
+  const [query, setQuery] = useState("")
   const navigate = useNavigate();
   const [modalExercise, setModalExercise] = useState<ExerciseData | null>(null)
 
+  //create new exercise
+  const handleCreateExercise = () =>{
+    const newExercise: ExerciseData = {
+      id: crypto.randomUUID(),
+      name: query || "New Exercise",
+      muscleGroup: "Custom",
+      equipment: "Custom",
+      exerciseType: "Custom",
+      instruction: "Custom"
+    }
+    handleAddExercise(newExercise)
+  }
   
   //empty list of exercise  
   const [exercise,setExercise] = useState<ExerciseData[]>([])
@@ -58,6 +71,9 @@ export default function WorkoutTemplate() {
         show={showPopup}
         onClose={() => setShowUpop(false)}
         onSelectExercise={handleAddExercise}
+        onCreateExercise={handleCreateExercise}
+        query={query}
+        setQuery={setQuery}
       />
 
       {modalExercise && (
