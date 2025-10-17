@@ -139,7 +139,7 @@ export default function Dashboard() {
                   Recent Workouts
                 </h3>
                 <button
-                  onClick={() => setShowModal(true)}
+                  onClick={() => navigate("/workout")}
                   className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-medium"
                 >
                   <Plus size={18} />

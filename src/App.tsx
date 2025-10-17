@@ -4,6 +4,7 @@ import { useAuth } from './context/AuthContext';
 import AuthPage from './pages/AuthPage';
 import Dashboard from './pages/Dashboard';
 import ProtectedRoute from './components/ProtectedRoute';
+import WorkoutTemplate from './pages/WorkoutTemplate';
 
 function AppRoutes() {
   const { currentUser, loading } = useAuth();
@@ -23,6 +24,8 @@ function AppRoutes() {
       />
       {/* Redirect to auth if not logged in, dashboard if logged in */}
       <Route path="/" element={currentUser ? <Navigate to="/dashboard" /> : <Navigate to="/auth" />} />
+      {/*new workout button in dashboard into workout template*/}
+      <Route path="/workout" element={<WorkoutTemplate />} />
     </Routes>
   );
 }
