@@ -63,7 +63,12 @@ export default function Exercise({ name, onRequestDelete }:ExerciseProps) {
             {/*note and delete*/}
             <div className="flex items-center gap-3">
                 <NoteToggle/>
-                <DeleteButton onRequestDelete={onRequestDelete}/>
+
+                <DeleteButton 
+                    className="p-2 rounded-lg bg-red-500/10 border border-red-400/30 text-red-400 hover:bg-red-500/20 hover:border-red-400/50 hover:text-red-300 transition-all duration-200 shadow-sm backdrop-blur-sm"
+                    iconsize={4}
+                    onRequestDelete={onRequestDelete}
+                />
             </div>
         </div>
     )

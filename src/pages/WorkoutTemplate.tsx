@@ -5,11 +5,19 @@ import SearchPopUp from '../components/SearchPopUp'
 import { ExerciseData } from '../data/ExerciseData'
 import { useNavigate } from 'react-router-dom'
 import ConfirmModal from '../components/ComfirmModal'
+import { useLocation } from 'react-router-dom'
 
 export default function WorkoutTemplate() {
+  const location = useLocation()
+  const title = location.state?.title || 'New Workout'
   const [query, setQuery] = useState("")
   const navigate = useNavigate();
-  const [modalExercise, setModalExercise] = useState<ExerciseData | null>(null)
+  const [deleteTarget, setDeleteTarget] = useState<{ type: 'exercise' | 'workout'; payload: any } | null>(null)
+
+  //handle save button
+  const handleSaveWorkout= () => {
+
+  }
 
   //create new exercise
   const handleCreateExercise = () =>{
@@ -53,16 +61,18 @@ export default function WorkoutTemplate() {
       </div>
       
       <TopNavBar 
-      title="Chest Day"
+      title={title}
       onAdd={() => setShowUpop(true)}
       onBack={() => navigate('/dashboard')}
+      onSave={handleSaveWorkout}
+      onDelete={() => setDeleteTarget({ type: 'workout', payload: null})}
       />
       <main className="relative flex-1 pt-20 px-6 space-y-4 max-w-3xl mx-auto">
         {exercise.map(ex => (
             <Exercise
               key={ex.id}
               name={ex.name}
-              onRequestDelete={() => setModalExercise(ex)}
+              onRequestDelete={() => setDeleteTarget({ type: 'exercise', payload: ex})}
             />
         ))}
       </main>
@@ -76,17 +86,22 @@ export default function WorkoutTemplate() {
         setQuery={setQuery}
       />
 
-      {modalExercise && (
-  <ConfirmModal
-    show={true}
-    message={`Delete ${modalExercise.name}?`}
-    onConfirm={() => {
-      handleDelete(modalExercise.id)
-      setModalExercise(null)
-    }}
-    onCancel={() => setModalExercise(null)}
-  />
-)}
+      {deleteTarget && (
+        <ConfirmModal
+          show={true}
+          message={deleteTarget.type === 'exercise' ? `Delete ${deleteTarget.payload.name} exercise?` : `Delete ${title} workout?`}
+          onConfirm={() => {
+            if (deleteTarget.type === 'exercise') {
+              handleDelete(deleteTarget.payload.id)
+            } else {
+              setExercise([])
+              navigate('/dashboard')
+            }
+            setDeleteTarget(null)
+          }}
+          onCancel={() => setDeleteTarget(null)}
+        />
+      )}
     </div>
-    )
+  )
 }

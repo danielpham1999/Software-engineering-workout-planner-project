@@ -4,12 +4,13 @@ import { signOut } from 'firebase/auth';
 import { useNavigate } from 'react-router-dom';
 import { auth } from '../firebase';
 import { useAuth } from '../context/AuthContext';
+import TitlePromptModal from '../components/TitlePromptModal';
 
 
 
 export default function Dashboard() {
   const [activeTab, setActiveTab] = useState('overview');
-  const [showModal, setShowModal] = useState(false);
+  const [showTitleModal, setShowTitleModal] = useState(false);
   const navigate = useNavigate();
 
   const { currentUser}= useAuth();
@@ -139,11 +140,11 @@ export default function Dashboard() {
                   Recent Workouts
                 </h3>
                 <button
-                  onClick={() => navigate("/workout")}
+                  onClick={() => setShowTitleModal(true)}
                   className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-medium"
                 >
                   <Plus size={18} />
-                  New Workout
+                  New Workout 
                 </button>
               </div>
 
@@ -175,6 +176,16 @@ export default function Dashboard() {
               </div>
             </div>
           </div>
+
+          {/*wire new workout to title promt modal */}
+          <TitlePromptModal
+            show={showTitleModal}
+            onClose={() => setShowTitleModal(false)}
+            onConfirm={(title) =>{
+              setShowTitleModal(false)
+              navigate('/workout', { state: { title: title || 'New Workout'} })
+            }}
+          />
 
           {/* Upcoming & Progress */}
           <div className="space-y-6">
