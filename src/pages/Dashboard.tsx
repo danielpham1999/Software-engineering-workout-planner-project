@@ -6,14 +6,12 @@ import { auth } from '../firebase';
 import { useAuth } from '../context/AuthContext';
 import TitlePromptModal from '../components/TitlePromptModal';
 
-
-
 export default function Dashboard() {
   const [activeTab, setActiveTab] = useState('overview');
   const [showTitleModal, setShowTitleModal] = useState(false);
   const navigate = useNavigate();
 
-  const { currentUser}= useAuth();
+  const { currentUser } = useAuth();
 
   const handleLogout = async () => {
     try {
@@ -177,13 +175,13 @@ export default function Dashboard() {
             </div>
           </div>
 
-          {/*wire new workout to title promt modal */}
+          {/* Wire new workout to TitlePromptModal */}
           <TitlePromptModal
             show={showTitleModal}
             onClose={() => setShowTitleModal(false)}
-            onConfirm={(title) =>{
-              setShowTitleModal(false)
-              navigate('/workout', { state: { title: title || 'New Workout'} })
+            onConfirm={(title) => {
+              setShowTitleModal(false);
+              navigate('/workout', { state: { title: title || 'New Workout' } });
             }}
           />
 
@@ -214,6 +212,12 @@ export default function Dashboard() {
                 </button>
                 <button className="w-full px-4 py-2 bg-purple-500/20 hover:bg-purple-500/30 rounded-lg transition-all text-sm font-medium border border-purple-500/30">
                   🎯 Create Plan
+                </button>
+                <button
+                  onClick={() => navigate('/meals')}
+                  className="w-full px-4 py-2 bg-green-500/20 hover:bg-green-500/30 rounded-lg transition-all text-sm font-medium border border-green-500/30"
+                >
+                  🍽️ Meal Tracker
                 </button>
                 <button className="w-full px-4 py-2 bg-pink-500/20 hover:bg-pink-500/30 rounded-lg transition-all text-sm font-medium border border-pink-500/30">
                   🏆 View Goals
