@@ -1,47 +1,66 @@
 import React from "react"
-import { AlertTriangle } from "lucide-react";
 
 interface ConfirmModalProps {
-    show: boolean
-    title?: string
-    message?: string
-    onConfirm: () => void
-    onCancel: () => void
+  show: boolean
+  title?: string
+  message?: string
+  actionType?: 'workout' | 'save' | 'duplicate' | 'exercise'
+  onConfirm: () => void
+  onCancel: () => void
 }
 export default function ConfirmModal ({
-    show,
-    title = "Confirm Delete",
-    message = "Do you want to delete this?",
-    onConfirm,
-    onCancel
+  show,
+  title = "Confirm Action",
+  message = "Do you want to delete this?",
+  actionType,
+  onConfirm,
+  onCancel
 }: ConfirmModalProps)  {
-    if (!show) return null
+  if (!show) return null
 
-    return (
-        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
-            <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-black border border-white/10 rounded-xl shadow-lg p-4 w-70 text-white">
-                {/* Header */}
-            <div className="flex items-center justify-center mb-4">
-                <div className="p-2 bg-red-500/20 rounded-full mr-2">
-                <AlertTriangle className="text-red-400" size={20} />
-                </div>
-                <h2 className="text-lg font-semibold text-red-400">{title}</h2>
-            </div>
-                
-                <p className="text-medium text-gray-300 text-center mb-6">{message}</p>
-                
-                <div className="flex justify-center gap-10"> 
-                    <button
-                        onClick={onCancel}
-                        className="px-5 py-2 rounded-md bg-white/10 text-gray-300 border border-white/10 hover:bg-white/20 transition-all duration-200"
-                    >Cancel</button>
+  const getButtonLabel = () => {
+    switch (actionType) {
+      case 'workout': return 'Delete';
+      case 'exercise': return 'Delete';
+      case 'duplicate': return 'Save';
+      case 'save': return 'Save';
+      default: return 'Confirm';
+    }
+  };
 
-                    <button
-                        onClick={onConfirm}
-                        className="px-5 py-2 rounded-md bg-white/10 text-gray-300 border border-white/10 hover:bg-red-500/20 transition-all duration-200"
-                    >Delete</button>
-                </div>
-            </div>
+  const getButtonColor = () => {
+    switch (actionType) {
+      case 'workout': return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';
+      case 'exercise': return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';
+      case 'duplicate': return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';
+      case 'save': return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';
+      default: return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+      <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-black border border-white/10 rounded-xl shadow-lg p-4 w-70 text-white">
+        {/* Header */}
+        <div className="flex items-center justify-center mb-4">
+          <h2 className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">{title}</h2>
+        </div>    
+
+        <p className="text-medium text-gray-300 text-center mb-6">{message}</p>
+        <div className="flex justify-center gap-10"> 
+          <button
+            onClick={onCancel}
+            className="px-5 py-2 rounded-md bg-white/10 text-gray-300 border border-white/10 hover:bg-white/20 transition-all duration-200"
+          >Cancel</button>
+
+          <button
+            onClick={onConfirm}
+            className={`px-5 py-2 rounded-md text-white font-bold ${getButtonColor()}`}
+          >
+            {getButtonLabel()}
+          </button>
         </div>
-    )
+      </div>
+    </div>
+  )
 }

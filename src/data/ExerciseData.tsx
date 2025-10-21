@@ -1,12 +1,4 @@
-export interface ExerciseData {
-    id: string
-    name: string
-    muscleGroup: string
-    equipment: string
-    exerciseType: string
-    instruction: string
-    image?: string
-}
+import type { ExerciseData } from '../types/Types'
 
 export const exerciseData: ExerciseData[] = [
     {   id: "bench_press",

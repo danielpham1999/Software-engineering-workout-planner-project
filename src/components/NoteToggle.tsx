@@ -1,26 +1,31 @@
 import { useState, ChangeEvent } from 'react'
 import { Pencil} from 'lucide-react' 
 
-export default function NoteToggle() {
+interface NoteToggleProps {
+  note: string,
+  onChange: (note: string) => void;
+}
+
+export default function NoteToggle({ note, onChange }: NoteToggleProps) {
     const [showNote, setShowNote] = useState<boolean>(false);
-    const [note, setNote] = useState<string>('');
 
     const handleNoteChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
-        setNote(e.target.value)
+        onChange(e.target.value)
     }
 
     return(
-        <div  className="relative flex items-center gap-2">
+        <div  className="relative flex items-center gap-1">
             <span className="text-sm text-gray-300">Note</span>
             <button 
-            onClick={() => setShowNote(!showNote)}
-            className="p-2 rounded-lg bg-blue-500/10 border border-blue-400/30 text-blue-400 hover:bg-blue-500/20 
-                hover:border-blue-400/50 hover:text-blue-300 transition-all duration-200 shadow-sm backdrop-blur-sm"
-            aria-label="Edit Note"
-            title="Edit Note"
+                onClick={() => setShowNote(!showNote)}
+                className="p-2 rounded-lg bg-blue-500/10 border border-blue-400/30 text-blue-400 hover:bg-blue-500/20 
+                    hover:border-blue-400/50 hover:text-blue-300 transition-all duration-200 shadow-sm backdrop-blur-sm"
+                aria-label="Edit Note"
+                title="Edit Note"
             >
                 <Pencil className="w-4 h-4" />
             </button>
+            
             {showNote && (
                 <div className="absolute top-full left-0 mt-2 w-64 z-40">
                     <textarea 

@@ -1,26 +1,28 @@
-import { useState } from "react"
+import { useEffect, useState } from "react";
 import DeleteButton from "./DeleteButton"
 import { Save } from 'lucide-react'
 import { Plus } from 'lucide-react'
 import { ArrowLeft } from 'lucide-react'
 
+
 interface TopNavBarProps {
     title: string
+    setTitle: (newTitle: string) => void
     onBack: () => void
     onAdd: () => void
     onSave?: () => void
-    onDelete?:() => void
+    onDelete:() => void
 }
 
 export default function TopNavBar({ 
     title = '',
+    setTitle,
     onBack,
     onAdd,
     onSave,
     onDelete,
 }: TopNavBarProps) {
     const [isEditing, setIsEditing] = useState(false)
-    const [editableTitle, setEditableTitle] = useState(title)
 
     return (
         <div className="fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-md border-b border-white/10 px-2 sm:px-4">
@@ -56,8 +58,8 @@ export default function TopNavBar({
                 <div className="text-center col-span-2">
                 {isEditing ? (
                     <input  
-                        value={editableTitle}
-                        onChange={(e) => setEditableTitle(e.target.value)}
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
                         onBlur={(e) => setIsEditing(false)}
                         className="text-xl sm:text-2xl font-semibold bg-transparent text-white border-b border-white/20 focus:outline-none w-full text-center"
                         autoFocus
@@ -66,7 +68,7 @@ export default function TopNavBar({
                         className="text-xl sm:text-2xl font-semibold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent cursor-pointer"
                         onClick={() => setIsEditing(true)}
                         title="Click to edit"
-                    >{editableTitle}</h1>
+                    >{title}</h1>
                     )
                 }
                 </div>
