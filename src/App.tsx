@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { useAuth } from './context/AuthContext';
+import GoalSelection from './components/GoalSelection';
 import AuthPage from './pages/AuthPage';
 import Dashboard from './pages/Dashboard';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -8,11 +9,38 @@ import ProtectedRoute from './components/ProtectedRoute';
 function AppRoutes() {
   const { currentUser, loading } = useAuth();
 
-  if (loading) return <div>Loading...</div>;
+  if (loading) {
+    return (
+      <div style={{ 
+        display: 'flex', 
+        alignItems: 'center', 
+        justifyContent: 'center', 
+        minHeight: '100vh', 
+        background: '#1a1a1a', 
+        color: 'white',
+        fontSize: '24px'
+      }}>
+        Loading...
+      </div>
+    );
+  }
 
   return (
     <Routes>
-      <Route path="/auth" element={<AuthPage />} />
+      {/* Goal Selection - Always accessible to non-logged-in users */}
+      <Route 
+        path="/" 
+        element={currentUser ? <Navigate to="/dashboard" replace /> : <GoalSelection />} 
+      />
+  
+      <Route 
+        path="/" 
+        element={currentUser ? <Navigate to="/dashboard" replace /> : <GoalSelection />} 
+      />
+      <Route 
+        path="/auth" 
+        element={currentUser ? <Navigate to="/dashboard" replace /> : <AuthPage />} 
+      />
       <Route 
         path="/dashboard" 
         element={
@@ -21,8 +49,7 @@ function AppRoutes() {
           </ProtectedRoute>
         } 
       />
-      {/* Redirect to auth if not logged in, dashboard if logged in */}
-      <Route path="/" element={currentUser ? <Navigate to="/dashboard" /> : <Navigate to="/auth" />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

@@ -1,19 +1,24 @@
 import React, { useState } from "react";
 import { createUserWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../firebase";
+import { auth, db} from "../firebase";
 import { useNavigate } from "react-router-dom";
 import { Zap } from "lucide-react";
+import { doc, setDoc } from "firebase/firestore";
+import { useAuth } from "../context/AuthContext";
 
 interface SignupProps {
   onToggle: () => void;
+  initialGoal?: string;
 }
 
-const Signup: React.FC<SignupProps> = ({ onToggle }) => {
+const Signup: React.FC<SignupProps> = ({ onToggle, initialGoal }) => {
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [confirmPassword, setConfirmPassword] = useState<string>("");
   const [error, setError] = useState<string>("");
+  const [selectedGoal, setSelectedGoal] = useState<string>(initialGoal ?? 'general');
   const navigate = useNavigate();
+   const { setGoal: setAuthGoal } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,7 +30,22 @@ const Signup: React.FC<SignupProps> = ({ onToggle }) => {
     }
 
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+
+       // Save user profile with goal to Firestore
+      await setDoc(doc(db, "users", user.uid), {
+        email: user.email,
+        goal: selectedGoal,
+        createdAt: new Date().toISOString(),
+        workoutsCompleted: 0,
+        totalVolume: 0,
+        caloriesBurned: 0,
+        streak: 0,
+      });
+
+      setAuthGoal(selectedGoal);
+
       navigate("/dashboard");
     } catch (error: any) {
       switch (error.code) {
@@ -43,6 +63,14 @@ const Signup: React.FC<SignupProps> = ({ onToggle }) => {
       }
     }
   };
+
+  const goalOptions = [
+    { value: 'weight_loss', label: '🔥 Weight Loss' },
+    { value: 'muscle_gain', label: '💪 Muscle Gain' },
+    { value: 'endurance', label: '❤️ Endurance' },
+    { value: 'general_fitness', label: '🎯 General Fitness' },
+    { value: 'athletic_performance', label: '📈 Athletic Performance' },
+  ];
 
   return (
     <div className="relative w-full h-screen bg-gradient-to-br from-blue-400 via-purple-500 to-pink-500 overflow-hidden">
