@@ -16,4 +16,6 @@ const app = initializeApp(firebaseConfig);
 
 // Initialize Firebase Authentication
 export const auth = getAuth(app);
+
+// Initialize Firestore(for database)
 export const db = getFirestore(app);

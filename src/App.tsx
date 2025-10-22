@@ -5,6 +5,7 @@ import GoalSelection from './components/GoalSelection';
 import AuthPage from './pages/AuthPage';
 import Dashboard from './pages/Dashboard';
 import ProtectedRoute from './components/ProtectedRoute';
+import WorkoutTemplate from './pages/WorkoutTemplate';
 
 function AppRoutes() {
   const { currentUser, loading } = useAuth();
@@ -46,6 +47,15 @@ function AppRoutes() {
         element={
           <ProtectedRoute>
             <Dashboard />
+          </ProtectedRoute>
+        } 
+      />
+
+      <Route 
+        path="/workout" 
+        element={
+          <ProtectedRoute>
+            <WorkoutTemplate />
           </ProtectedRoute>
         } 
       />

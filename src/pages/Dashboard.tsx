@@ -1,16 +1,37 @@
 import React, { useState } from 'react';
-import { Zap, TrendingUp, Calendar, Plus, LogOut, User, Settings, Bell } from 'lucide-react';
+import { Zap, Calendar, LogOut, User, Settings, Bell } from 'lucide-react';
 import { signOut } from 'firebase/auth';
-import { useNavigate } from 'react-router-dom';
+import { useFetcher, useNavigate } from 'react-router-dom';
 import { auth } from '../firebase';
 import { useAuth } from '../context/AuthContext';
+import TitlePromptModal from '../components/TitlePromptModal';
+import RecentWorkouts from '../components/RecentWorkouts';
+import type { Workout } from '../components/RecentWorkouts';
+import { useEffect } from 'react';
+import { getRecentWorkouts } from '../firebase/WorkoutService';
 
 export default function Dashboard() {
+  const { currentUser}= useAuth();
   const [activeTab, setActiveTab] = useState('overview');
-  const [showModal, setShowModal] = useState(false);
+  const [showTitleModal, setShowTitleModal] = useState(false);
+  const [recentWorkouts, setRecentWorkouts] = useState<Workout[]>([])
   const navigate = useNavigate();
 
-  const { currentUser}= useAuth();
+  //Fetch workouts inside useEffect
+  useEffect(() => {
+    const fetchWorkouts = async () => {
+      if(!currentUser) return
+      try {
+        const recent = await getRecentWorkouts(currentUser.uid)
+        setRecentWorkouts(recent)
+      } catch (error) {
+        console.error('Failed to fetch workouts:', error)
+      }
+    }
+
+    fetchWorkouts()
+  }, [currentUser])
+
 
   const handleLogout = async () => {
     try {
@@ -26,10 +47,6 @@ export default function Dashboard() {
     { label: 'Total Volume', icon: '💪', color: 'from-blue-500 to-cyan-500' },
     { label: 'Calories Burned', icon: '⚡', color: 'from-yellow-500 to-orange-500' },
     { label: 'Streak', icon: '🔥', color: 'from-pink-500 to-red-500' },
-  ];
-
-  const recentWorkouts = [
-    { name: 'Chest & Triceps', date: 'Today', duration: '1h 15m', intensity: 'High', exercises: 8 },
   ];
 
   const upcomingWorkouts = [
@@ -128,51 +145,23 @@ export default function Dashboard() {
 
         {/* Content Sections */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Recent Workouts */}
-          <div className="lg:col-span-2">
-            <div className="rounded-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 p-6 backdrop-blur-sm">
-              <div className="flex justify-between items-center mb-6">
-                <h3 className="text-xl font-bold flex items-center gap-2">
-                  <TrendingUp className="text-blue-400" size={20} />
-                  Recent Workouts
-                </h3>
-                <button
-                  onClick={() => setShowModal(true)}
-                  className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-medium"
-                >
-                  <Plus size={18} />
-                  New Workout
-                </button>
-              </div>
-
-              <div className="space-y-3">
-                {recentWorkouts.map((workout, idx) => (
-                  <div
-                    key={idx}
-                    className="p-4 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all group cursor-pointer"
-                  >
-                    <div className="flex justify-between items-start mb-2">
-                      <div>
-                        <h4 className="font-semibold text-lg group-hover:text-blue-400 transition-colors">{workout.name}</h4>
-                        <p className="text-sm text-gray-400">{workout.date}</p>
-                      </div>
-                      <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                        workout.intensity === 'High' ? 'bg-red-500/20 text-red-300' :
-                        workout.intensity === 'Intense' ? 'bg-orange-500/20 text-orange-300' :
-                        'bg-yellow-500/20 text-yellow-300'
-                      }`}>
-                        {workout.intensity}
-                      </span>
-                    </div>
-                    <div className="flex justify-between text-sm text-gray-400">
-                      <span>⏱️ {workout.duration}</span>
-                      <span>🏋️ {workout.exercises} exercises</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+          {/* Recent Workouts will present workouts as prop*/}
+          <div className='lg:col-span-2'>
+            <RecentWorkouts 
+              workouts={recentWorkouts}
+              onNewWorkout={() => setShowTitleModal(true)}  
+            />
           </div>
+
+          {/*wire title promt modal to new workout button */}
+          <TitlePromptModal
+            show={showTitleModal}
+            onClose={() => setShowTitleModal(false)}
+            onConfirm={(title) => {
+              setShowTitleModal(false);
+              navigate('/workout', { state: { title: title || 'New Workout' } });
+            }}
+          />
 
           {/* Upcoming & Progress */}
           <div className="space-y-6">
@@ -201,6 +190,12 @@ export default function Dashboard() {
                 </button>
                 <button className="w-full px-4 py-2 bg-purple-500/20 hover:bg-purple-500/30 rounded-lg transition-all text-sm font-medium border border-purple-500/30">
                   🎯 Create Plan
+                </button>
+                <button
+                  onClick={() => navigate('/meals')}
+                  className="w-full px-4 py-2 bg-green-500/20 hover:bg-green-500/30 rounded-lg transition-all text-sm font-medium border border-green-500/30"
+                >
+                  🍽️ Meal Tracker
                 </button>
                 <button className="w-full px-4 py-2 bg-pink-500/20 hover:bg-pink-500/30 rounded-lg transition-all text-sm font-medium border border-pink-500/30">
                   🏆 View Goals
