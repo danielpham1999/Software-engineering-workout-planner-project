@@ -15,7 +15,12 @@ export default function Exercise({ exercise, onChange, onRequestDelete }:Exercis
             {/*checkbox and name*/}    
             <div className="flex items-center gap-3 flex-1 min-w-[180px]">
                 <input type="checkbox" className="w-5 h-5 accent-blue-500 rounded-md border border-white/30 bg-transparent"/>
-                <p className="text-base md:text-lg font-medium text-white">{exercise.name}</p>
+                <div>
+                  <p className="text-base md:text-lg font-medium text-white">{exercise.name}</p>
+                  <p className="text-sm text-gray-400">
+                    {exercise.muscleGroup.join(", ")}
+                  </p>
+                </div>
             </div>
             
             {/*sets*/}    
@@ -26,7 +31,7 @@ export default function Exercise({ exercise, onChange, onRequestDelete }:Exercis
                   onChange={(e) => onChange({ ...exercise, sets: Number(e.target.value) })}
                   className="bg-white/10 border border-white/20 rounded-md px-1 py-1 text-sm text-white focus:ring-2 focus:ring-blue-500 outline-none"
                 >
-                  {["--",2, 3, 4, 5].map((n) => (
+                  {["--",1,2, 3, 4, 5].map((n) => (
                     <option key={n} value={n} className="bg-gray-800 text-white">
                       {n}
                     </option>
@@ -42,7 +47,7 @@ export default function Exercise({ exercise, onChange, onRequestDelete }:Exercis
                 onChange={(e) => onChange({ ...exercise, reps: Number(e.target.value)})}
                 className="bg-white/10 border border-white/20 rounded-md px-1 py-1 text-sm text-white focus:ring-2 focus:ring-blue-500 outline-none"
               >
-                {["--",6, 8, 10, 12].map((n) => (
+                {["--",6, 8, 10, 12, 15].map((n) => (
                   <option key={n} value={n} className="bg-gray-800 text-white">
                     {n}
                   </option>

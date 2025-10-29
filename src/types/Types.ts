@@ -11,10 +11,10 @@ export type WorkoutData = {
 export type ExerciseData = {
   id: string;
   name: string;
-  muscleGroup: string;
-  equipment: string;
+  muscleGroup: string[];
+  equipment: string[];
   exerciseType: string;
-  instruction: string;
+  instruction?: string;
   sets?: number;
   reps?: number;
   weight?: number;
