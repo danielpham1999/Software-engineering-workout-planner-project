@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { ExerciseData, exerciseData } from "../data/ExerciseData";
+import { useEffect, useState } from "react";
+import { ExerciseData } from "../types/Types";
+import { fetchExercises } from "../firebase/ExerciseService";
 
 interface SearchPopUpProps {
     show: boolean
@@ -15,17 +16,68 @@ export default function SearchPopUp({ show, onClose, onSelectExercise, onCreateE
     const [muscleGroup, setMuscleGroup] = useState("Muscle group")
     const [equipment, setEquipment] = useState("Machine")
     const [exerciseType, setExerciseType] = useState("Type")
+    const [exerciseList, setExerciseList ] = useState<ExerciseData[]>([])
+    const [loading, setLoading] = useState(true)
+
+    useEffect(() => {
+        if(show) {
+            fetchExercises().then(data => {
+                setExerciseList(data);
+                setLoading(false)
+            })
+        }
+    }, [show]);
 
     if(!show) return null;
     
-    const muscleOptions = ["Muscle group", "Chest", "Back", "Shoulders", "Bicep", "Tricep", "Abs/Core", "Glutes", "Hamstrings", "Quads", "Calves", "Full Body"]
-    const equipmentOptions = ["Machine", "Bodyweight", "Dumbbell", "Barbell", "Resistance Bands", "Cable Machine", "Smith Machine", "Leg Press", "Hack Squat", "Cardio Machine", "Kettbell", "Bench"]
+    const muscleOptions = [
+        "Muscle group",
+        "Full Body",
+        
+        "Chest", 
+        "Shoulders", 
+        "Bicep", 
+        "Tricep", 
+        
+        "Back",
+        "Lower Back",
+        "Upper Back",
+        
+        "Core", 
+        
+        "Glutes", 
+        "Hamstrings", 
+        "Quads", 
+        "Calves", 
+        ]
+    const equipmentOptions = [
+        "Machine", 
+
+        "Bodyweight", 
+        "Dumbbell", 
+        "Barbell", 
+        "Bench",
+        "Resistance Band", 
+        "Exercise Mat",
+
+        "Cable Machine", 
+
+        "Smith Machine", 
+        "Leg Press", 
+        "Hack Squat",
+        "Leg Curl", 
+        "Leg Extension",
+
+        "Cardio Machine", 
+        "Kettlebell", 
+        "Ankle Station",
+    ]
     const exerciseTypeOptions = ["Type", "Strength", "Endurance", "Mobility"]
 
-    const filtered = exerciseData.filter((e) => {
+    const filtered = exerciseList.filter((e) => {
         const matchesQuery = e.name.toLocaleLowerCase().includes(query.toLowerCase())
-        const matchesMuscle = muscleGroup === "Muscle group" || e.muscleGroup === muscleGroup;
-        const matchesEquipment = equipment === "Machine" || e.equipment === equipment;
+        const matchesMuscle = muscleGroup === "Muscle group" || e.muscleGroup.includes(muscleGroup);
+        const matchesEquipment = equipment === "Machine" || e.equipment.includes(equipment);
         const matchesExerciseType = exerciseType === "Type" || e.exerciseType === exerciseType;
         return matchesQuery && matchesMuscle && matchesEquipment && matchesExerciseType
     })
@@ -111,9 +163,13 @@ export default function SearchPopUp({ show, onClose, onSelectExercise, onCreateE
                 )}
 
                 {/*result*/}
-                {showResult &&
+                {loading ? (
+                    <div className="text-center py-3">
+                        <p className="text-gray-400">Loading exercises...</p>
+                    </div>
+                ) : showResult && (
                     <div className="max-h-72 overflow-y-auto space-y-2 scrollbar-thin scrollbar-thumb-white/20">
-                        {filtered.length === 0 && (
+                        {filtered.length === 0 ? (
                           <div className="text-center py-3 space-y-3">
                             <p className="text-gray-400">No exercises found</p>
                             <button
@@ -121,8 +177,8 @@ export default function SearchPopUp({ show, onClose, onSelectExercise, onCreateE
                                 className="px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white"                        
                             >Create</button>
                           </div>
-                        )}
-                        {filtered.map((exercise) => (
+                        ) : (
+                        filtered.map((exercise) => (
                             <button
                                 key={exercise.id}
                                 onClick={() => {
@@ -133,11 +189,13 @@ export default function SearchPopUp({ show, onClose, onSelectExercise, onCreateE
                             >
                             <p className="font-semibold">{exercise.name}</p>
                             <p className="text-sm text-gray-400">
-                                {exercise.muscleGroup} • {exercise.equipment} • {exercise.exerciseType}</p>
-                        </button>
-                    ))}
+                                {exercise.muscleGroup?.join(", ") ?? "-"} • {exercise.equipment?.join(", ") ?? "-"} • {exercise.exerciseType}
+                            </p>
+                            </button>
+                        ))
+                    )}
                     </div>
-                }   
+                )}   
             </div>
         </div>
     )

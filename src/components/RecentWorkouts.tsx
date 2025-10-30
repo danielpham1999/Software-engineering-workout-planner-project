@@ -58,7 +58,7 @@ const RecentWorkouts: React.FC<RecentWorkoutsProps> = ({ workouts, onNewWorkout 
 							</span>
             </div>
             <div className="flex justify-between text-sm text-gray-400">
-              <span>⏱️ {FormatDuration(workout.duration)}</span>
+              <span>⏱️ {FormatDuration(workout.duration) ?? 0}</span>
               <span>🏋️ {workout.exercises} exercises</span>
             </div>
           </div>

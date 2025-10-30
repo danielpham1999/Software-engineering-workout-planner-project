@@ -45,12 +45,25 @@ export default function WorkoutTemplate() {
 
         const workoutData = workoutSnap.data()
         setTitle(workoutData.name || 'Workout');
-        const exercisesRef = collection(workoutRef, 'exercises')
+        const exercisesRef = collection(workoutRef, 'exerciseItems')
         const exercisesSnap = await getDocs(exercisesRef)
-        const loadedExercises: ExerciseData[] = exercisesSnap.docs.map(doc => ({
-          ...(doc.data() as ExerciseData),
-           id: doc.id,
-        }));
+        const loadedExercises: ExerciseData[] = exercisesSnap.docs.map(doc => {
+          const data = doc.data();
+          return {
+            id: doc.id,
+            name: data.name,
+            muscleGroup: Array.isArray(data.muscleGroup) ? data.muscleGroup : [data.muscleGroup],
+            equipment: Array.isArray(data.equipment) ? data.equipment : [data.equipment],
+            exerciseType: data.exerciseType,
+            instruction: data.instruction ?? '',
+            sets: data.sets ?? 2,
+            reps: data.reps ?? 6,
+            weight: data.weight ?? 0,
+            weightUnit: data.weightUnit ?? 'lb',
+            duration: data.duration ?? 0,
+            note: data.note ?? '',
+          };
+        });
         
         setExercise(loadedExercises)
       } catch (error) {
@@ -73,6 +86,7 @@ export default function WorkoutTemplate() {
     
     //after saving, a snapshot summary of workout
     const workoutData: WorkoutData = {
+      id: crypto.randomUUID(),
       name: title,
       date: new Date().toLocaleDateString(),
       duration: totalDuration,
@@ -93,8 +107,8 @@ export default function WorkoutTemplate() {
     const newExercise: ExerciseData = {
       id: crypto.randomUUID(),
       name: query || "New Exercise",
-      muscleGroup: "Custom",
-      equipment: "Custom",
+      muscleGroup: ["Custom"],
+      equipment: ["Custom"],
       exerciseType: "Custom",
       instruction: "Custom",
       sets: 2,
@@ -187,23 +201,27 @@ export default function WorkoutTemplate() {
           }
           actionType={actionTarget.type}
           onConfirm={async () => {
-            if (actionTarget.type === 'exercise') {
-              handleDelete(actionTarget.payload.id)
-            } 
-            else if (actionTarget.type === 'workout') {
-              if (!currentUser || !workoutId) {
-                console.error('Missing user or workout ID')
-                setActionTarget(null)
-                return
+            try {
+              if (actionTarget.type === 'exercise') {
+                handleDelete(actionTarget.payload.id);
+              } else if (actionTarget.type === 'workout') {
+                  if (!currentUser || !workoutId) {
+                  console.error('Missing user or workout ID');
+                  return;
+                  }
+                  
+                  await deleteWorkoutWithExercises(currentUser.uid, workoutId);
+                  navigate('/dashboard');
+              } else if (actionTarget.type === 'save' || actionTarget.type === 'duplicate') {
+                  await handleSaveWorkout();
+                  navigate('/dashboard');
               }
-              
-              await deleteWorkoutWithExercises(currentUser.uid, workoutId)
-              navigate('/dashboard')
+            } catch (error) {
+              console.error('Action failed:', error);
+            } finally {
+                setActionTarget(null);
             }
-            else if (actionTarget.type === 'save' || actionTarget.type === 'duplicate') {
-              await handleSaveWorkout()
-            } 
-            else {setActionTarget(null)}
+
           }}
           onCancel={() => setActionTarget(null)}
         />
