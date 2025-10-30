@@ -9,13 +9,19 @@ import RecentWorkouts from '../components/RecentWorkouts';
 import type { Workout } from '../components/RecentWorkouts';
 import { useEffect } from 'react';
 import { getRecentWorkouts } from '../firebase/WorkoutService';
+import { goalConfigs } from '../config/goalConfigs';
+import ProfileModal from '../components/ProfileModal';
+import SettingsModal from '../components/SettingsModal';
 
 export default function Dashboard() {
-  const { currentUser}= useAuth();
+  const { currentUser, goal}= useAuth();
   const [activeTab, setActiveTab] = useState('overview');
   const [showTitleModal, setShowTitleModal] = useState(false);
   const [recentWorkouts, setRecentWorkouts] = useState<Workout[]>([])
   const navigate = useNavigate();
+  const config = goalConfigs[goal || 'general_fitness'] || goalConfigs.general_fitness;
+  const [showSettingsModal, setShowSettingsModal] = useState(false);
+  const [showProfileModal, setShowProfileModal] = useState(false);
 
   //Fetch workouts inside useEffect
   useEffect(() => {
@@ -32,6 +38,12 @@ export default function Dashboard() {
     fetchWorkouts()
   }, [currentUser])
 
+  const [upcomingWorkouts, setUpcomingWorkouts] = useState([
+    { name: 'Chest & Triceps', day: 'Tomorrow', time: '6:00 PM' },
+    { name: 'Back & Biceps', day: 'Friday', time: '6:00 PM' },
+    { name: 'Leg Day', day: 'Sunday', time: '10:00 AM' }
+  ]);
+
 
   const handleLogout = async () => {
     try {
@@ -42,17 +54,47 @@ export default function Dashboard() {
     }
   };
 
-  const stats = [
-    { label: 'Workouts This Week', icon: '🔥', color: 'from-red-500 to-orange-500' },
-    { label: 'Total Volume', icon: '💪', color: 'from-blue-500 to-cyan-500' },
-    { label: 'Calories Burned', icon: '⚡', color: 'from-yellow-500 to-orange-500' },
-    { label: 'Streak', icon: '🔥', color: 'from-pink-500 to-red-500' },
-  ];
+const handleNewWorkout = () => {
+    setShowTitleModal(true);
+  };
 
-  const upcomingWorkouts = [
-    { name: 'Cardio & Core', day: 'Monday', time: '6:00 AM' },
-    { name: 'Full Body', day: 'Wednesday', time: '7:00 PM' },
-  ];
+  const handleConfirmTitle = (title: string) => {
+    setShowTitleModal(false);
+    if (title) {
+      navigate('/workout', { state: { workoutName: title } });
+    }
+  };
+
+  const getGoalName = (goalId: string | null) => {
+  const names: Record<string, string> = {
+    'weight_loss': 'Weight Loss',
+    'muscle_gain': 'Muscle Gain',
+    'endurance': 'Endurance',
+    'general_fitness': 'General Fitness',
+    'athletic_performance': 'Athletic Performance'
+  };
+  return names[goalId || 'general_fitness'] || 'Your Goal';
+};
+
+const getMetricIcon = (metric: string) => {
+  const icons: Record<string, string> = {
+    'Calories Burned': '⚡',
+    'Workouts This Week': '🔥',
+    'Streak': '🔥',
+    'Total Volume': '💪',
+    'Personal Records': '🏆',
+    'Active Minutes': '⏱️',
+    'Average Heart Rate': '❤️',
+    'Power Output': '⚡',
+    'Recovery Score': '🌟'
+  };
+  return icons[metric] || '📊';
+};
+
+const getMetricValue = (metric: string) => {
+  // TODO: Calculate real values from Firestore
+  return '0';
+};
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-black text-white overflow-hidden">
@@ -81,10 +123,18 @@ export default function Dashboard() {
             <button className="p-2 hover:bg-white/10 rounded-lg transition-all">
               <Bell size={20} />
             </button>
-            <button className="p-2 hover:bg-white/10 rounded-lg transition-all">
+            <button 
+              onClick={() => setShowSettingsModal(true)}
+              className="p-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all"
+              title="Settings"
+            >
               <Settings size={20} />
             </button>
-            <button className="p-2 hover:bg-white/10 rounded-lg transition-all">
+            <button 
+              onClick={() => setShowProfileModal(true)}
+              className="p-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all"
+              title="Profile"
+            >
               <User size={20} />
             </button>
             <button 
@@ -103,25 +153,20 @@ export default function Dashboard() {
         {/* Welcome Section */}
         <div className="mb-8">
           <h2 className="text-4xl font-bold mb-2">Welcome, {currentUser?.email?.split('@')[0]}! </h2>
-          <p className="text-gray-400">Keep crushing your fitness goals!</p>
+          <p className="text-gray-400">{config.motivationalMessage}</p>
         </div>
-
-        {/* Stats Grid */}
+        
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {stats.map((stat, idx) => (
+          {config.primaryMetrics.map((metric) => (
             <div
-              key={idx}
-              className="group relative overflow-hidden rounded-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 p-6 hover:border-white/40 transition-all cursor-pointer"
+              key={metric}
+              className="rounded-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 p-6 backdrop-blur-sm hover:from-white/15 hover:to-white/10 transition-all"
             >
-              <div className="absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{
-                backgroundImage: `linear-gradient(to bottom right, var(--tw-gradient-stops))`
-              }}></div>
-              <div className="relative z-10">
-                <div className="text-3xl mb-2">{stat.icon}</div>
-                <p className="text-gray-400 text-sm mb-1">{stat.label}</p>
-                <p className={`text-3xl font-bold bg-gradient-to-r ${stat.color} bg-clip-text text-transparent`}>
-                </p>
+              <div className="text-4xl mb-2">
+                {getMetricIcon(metric)}
               </div>
+              <h3 className="text-sm font-medium text-gray-300 mb-1">{metric}</h3>
+              <p className="text-3xl font-bold">{getMetricValue(metric)}</p>
             </div>
           ))}
         </div>
@@ -142,16 +187,67 @@ export default function Dashboard() {
             </button>
           ))}
         </div>
+        {/* Goal-Specific Tips */}
+            <div className="mb-8 p-6 rounded-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 backdrop-blur-sm">
+              <h3 className="text-2xl font-bold mb-4 flex items-center gap-2">
+                <span className="text-2xl">💡</span>
+                Tips for {getGoalName(goal)}
+              </h3>
+              <ul className="space-y-3">
+                {config.tips.map((tip, idx) => (
+                  <li key={idx} className="flex items-start gap-3">
+                    <span className="text-blue-400 text-xl mt-0.5">•</span>
+                    <span className="text-gray-300 text-lg">{tip}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Workout Focus Information */}
+            <div className="mb-8 p-6 rounded-xl bg-gradient-to-br from-blue-500/10 to-purple-500/10 border border-blue-400/30 backdrop-blur-sm">
+              <h3 className="text-xl font-bold mb-3 text-blue-300">Your Workout Focus</h3>
+              <p className="text-gray-300 mb-4 text-lg">{config.workoutFocus}</p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="bg-white/5 rounded-lg p-3 border border-white/10">
+                  <span className="text-gray-400 text-sm">Recommended Sets</span>
+                  <p className="text-2xl font-bold text-blue-400">
+                    {config.setsRangeRecommendation.min}-{config.setsRangeRecommendation.max}
+                  </p>
+                </div>
+                <div className="bg-white/5 rounded-lg p-3 border border-white/10">
+                  <span className="text-gray-400 text-sm">Recommended Reps</span>
+                  <p className="text-2xl font-bold text-purple-400">
+                    {config.repsRangeRecommendation.min}-{config.repsRangeRecommendation.max}
+                  </p>
+                </div>
+                <div className="bg-white/5 rounded-lg p-3 border border-white/10">
+                  <span className="text-gray-400 text-sm">Rest Days/Week</span>
+                  <p className="text-2xl font-bold text-pink-400">
+                    {config.restDayRecommendation}
+                  </p>
+                </div>
+              </div>
+            </div>
 
         {/* Content Sections */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Recent Workouts will present workouts as prop*/}
-          <div className='lg:col-span-2'>
+          <div className='lg:col-span-2'>   
             <RecentWorkouts 
               workouts={recentWorkouts}
               onNewWorkout={() => setShowTitleModal(true)}  
             />
           </div>
+
+          <ProfileModal
+            show={showProfileModal}
+            onClose={() => setShowProfileModal(false)}
+          />
+
+          <SettingsModal
+            show={showSettingsModal}
+            onClose={() => setShowSettingsModal(false)}
+          />
 
           {/*wire title promt modal to new workout button */}
           <TitlePromptModal
