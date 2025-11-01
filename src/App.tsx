@@ -6,6 +6,8 @@ import AuthPage from './pages/AuthPage';
 import Dashboard from './pages/Dashboard';
 import ProtectedRoute from './components/ProtectedRoute';
 import WorkoutTemplate from './pages/WorkoutTemplate';
+import MealsPage from './pages/MealsPage';
+import AnalyticsPage from './pages/AnalyticsPage'; 
 
 function AppRoutes() {
   const { currentUser, loading } = useAuth();
@@ -59,6 +61,25 @@ function AppRoutes() {
           </ProtectedRoute>
         } 
       />
+
+<Route 
+       path="/meals" 
+       element={
+          <ProtectedRoute>
+             <MealsPage />
+           </ProtectedRoute>
+         } 
+      />
+
+      <Route 
+        path="/analytics" 
+        element={
+          <ProtectedRoute>
+            <AnalyticsPage />
+          </ProtectedRoute>
+        } 
+      />
+
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

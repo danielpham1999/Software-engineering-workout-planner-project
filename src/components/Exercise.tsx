@@ -1,13 +1,32 @@
+import { useState } from 'react'
 import NoteToggle from "./NoteToggle"
 import DeleteButton from "./DeleteButton"
 import type { ExerciseData } from "../types/Types";
+import { ChevronDown, ChevronUp, Trash2 } from 'lucide-react'; 
+import SetTracker, { SetInput } from './SetTracker'; 
+
+export interface ExerciseLogData {
+ id: string;
+ name: string;
+ sets: SetInput[];
+}
 
 interface ExerciseProps {
     exercise: ExerciseData;
     onChange: (updated: ExerciseData) => void;
     onRequestDelete: () => void
+    onLogChange: (data: ExerciseLogData) => void; 
 }
-export default function Exercise({ exercise, onChange, onRequestDelete }:ExerciseProps) {
+export default function Exercise({ exercise, onChange, onRequestDelete ,onLogChange}:ExerciseProps) {
+  const [isSetTrackerOpen, setIsSetTrackerOpen] = useState(false);
+  const [loggedSets, setLoggedSets] = useState<SetInput[]>([]);
+
+    // Handler to capture detailed set data and pass it up
+    const handleSetsChange = (newSets: SetInput[]) => {
+        setLoggedSets(newSets);
+        onLogChange({ id: exercise.id || '', name: exercise.name, sets: newSets });
+    };
+
     return (
         <div className="w-full md:w-[800px] rounded-xl bg-white/5 border border-white/20 p-4 
              flex flex-wrap md:flex-nowrap items-center justify-between gap-3 
@@ -102,6 +121,22 @@ export default function Exercise({ exercise, onChange, onRequestDelete }:Exercis
                     iconsize={4}
                     onRequestDelete={onRequestDelete}
                 />
+                <button
+                    onClick={() => setIsSetTrackerOpen(!isSetTrackerOpen)}
+                    className="p-2 rounded-lg bg-blue-500/10 border border-blue-400/30 text-blue-400 hover:bg-blue-500/20 transition-all shadow-sm backdrop-blur-sm"
+                  >
+                    {isSetTrackerOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+                  </button>
+
+                  {isSetTrackerOpen && (
+                <div className="pt-4 border-t border-white/10 mt-3">
+                    <h4 className="text-lg font-bold mb-3 text-gray-200">Set Log Details</h4>
+                    <SetTracker 
+                        initialSets={loggedSets}
+                        onSetsChange={handleSetsChange} 
+                    />
+                </div>
+            )}
             </div>
         </div>
     )

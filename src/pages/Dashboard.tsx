@@ -281,7 +281,10 @@ const getMetricValue = (metric: string) => {
             <div className="rounded-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 p-6 backdrop-blur-sm">
               <h3 className="text-lg font-bold mb-4">Quick Actions</h3>
               <div className="space-y-2">
-                <button className="w-full px-4 py-2 bg-blue-500/20 hover:bg-blue-500/30 rounded-lg transition-all text-sm font-medium border border-blue-500/30">
+                <button
+                  onClick={() => navigate('/analytics')}
+                  className="w-full px-4 py-2 bg-blue-500/20 hover:bg-blue-500/30 rounded-lg transition-all text-sm font-medium border border-blue-500/30"
+                >
                   📊 View Analytics
                 </button>
                 <button className="w-full px-4 py-2 bg-purple-500/20 hover:bg-purple-500/30 rounded-lg transition-all text-sm font-medium border border-purple-500/30">
