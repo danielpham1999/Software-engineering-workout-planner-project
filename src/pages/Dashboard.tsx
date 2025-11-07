@@ -12,6 +12,7 @@ import { getRecentWorkouts } from '../firebase/WorkoutService';
 import { goalConfigs } from '../config/goalConfigs';
 import ProfileModal from '../components/ProfileModal';
 import SettingsModal from '../components/SettingsModal';
+import WorkoutsTabContent from '../components/WorkoutsTabContent';
 
 export default function Dashboard() {
   const { currentUser, goal}= useAuth();
@@ -37,6 +38,16 @@ export default function Dashboard() {
 
     fetchWorkouts()
   }, [currentUser])
+
+  const refreshWorkouts = async () => {
+  if (!currentUser) return
+  try {
+    const recent = await getRecentWorkouts(currentUser.uid)
+    setRecentWorkouts(recent)
+  } catch (error) {
+    console.error('Failed to fetch workouts:', error)
+  }
+}
 
   const [upcomingWorkouts, setUpcomingWorkouts] = useState([
     { name: 'Chest & Triceps', day: 'Tomorrow', time: '6:00 PM' },
@@ -187,7 +198,11 @@ const getMetricValue = (metric: string) => {
             </button>
           ))}
         </div>
-        {/* Goal-Specific Tips */}
+
+        {/* ADDED: Tab Content - Overview Tab */}
+        {activeTab === 'overview' && (
+          <>
+            {/* Goal-Specific Tips */}
             <div className="mb-8 p-6 rounded-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 backdrop-blur-sm">
               <h3 className="text-2xl font-bold mb-4 flex items-center gap-2">
                 <span className="text-2xl">💡</span>
@@ -229,81 +244,95 @@ const getMetricValue = (metric: string) => {
               </div>
             </div>
 
-        {/* Content Sections */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Recent Workouts will present workouts as prop*/}
-          <div className='lg:col-span-2'>   
-            <RecentWorkouts 
-              workouts={recentWorkouts}
-              onNewWorkout={() => setShowTitleModal(true)}  
-            />
-          </div>
+            {/* Content Sections */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Recent Workouts will present workouts as prop*/}
+              <div className='lg:col-span-2'>   
+                <RecentWorkouts 
+                  workouts={recentWorkouts}
+                  onNewWorkout={() => setShowTitleModal(true)} 
+                  onWorkoutsChange={refreshWorkouts} 
+                />
+              </div>
 
-          <ProfileModal
-            show={showProfileModal}
-            onClose={() => setShowProfileModal(false)}
-          />
-
-          <SettingsModal
-            show={showSettingsModal}
-            onClose={() => setShowSettingsModal(false)}
-          />
-
-          {/*wire title promt modal to new workout button */}
-          <TitlePromptModal
-            show={showTitleModal}
-            onClose={() => setShowTitleModal(false)}
-            onConfirm={(title) => {
-              setShowTitleModal(false);
-              navigate('/workout', { state: { title: title || 'New Workout' } });
-            }}
-          />
-
-          {/* Upcoming & Progress */}
-          <div className="space-y-6">
-            {/* Upcoming Workouts */}
-            <div className="rounded-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 p-6 backdrop-blur-sm">
-              <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
-                <Calendar className="text-purple-400" size={20} />
-                Coming Up
-              </h3>
-              <div className="space-y-3">
-                {upcomingWorkouts.map((workout, idx) => (
-                  <div key={idx} className="p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-all">
-                    <p className="font-medium text-sm">{workout.name}</p>
-                    <p className="text-xs text-gray-400 mt-1">{workout.day} at {workout.time}</p>
+              {/* Upcoming & Progress */}
+              <div className="space-y-6">
+                {/* Upcoming Workouts */}
+                <div className="rounded-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 p-6 backdrop-blur-sm">
+                  <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
+                    <Calendar className="text-purple-400" size={20} />
+                    Coming Up
+                  </h3>
+                  <div className="space-y-3">
+                    {upcomingWorkouts.map((workout, idx) => (
+                      <div key={idx} className="p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-all">
+                        <p className="font-medium text-sm">{workout.name}</p>
+                        <p className="text-xs text-gray-400 mt-1">{workout.day} at {workout.time}</p>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </div>
+                </div>
 
-            {/* Quick Actions */}
-            <div className="rounded-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 p-6 backdrop-blur-sm">
-              <h3 className="text-lg font-bold mb-4">Quick Actions</h3>
-              <div className="space-y-2">
-                <button
-                  onClick={() => navigate('/analytics')}
-                  className="w-full px-4 py-2 bg-blue-500/20 hover:bg-blue-500/30 rounded-lg transition-all text-sm font-medium border border-blue-500/30"
-                >
-                  📊 View Analytics
-                </button>
-                <button className="w-full px-4 py-2 bg-purple-500/20 hover:bg-purple-500/30 rounded-lg transition-all text-sm font-medium border border-purple-500/30">
-                  🎯 Create Plan
-                </button>
-                <button
-                  onClick={() => navigate('/meals')}
-                  className="w-full px-4 py-2 bg-green-500/20 hover:bg-green-500/30 rounded-lg transition-all text-sm font-medium border border-green-500/30"
-                >
-                  🍽️ Meal Tracker
-                </button>
-                <button className="w-full px-4 py-2 bg-pink-500/20 hover:bg-pink-500/30 rounded-lg transition-all text-sm font-medium border border-pink-500/30">
-                  🏆 View Goals
-                </button>
+                {/* Quick Actions */}
+                <div className="rounded-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 p-6 backdrop-blur-sm">
+                  <h3 className="text-lg font-bold mb-4">Quick Actions</h3>
+                  <div className="space-y-2">
+                    <button
+                      onClick={() => navigate('/analytics')}
+                      className="w-full px-4 py-2 bg-blue-500/20 hover:bg-blue-500/30 rounded-lg transition-all text-sm font-medium border border-blue-500/30"
+                    >
+                      📊 View Analytics
+                    </button>
+                    <button className="w-full px-4 py-2 bg-purple-500/20 hover:bg-purple-500/30 rounded-lg transition-all text-sm font-medium border border-purple-500/30">
+                      🎯 Create Plan
+                    </button>
+                    <button
+                      onClick={() => navigate('/meals')}
+                      className="w-full px-4 py-2 bg-green-500/20 hover:bg-green-500/30 rounded-lg transition-all text-sm font-medium border border-green-500/30"
+                    >
+                      🍽️ Meal Tracker
+                    </button>
+                    <button className="w-full px-4 py-2 bg-pink-500/20 hover:bg-pink-500/30 rounded-lg transition-all text-sm font-medium border border-pink-500/30">
+                      🏆 View Goals
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
+          </>
+        )}
+
+        {/* ADDED: Workouts Tab */}
+        {activeTab === 'workouts' && (
+          <WorkoutsTabContent />
+        )}
+
+        {/* ADDED: Schedule Tab */}
+        {activeTab === 'schedule' && (
+          <div className="text-center py-12">
+            <div className="text-6xl mb-4">📅</div>
+            <p className="text-gray-400">Schedule view coming soon!</p>
           </div>
-        </div>
+        )}
       </main>
+
+      {/* MOVED: Modals outside tab content */}
+      <ProfileModal
+        show={showProfileModal}
+        onClose={() => setShowProfileModal(false)}
+      />
+
+      <SettingsModal
+        show={showSettingsModal}
+        onClose={() => setShowSettingsModal(false)}
+      />
+
+      {/* UPDATED: Use handleConfirmTitle for consistency */}
+      <TitlePromptModal
+        show={showTitleModal}
+        onClose={() => setShowTitleModal(false)}
+        onConfirm={handleConfirmTitle}
+      />
     </div>
   );
 }

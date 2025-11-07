@@ -1,5 +1,5 @@
 import { db } from '../firebase'
-import { collection, doc, setDoc, getDocs, query, orderBy, limit, serverTimestamp, deleteDoc,} from 'firebase/firestore'
+import { collection, doc, setDoc, getDocs, query, orderBy, limit, serverTimestamp, deleteDoc, writeBatch, updateDoc} from 'firebase/firestore'
 import type { WorkoutData, ExerciseData } from '../types/Types'
 
 // Save a workout to firestore with current user id
@@ -52,6 +52,23 @@ export const deleteWorkoutWithExercises = async (userId: string, workoutId: stri
   await deleteDoc(workoutRef)
 }
 
+export const deleteWorkout = async (workoutId: string, userId: string): Promise<void> => {
+  await deleteWorkoutWithExercises(userId, workoutId)
+}
+
+export const updateWorkoutName = async (workoutId: string, userId: string, newName: string): Promise<void> => {
+  try {
+    const workoutRef = doc(db, 'users', userId, 'workouts', workoutId)
+    await updateDoc(workoutRef, {
+      name: newName,
+      updatedAt: serverTimestamp()
+    })
+    console.log('Workout renamed successfully:', workoutId, newName)
+  } catch (error) {
+    console.error('Error renaming workout:', error)
+    throw new Error('Failed to rename workout')
+  }
+}
 // Get or fetch the most 3 recent workouts from user
 export const getRecentWorkouts = async (userId: string): Promise<WorkoutData[]> => {
   const workoutsRef = collection(db, 'users', userId, 'workouts')
@@ -82,3 +99,32 @@ export const getRecentWorkouts = async (userId: string): Promise<WorkoutData[]> 
  
   return workouts
 }
+
+export const clearAllWorkouts = async (userId: string) => {
+  try {
+    const workoutsRef = collection(db, 'users', userId, 'workouts');
+    const workoutsSnapshot = await getDocs(workoutsRef);
+    
+    const batch = writeBatch(db);
+    
+    // Delete each workout and its exercises subcollection
+    for (const workoutDoc of workoutsSnapshot.docs) {
+      // Delete exercises subcollection
+      const exercisesRef = collection(workoutDoc.ref, 'exerciseItems');
+      const exercisesSnapshot = await getDocs(exercisesRef);
+      
+      exercisesSnapshot.docs.forEach((exerciseDoc) => {
+        batch.delete(exerciseDoc.ref);
+      });
+      
+      // Delete the workout document
+      batch.delete(workoutDoc.ref);
+    }
+    
+    await batch.commit();
+    console.log('All workouts cleared successfully');
+  } catch (error) {
+    console.error('Error clearing workouts:', error);
+    throw error;
+  }
+};

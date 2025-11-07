@@ -4,6 +4,8 @@ import { useAuth } from '../context/AuthContext';
 import { doc, updateDoc, getDoc, setDoc } from 'firebase/firestore';
 import { db, auth } from '../firebase';
 import { updatePassword, reauthenticateWithCredential, EmailAuthProvider } from 'firebase/auth';
+import { clearAllWorkouts } from '../firebase/WorkoutService';
+import { Trash2 } from 'lucide-react';
 
 interface SettingsModalProps {
   show: boolean;
@@ -48,6 +50,8 @@ export default function SettingsModal({ show, onClose }: SettingsModalProps) {
   const [selectedGoal, setSelectedGoal] = useState<string>(goal || 'general_fitness');
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [showConfirmClear, setShowConfirmClear] = useState(false);
+   const [clearingWorkouts, setClearingWorkouts] = useState(false);
 
   // Password change states
   const [currentPassword, setCurrentPassword] = useState('');
@@ -185,6 +189,20 @@ export default function SettingsModal({ show, onClose }: SettingsModalProps) {
     }
   };
 
+  const handleClearAllWorkouts = async () => {
+  if (!currentUser) return;
+  
+  try {
+    await clearAllWorkouts(currentUser.uid);
+    setShowConfirmClear(false);
+    // Optionally reload the page or update state
+    window.location.reload(); // or use a callback to refresh data
+  } catch (error) {
+    console.error('Failed to clear workouts:', error);
+    alert('Failed to clear workout history');
+  }
+};
+
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
       <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-black border border-white/20 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
@@ -305,7 +323,7 @@ export default function SettingsModal({ show, onClose }: SettingsModalProps) {
             <p className="text-sm text-gray-400">
               Change your goal to get personalized workout recommendations
             </p>
-
+            
             {/* Goal Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {goals.map((goalOption) => (
@@ -334,6 +352,27 @@ export default function SettingsModal({ show, onClose }: SettingsModalProps) {
               ))}
             </div>
           </div>
+
+          <div className="space-y-3">
+              <h3 className="text-lg font-semibold text-red-400">⚠️ Danger Zone</h3>
+              <div className="bg-red-500/5 rounded-lg p-4 border-2 border-red-500/30">
+                <div className="flex items-start gap-3 mb-3">
+                  <Trash2 size={20} className="text-red-400 mt-0.5" />
+                  <div className="flex-1">
+                    <h4 className="font-semibold text-red-300 mb-1">Clear All Workout History</h4>
+                    <p className="text-sm text-gray-400">
+                      This will permanently delete all your workouts and exercises. This action cannot be undone.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setShowConfirmClear(true)}
+                  className="w-full px-4 py-2 bg-red-500/20 hover:bg-red-500/30 rounded-lg transition-all text-sm font-semibold border border-red-500/40 text-red-300 hover:text-red-200"
+                >
+                  Clear All Workout History
+                </button>
+              </div>
+            </div>
 
           {/* Message Display */}
           {message && (
@@ -369,6 +408,41 @@ export default function SettingsModal({ show, onClose }: SettingsModalProps) {
             </button>
           </div>
         </div>
+
+        {/* Clear Workouts Confirmation Modal */}
+        {showConfirmClear && (
+          <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-[60] p-4">
+            <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-black border-2 border-red-500/50 rounded-xl shadow-2xl max-w-md w-full p-6">
+              <div className="text-center mb-4">
+                <div className="text-6xl mb-3">⚠️</div>
+                <h3 className="text-2xl font-bold text-red-400 mb-2">Clear All Workouts?</h3>
+                <p className="text-gray-300">
+                  This will permanently delete <strong>all your workout history</strong>, including all exercises and progress data.
+                </p>
+                <p className="text-red-400 font-semibold mt-2">
+                  This action cannot be undone!
+                </p>
+              </div>
+              
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setShowConfirmClear(false)}
+                  disabled={clearingWorkouts}
+                  className="flex-1 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg font-semibold transition-all border border-white/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleClearAllWorkouts}
+                  disabled={clearingWorkouts}
+                  className="flex-1 px-4 py-2 bg-red-500 hover:bg-red-600 rounded-lg font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {clearingWorkouts ? 'Clearing...' : 'Yes, Delete All'}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

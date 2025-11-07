@@ -74,10 +74,27 @@ export default function SearchPopUp({ show, onClose, onSelectExercise, onCreateE
     ]
     const exerciseTypeOptions = ["Type", "Strength", "Endurance", "Mobility"]
 
+     const matchesValue = (value: string | string[] | undefined, filter: string): boolean => {
+        if (!value) return false;
+        if (Array.isArray(value)) {
+            return value.includes(filter);
+        }
+        return value === filter || (typeof value === 'string' && value.includes(filter));
+    };
+
+    // Helper function to display value (handles both arrays and strings)
+    const displayValue = (value: string | string[] | undefined): string => {
+        if (!value) return "-";
+        if (Array.isArray(value)) {
+            return value.join(", ");
+        }
+        return value;
+    };
+
     const filtered = exerciseList.filter((e) => {
         const matchesQuery = e.name.toLocaleLowerCase().includes(query.toLowerCase())
-        const matchesMuscle = muscleGroup === "Muscle group" || e.muscleGroup.includes(muscleGroup);
-        const matchesEquipment = equipment === "Machine" || e.equipment.includes(equipment);
+        const matchesMuscle = muscleGroup === "Muscle group" || matchesValue(e.muscleGroup, muscleGroup);
+        const matchesEquipment = equipment === "Machine" || matchesValue(e.equipment, equipment);
         const matchesExerciseType = exerciseType === "Type" || e.exerciseType === exerciseType;
         return matchesQuery && matchesMuscle && matchesEquipment && matchesExerciseType
     })
@@ -189,7 +206,7 @@ export default function SearchPopUp({ show, onClose, onSelectExercise, onCreateE
                             >
                             <p className="font-semibold">{exercise.name}</p>
                             <p className="text-sm text-gray-400">
-                                {exercise.muscleGroup?.join(", ") ?? "-"} • {exercise.equipment?.join(", ") ?? "-"} • {exercise.exerciseType}
+                                {displayValue(exercise.muscleGroup)} • {displayValue(exercise.equipment)} • {exercise.exerciseType || "-"}
                             </p>
                             </button>
                         ))

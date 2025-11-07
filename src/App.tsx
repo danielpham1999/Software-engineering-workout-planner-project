@@ -3,7 +3,7 @@ import { AuthProvider } from './context/AuthContext';
 import { useAuth } from './context/AuthContext';
 import GoalSelection from './components/GoalSelection';
 import AuthPage from './pages/AuthPage';
-import Dashboard from './pages/Dashboard';
+import Dashboard from './pages/Dashboard.tsx';
 import ProtectedRoute from './components/ProtectedRoute';
 import WorkoutTemplate from './pages/WorkoutTemplate';
 import MealsPage from './pages/MealsPage';
@@ -33,17 +33,19 @@ function AppRoutes() {
       {/* Goal Selection - Always accessible to non-logged-in users */}
       <Route 
         path="/" 
-        element={currentUser ? <Navigate to="/dashboard" replace /> : <GoalSelection />} 
+        element={currentUser ? <Navigate to="/dashboard" replace /> : <Navigate to="/auth" replace />} 
       />
-  
-      <Route 
-        path="/" 
-        element={currentUser ? <Navigate to="/dashboard" replace /> : <GoalSelection />} 
-      />
+
       <Route 
         path="/auth" 
         element={currentUser ? <Navigate to="/dashboard" replace /> : <AuthPage />} 
       />
+
+      <Route 
+        path="/signup" 
+        element={currentUser ? <Navigate to="/dashboard" replace /> : <GoalSelection />} 
+      />
+
       <Route 
         path="/dashboard" 
         element={
@@ -62,9 +64,9 @@ function AppRoutes() {
         } 
       />
 
-<Route 
-       path="/meals" 
-       element={
+      <Route 
+        path="/meals" 
+        element={
           <ProtectedRoute>
              <MealsPage />
            </ProtectedRoute>
