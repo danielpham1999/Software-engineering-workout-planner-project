@@ -1,0 +1,719 @@
+{
+  "__collections__": {
+    "enduranceplans": {
+      "endurance_beginner": {
+        "id": "endurance_beginner",
+        "name": "Endurance Beginner",
+        "level": "beginner",
+        "type": "endurance",
+        "createdBy": "admin",
+        "createdAt": "2025-11-08T02:00:00Z",
+        "weeks": [
+          {
+            "label": "Week 1",
+            "days": [
+              {
+                "label": "Day 1 – Cardio Foundation",
+                "exercises": [
+                  { "id": "treadmill_walking", "duration": 15 },
+                  { "id": "mountain_climbers", "sets": 3, "duration": 3 },
+                  { "id": "battle_ropes", "sets": 3, "duration": 3, "note": "30 sec on / 30 sec off" },
+                  { "id": "plank", "sets": 3, "duration": 3 },
+                  { "id": "bird_dogs", "sets": 3, "reps": 10, "note": "each side" }
+                ]
+              },
+              {
+                "label": "Day 2 – Lower Body Endurance",
+                "exercises": [
+                  { "id": "goblet_squat", "sets": 3, "reps": 15 },
+                  { "id": "reverse_lunge", "sets": 3, "reps": 12, "note": "each leg" },
+                  { "id": "calf_raise", "sets": 3, "reps": 20 },
+                  { "id": "side_leg_raise", "sets": 3, "reps": 15 },
+                  { "id": "dead_bugs", "sets": 3, "reps": 12 }
+                ]
+              },
+              {
+                "label": "Day 3 – Active Recovery",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 10 },
+                  { "id": "thoracic_foam_rolling", "duration": 10 },
+                  { "id": "90_90_hip_rotation", "sets": 2, "reps": 10 },
+                  { "id": "sciatic_nerve_floss", "sets": 2, "reps": 10 },
+                  { "id": "shoulder_controlled_rotation", "sets": 2, "reps": 10 }
+                ]
+              },
+              {
+                "label": "Day 4 – Upper Body Endurance",
+                "exercises": [
+                  { "id": "dumbbell_floor_press", "sets": 3, "reps": 15 },
+                  { "id": "trx_row", "sets": 3, "reps": 12 },
+                  { "id": "face_pulls", "sets": 3, "reps": 15 },
+                  { "id": "dumbbell_lateral_raise", "sets": 3, "reps": 15 },
+                  { "id": "sit_ups", "sets": 3, "reps": 20 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Circuit",
+                "exercises": [
+                  { "id": "kettlebell_swing", "sets": 3, "reps": 20 },
+                  { "id": "renegade_row", "sets": 3, "reps": 10 },
+                  { "id": "spider_man_push_up", "sets": 3, "reps": 10 },
+                  { "id": "russian_twists", "sets": 3, "reps": 20 },
+                  { "id": "treadmill_intervals", "duration": 15, "note": "1 min run / 1 min walk" }
+                ]
+              }
+            ]
+          },
+
+          {
+            "label": "Week 2",
+            "days": [
+              {
+                "label": "Day 1 – Cardio Foundation",
+                "exercises": [
+                  { "id": "treadmill_walking", "duration": 15 },
+                  { "id": "mountain_climbers", "sets": 3, "duration": 3 },
+                  { "id": "battle_ropes", "sets": 3, "duration": 3, "note": "30 sec on / 30 sec off" },
+                  { "id": "plank", "sets": 3, "duration": 3 },
+                  { "id": "bird_dogs", "sets": 3, "reps": 10, "note": "each side" }
+                ]
+              },
+              {
+                "label": "Day 2 – Lower Body Endurance",
+                "exercises": [
+                  { "id": "goblet_squat", "sets": 3, "reps": 15 },
+                  { "id": "reverse_lunge", "sets": 3, "reps": 12, "note": "each leg" },
+                  { "id": "calf_raise", "sets": 3, "reps": 20 },
+                  { "id": "side_leg_raise", "sets": 3, "reps": 15 },
+                  { "id": "dead_bugs", "sets": 3, "reps": 12 }
+                ]
+              },
+              {
+                "label": "Day 3 – Active Recovery",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 10 },
+                  { "id": "thoracic_foam_rolling", "duration": 10 },
+                  { "id": "90_90_hip_rotation", "sets": 2, "reps": 10 },
+                  { "id": "sciatic_nerve_floss", "sets": 2, "reps": 10 },
+                  { "id": "shoulder_controlled_rotation", "sets": 2, "reps": 10 }
+                ]
+              },
+              {
+                "label": "Day 4 – Upper Body Endurance",
+                "exercises": [
+                  { "id": "dumbbell_floor_press", "sets": 3, "reps": 15 },
+                  { "id": "trx_row", "sets": 3, "reps": 12 },
+                  { "id": "face_pulls", "sets": 3, "reps": 15 },
+                  { "id": "dumbbell_lateral_raise", "sets": 3, "reps": 15 },
+                  { "id": "sit_ups", "sets": 3, "reps": 20 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Circuit",
+                "exercises": [
+                  { "id": "kettlebell_swing", "sets": 3, "reps": 20 },
+                  { "id": "renegade_row", "sets": 3, "reps": 10 },
+                  { "id": "spider_man_push_up", "sets": 3, "reps": 10 },
+                  { "id": "russian_twists", "sets": 3, "reps": 20 },
+                  { "id": "treadmill_intervals", "duration": 15, "note": "1 min run / 1 min walk" }
+                ]
+              }
+            ]
+          },
+
+          {
+            "label": "Week 3",
+            "days": [
+              {
+                "label": "Day 1 – Cardio Foundation",
+                "exercises": [
+                  { "id": "treadmill_walking", "duration": 30 },
+                  { "id": "mountain_climbers", "sets": 4, "duration": 4 },
+                  { "id": "battle_ropes", "sets": 4, "duration": 4, "note": "30 sec on / 30 sec off" },
+                  { "id": "plank", "sets": 4, "duration": 4 },
+                  { "id": "bird_dogs", "sets": 4, "reps": 10, "note": "each side" }
+                ]
+              },
+              {
+                "label": "Day 2 – Lower Body Endurance",
+                "exercises": [
+                  { "id": "goblet_squat", "sets": 4, "reps": 15 },
+                  { "id": "reverse_lunge", "sets": 4, "reps": 12, "note": "each leg" },
+                  { "id": "calf_raise", "sets": 4, "reps": 20 },
+                  { "id": "side_leg_raise", "sets": 4, "reps": 15 },
+                  { "id": "dead_bugs", "sets": 4, "reps": 12 }
+                ]
+              },
+              {
+                "label": "Day 3 – Active Recovery",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 20 },
+                  { "id": "thoracic_foam_rolling", "duration": 20 },
+                  { "id": "90_90_hip_rotation", "sets": 3, "reps": 10 },
+                  { "id": "sciatic_nerve_floss", "sets": 3, "reps": 10 },
+                  { "id": "shoulder_controlled_rotation", "sets": 3, "reps": 10 }
+                ]
+              },
+              {
+                "label": "Day 4 – Upper Body Endurance",
+                "exercises": [
+                  { "id": "dumbbell_floor_press", "sets": 4, "reps": 15 },
+                  { "id": "trx_row", "sets": 4, "reps": 12 },
+                  { "id": "face_pulls", "sets": 4, "reps": 15 },
+                  { "id": "dumbbell_lateral_raise", "sets": 4, "reps": 15 },
+                  { "id": "sit_ups", "sets": 4, "reps": 20 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Circuit",
+                "exercises": [
+                  { "id": "kettlebell_swing", "sets": 4, "reps": 20 },
+                  { "id": "renegade_row", "sets": 4, "reps": 10 },
+                  { "id": "spider_man_push_up", "sets": 4, "reps": 10 },
+                  { "id": "russian_twists", "sets": 4, "reps": 20 },
+                  { "id": "treadmill_intervals", "duration": 20, "note": "1 min run / 1 min walk" }
+                ]
+              }
+            ]
+          },
+
+          {
+            "label": "Week 4",
+            "days": [
+              {
+                "label": "Day 1 – Cardio Foundation",
+                "exercises": [
+                  { "id": "treadmill_walking", "duration": 30 },
+                  { "id": "mountain_climbers", "sets": 4, "duration": 4 },
+                  { "id": "battle_ropes", "sets": 4, "duration": 4, "note": "30 sec on / 30 sec off" },
+                  { "id": "plank", "sets": 4, "duration": 4 },
+                  { "id": "bird_dogs", "sets": 4, "reps": 10, "note": "each side" }
+                ]
+              },
+              {
+                "label": "Day 2 – Lower Body Endurance",
+                "exercises": [
+                  { "id": "goblet_squat", "sets": 4, "reps": 15 },
+                  { "id": "reverse_lunge", "sets": 4, "reps": 12, "note": "each leg" },
+                  { "id": "calf_raise", "sets": 4, "reps": 20 },
+                  { "id": "side_leg_raise", "sets": 4, "reps": 15 },
+                  { "id": "dead_bugs", "sets": 4, "reps": 12 }
+                ]
+              },
+              {
+                "label": "Day 3 – Active Recovery",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 20 },
+                  { "id": "thoracic_foam_rolling", "duration": 20 },
+                  { "id": "90_90_hip_rotation", "sets": 3, "reps": 10 },
+                  { "id": "sciatic_nerve_floss", "sets": 3, "reps": 10 },
+                  { "id": "shoulder_controlled_rotation", "sets": 3, "reps": 10 }
+                ]
+              },
+              {
+                "label": "Day 4 – Upper Body Endurance",
+                "exercises": [
+                  { "id": "dumbbell_floor_press", "sets": 4, "reps": 15 },
+                  { "id": "trx_row", "sets": 4, "reps": 12 },
+                  { "id": "face_pulls", "sets": 4, "reps": 15 },
+                  { "id": "dumbbell_lateral_raise", "sets": 4, "reps": 15 },
+                  { "id": "sit_ups", "sets": 4, "reps": 20 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Circuit",
+                "exercises": [
+                  { "id": "kettlebell_swing", "sets": 4, "reps": 20 },
+                  { "id": "renegade_row", "sets": 4, "reps": 10 },
+                  { "id": "spider_man_push_up", "sets": 4, "reps": 10 },
+                  { "id": "russian_twists", "sets": 4, "reps": 20 },
+                  { "id": "treadmill_intervals", "duration": 20, "note": "1 min run / 1 min walk" }
+                ]
+              }
+            ]
+          }
+        ]
+      } ,
+
+      "endurance_intermediate": {
+        "id": "endurance_intermediate",
+        "name": "Endurance Intermediate",
+        "level": "intermediate",
+        "type": "endurance",
+        "createdBy": "admin",
+        "createdAt": "2025-11-08T02:30:00Z",
+        "weeks": [
+          {
+            "label": "Week 1",
+            "days": [
+              {
+                "label": "Day 1 – Cardio Intervals",
+                "exercises": [
+                  { "id": "treadmill_intervals", "duration": 20, "note": "1 min run / 1 min walk" },
+                  { "id": "mountain_climbers", "sets": 4, "duration": 4 },
+                  { "id": "battle_ropes", "sets": 4, "duration": 4, "note": "30 sec on / 30 sec off" },
+                  { "id": "plank", "sets": 3, "duration": 3 },
+                  { "id": "russian_twists", "sets": 3, "reps": 30 }
+                ]
+              },
+              {
+                "label": "Day 2 – Lower Body Endurance",
+                "exercises": [
+                  { "id": "cossack_squat", "sets": 3, "reps": 12, "note": "each side" },
+                  { "id": "reverse_lunge", "sets": 3, "reps": 15, "note": "each leg" },
+                  { "id": "leg_press", "sets": 3, "reps": 20 },
+                  { "id": "calf_raise", "sets": 4, "reps": 20 },
+                  { "id": "dead_bugs", "sets": 3, "reps": 15 }
+                ]
+              },
+              {
+                "label": "Day 3 – Mobility & Core",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 20 },
+                  { "id": "thoracic_foam_rolling", "duration": 20 },
+                  { "id": "90_90_hip_rotation", "sets": 2, "reps": 12 },
+                  { "id": "shoulder_controlled_rotation", "sets": 2, "reps": 12 },
+                  { "id": "side_planks", "sets": 3, "duration": 3 }
+                ]
+              },
+              {
+                "label": "Day 4 – Upper Body Endurance",
+                "exercises": [
+                  { "id": "dumbbell_floor_press", "sets": 3, "reps": 15 },
+                  { "id": "trx_row", "sets": 3, "reps": 15 },
+                  { "id": "face_pulls", "sets": 3, "reps": 15 },
+                  { "id": "dumbbell_lateral_raise", "sets": 3, "reps": 15 },
+                  { "id": "sit_ups", "sets": 3, "reps": 25 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Conditioning",
+                "exercises": [
+                  { "id": "kettlebell_swing", "sets": 4, "reps": 20 },
+                  { "id": "renegade_row", "sets": 3, "reps": 12 },
+                  { "id": "spider_man_push_up", "sets": 3, "reps": 12 },
+                  { "id": "med_ball_wood_chop", "sets": 3, "reps": 20 },
+                  { "id": "treadmill_running", "duration": 20 }
+                ]
+              }
+            ]
+          },
+
+          {
+            "label": "Week 2",
+            "days": [
+              {
+                "label": "Day 1 – Cardio Intervals",
+                "exercises": [
+                  { "id": "treadmill_intervals", "duration": 20, "note": "1 min run / 1 min walk" },
+                  { "id": "mountain_climbers", "sets": 4, "duration": 4 },
+                  { "id": "battle_ropes", "sets": 4, "duration": 4, "note": "30 sec on / 30 sec off" },
+                  { "id": "plank", "sets": 3, "duration": 3 },
+                  { "id": "russian_twists", "sets": 3, "reps": 30 }
+                ]
+              },
+              {
+                "label": "Day 2 – Lower Body Endurance",
+                "exercises": [
+                  { "id": "cossack_squat", "sets": 3, "reps": 12, "note": "each side" },
+                  { "id": "reverse_lunge", "sets": 3, "reps": 15, "note": "each leg" },
+                  { "id": "leg_press", "sets": 3, "reps": 20 },
+                  { "id": "calf_raise", "sets": 4, "reps": 20 },
+                  { "id": "dead_bugs", "sets": 3, "reps": 15 }
+                ]
+              },
+              {
+                "label": "Day 3 – Mobility & Core",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 20 },
+                  { "id": "thoracic_foam_rolling", "duration": 20 },
+                  { "id": "90_90_hip_rotation", "sets": 2, "reps": 12 },
+                  { "id": "shoulder_controlled_rotation", "sets": 2, "reps": 12 },
+                  { "id": "side_planks", "sets": 3, "duration": 3 }
+                ]
+              },
+              {
+                "label": "Day 4 – Upper Body Endurance",
+                "exercises": [
+                  { "id": "dumbbell_floor_press", "sets": 3, "reps": 15 },
+                  { "id": "trx_row", "sets": 3, "reps": 15 },
+                  { "id": "face_pulls", "sets": 3, "reps": 15 },
+                  { "id": "dumbbell_lateral_raise", "sets": 3, "reps": 15 },
+                  { "id": "sit_ups", "sets": 3, "reps": 25 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Conditioning",
+                "exercises": [
+                  { "id": "kettlebell_swing", "sets": 4, "reps": 20 },
+                  { "id": "renegade_row", "sets": 3, "reps": 12 },
+                  { "id": "spider_man_push_up", "sets": 3, "reps": 12 },
+                  { "id": "med_ball_wood_chop", "sets": 3, "reps": 20 },
+                  { "id": "treadmill_running", "duration": 20 }
+                ]
+              }
+            ]
+          },
+
+          {
+            "label": "Week 3",
+            "days": [
+              {
+                "label": "Day 1 – Cardio Intervals",
+                "exercises": [
+                  { "id": "treadmill_intervals", "duration": 30, "note": "1 min run / 1 min walk" },
+                  { "id": "mountain_climbers", "sets": 4, "duration": 4 },
+                  { "id": "battle_ropes", "sets": 4, "duration": 4, "note": "30 sec on / 30 sec off" },
+                  { "id": "plank", "sets": 4, "duration": 4 },
+                  { "id": "russian_twists", "sets": 4, "reps": 30 }
+                ]
+              },
+              {
+                "label": "Day 2 – Lower Body Endurance",
+                "exercises": [
+                  { "id": "cossack_squat", "sets": 4, "reps": 12, "note": "each side" },
+                  { "id": "reverse_lunge", "sets": 4, "reps": 15, "note": "each leg" },
+                  { "id": "leg_press", "sets": 4, "reps": 20 },
+                  { "id": "calf_raise", "sets": 4, "reps": 20 },
+                  { "id": "dead_bugs", "sets": 4, "reps": 15 }
+                ]
+              },
+              {
+                "label": "Day 3 – Mobility & Core",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 30 },
+                  { "id": "thoracic_foam_rolling", "duration": 30 },
+                  { "id": "90_90_hip_rotation", "sets": 3, "reps": 12 },
+                  { "id": "shoulder_controlled_rotation", "sets": 3, "reps": 12 },
+                  { "id": "side_planks", "sets": 4, "duration": 4 }
+                ]
+              },
+              {
+                "label": "Day 4 – Upper Body Endurance",
+                "exercises": [
+                  { "id": "dumbbell_floor_press", "sets": 4, "reps": 15 },
+                  { "id": "trx_row", "sets": 4, "reps": 15 },
+                  { "id": "face_pulls", "sets": 4, "reps": 15 },
+                  { "id": "dumbbell_lateral_raise", "sets": 4, "reps": 15 },
+                  { "id": "sit_ups", "sets": 4, "reps": 25 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Conditioning",
+                "exercises": [
+                  { "id": "kettlebell_swing", "sets": 4, "reps": 30 },
+                  { "id": "renegade_row", "sets": 4, "reps": 12 },
+                  { "id": "spider_man_push_up", "sets": 4, "reps": 12 },
+                  { "id": "med_ball_wood_chop", "sets": 4, "reps": 20 },
+                  { "id": "treadmill_running", "duration": 30 }
+                ]
+              }
+            ]
+          },
+
+          {
+            "label": "Week 4",
+            "days": [
+              {
+                "label": "Day 1 – Cardio Intervals",
+                "exercises": [
+                  { "id": "treadmill_intervals", "duration": 30, "note": "1 min run / 1 min walk" },
+                  { "id": "mountain_climbers", "sets": 4, "duration": 4 },
+                  { "id": "battle_ropes", "sets": 4, "duration": 4, "note": "30 sec on / 30 sec off" },
+                  { "id": "plank", "sets": 4, "duration": 4 },
+                  { "id": "russian_twists", "sets": 4, "reps": 30 }
+                ]
+              },
+              {
+                "label": "Day 2 – Lower Body Endurance",
+                "exercises": [
+                  { "id": "cossack_squat", "sets": 4, "reps": 12, "note": "each side" },
+                  { "id": "reverse_lunge", "sets": 4, "reps": 15, "note": "each leg" },
+                  { "id": "leg_press", "sets": 4, "reps": 20 },
+                  { "id": "calf_raise", "sets": 4, "reps": 20 },
+                  { "id": "dead_bugs", "sets": 4, "reps": 15 }
+                ]
+              },
+              {
+                "label": "Day 3 – Mobility & Core",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 30 },
+                  { "id": "thoracic_foam_rolling", "duration": 30 },
+                  { "id": "90_90_hip_rotation", "sets": 3, "reps": 12 },
+                  { "id": "shoulder_controlled_rotation", "sets": 3, "reps": 12 },
+                  { "id": "side_planks", "sets": 4, "duration": 4 }
+                ]
+              },
+              {
+                "label": "Day 4 – Upper Body Endurance",
+                "exercises": [
+                  { "id": "dumbbell_floor_press", "sets": 4, "reps": 15 },
+                  { "id": "trx_row", "sets": 4, "reps": 15 },
+                  { "id": "face_pulls", "sets": 4, "reps": 15 },
+                  { "id": "dumbbell_lateral_raise", "sets": 4, "reps": 15 },
+                  { "id": "sit_ups", "sets": 4, "reps": 25 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Conditioning",
+                "exercises": [
+                  { "id": "kettlebell_swing", "sets": 4, "reps": 30 },
+                  { "id": "renegade_row", "sets": 4, "reps": 12 },
+                  { "id": "spider_man_push_up", "sets": 4, "reps": 12 },
+                  { "id": "med_ball_wood_chop", "sets": 4, "reps": 20 },
+                  { "id": "treadmill_running", "duration": 30 }
+                ]
+              }
+            ]
+          }
+
+        ]
+      },
+
+      "endurance_advanced": {
+        "id": "endurance_advanced",
+        "name": "Endurance Advanced",
+        "level": "advanced",
+        "type": "endurance",
+        "createdBy": "admin",
+        "createdAt": "2025-11-08T03:00:00Z",
+        "weeks": [
+          {
+            "label": "Week 1",
+            "days": [
+              {
+                "label": "Day 1 – High-Intensity Cardio",
+                "exercises": [
+                  { "id": "treadmill_intervals", "duration": 30, "note": "1 min run / 1 min walk" },
+                  { "id": "battle_ropes", "sets": 6, "duration": 3, "note": "30 sec on / 30 sec off" },
+                  { "id": "mountain_climbers", "sets": 4, "duration": 4 },
+                  { "id": "plank", "sets": 3, "duration": 3 },
+                  { "id": "russian_twists", "sets": 3, "reps": 40 }
+                ]
+              },
+              {
+                "label": "Day 2 – Lower Body Endurance",
+                "exercises": [
+                  { "id": "cyclist_squat", "sets": 4, "reps": 15 },
+                  { "id": "bulgarian_split_squat", "sets": 3, "reps": 12, "note": "each leg" },
+                  { "id": "leg_press", "sets": 4, "reps": 20 },
+                  { "id": "calf_raise", "sets": 4, "reps": 25 },
+                  { "id": "dead_bugs", "sets": 3, "reps": 15 },
+                  { "id": "supine_single_leg_raise", "sets": 3, "reps": 15 }
+                ]
+              },
+              {
+                "label": "Day 3 – Mobility & Core",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 20 },
+                  { "id": "thoracic_foam_rolling", "duration": 15 },
+                  { "id": "90_90_hip_rotation", "sets": 3, "reps": 12 },
+                  { "id": "sciatic_nerve_floss", "sets": 3, "reps": 12 },
+                  { "id": "shoulder_controlled_rotation", "sets": 3, "reps": 12 },
+                  { "id": "side_planks", "sets": 3, "duration": 3 }
+                ]
+              },
+              {
+                "label": "Day 4 – Upper Body Endurance",
+                "exercises": [
+                  { "id": "dumbbell_floor_press", "sets": 4, "reps": 15 },
+                  { "id": "trx_row", "sets": 4, "reps": 15 },
+                  { "id": "face_pulls", "sets": 3, "reps": 20 },
+                  { "id": "dumbbell_lateral_raise", "sets": 3, "reps": 20 },
+                  { "id": "sit_ups", "sets": 3, "reps": 30 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Conditioning",
+                "exercises": [
+                  { "id": "kettlebell_swing", "sets": 4, "reps": 25 },
+                  { "id": "renegade_row", "sets": 3, "reps": 15 },
+                  { "id": "spider_man_push_up", "sets": 3, "reps": 15 },
+                  { "id": "med_ball_wood_chop", "sets": 3, "reps": 20 },
+                  { "id": "treadmill_running", "duration": 20 }
+                ]
+              }
+            ]
+          },
+
+          {
+            "label": "Week 2",
+            "days": [
+              {
+                "label": "Day 1 – High-Intensity Cardio",
+                "exercises": [
+                  { "id": "treadmill_intervals", "duration": 30, "note": "1 min run / 1 min walk" },
+                  { "id": "battle_ropes", "sets": 6, "duration": 3, "note": "30 sec on / 30 sec off" },
+                  { "id": "mountain_climbers", "sets": 4, "duration": 4 },
+                  { "id": "plank", "sets": 3, "duration": 3 },
+                  { "id": "russian_twists", "sets": 3, "reps": 40 }
+                ]
+              },
+              {
+                "label": "Day 2 – Lower Body Endurance",
+                "exercises": [
+                  { "id": "cyclist_squat", "sets": 4, "reps": 15 },
+                  { "id": "bulgarian_split_squat", "sets": 3, "reps": 12, "note": "each leg" },
+                  { "id": "leg_press", "sets": 4, "reps": 20 },
+                  { "id": "calf_raise", "sets": 4, "reps": 25 },
+                  { "id": "dead_bugs", "sets": 3, "reps": 15 },
+                  { "id": "supine_single_leg_raise", "sets": 3, "reps": 15 }
+                ]
+              },
+              {
+                "label": "Day 3 – Mobility & Core",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 20 },
+                  { "id": "thoracic_foam_rolling", "duration": 15 },
+                  { "id": "90_90_hip_rotation", "sets": 3, "reps": 12 },
+                  { "id": "sciatic_nerve_floss", "sets": 3, "reps": 12 },
+                  { "id": "shoulder_controlled_rotation", "sets": 3, "reps": 12 },
+                  { "id": "side_planks", "sets": 3, "duration": 3 }
+                ]
+              },
+              {
+                "label": "Day 4 – Upper Body Endurance",
+                "exercises": [
+                  { "id": "dumbbell_floor_press", "sets": 4, "reps": 15 },
+                  { "id": "trx_row", "sets": 4, "reps": 15 },
+                  { "id": "face_pulls", "sets": 3, "reps": 20 },
+                  { "id": "dumbbell_lateral_raise", "sets": 3, "reps": 20 },
+                  { "id": "sit_ups", "sets": 3, "reps": 30 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Conditioning",
+                "exercises": [
+                  { "id": "kettlebell_swing", "sets": 4, "reps": 25 },
+                  { "id": "renegade_row", "sets": 3, "reps": 15 },
+                  { "id": "spider_man_push_up", "sets": 3, "reps": 15 },
+                  { "id": "med_ball_wood_chop", "sets": 3, "reps": 20 },
+                  { "id": "treadmill_running", "duration": 20 }
+                ]
+              }
+            ]
+          },
+
+          {
+            "label": "Week 3",
+            "days": [
+              {
+                "label": "Day 1 – High-Intensity Cardio",
+                "exercises": [
+                  { "id": "treadmill_intervals", "duration": 40, "note": "1 min run / 1 min walk" },
+                  { "id": "battle_ropes", "sets": 8, "duration": 3, "note": "30 sec on / 30 sec off" },
+                  { "id": "mountain_climbers", "sets": 5, "duration": 5 },
+                  { "id": "plank", "sets": 3, "duration": 3 },
+                  { "id": "russian_twists", "sets": 4, "reps": 40 }
+                ]
+              },
+              {
+                "label": "Day 2 – Lower Body Endurance",
+                "exercises": [
+                  { "id": "cyclist_squat", "sets": 4, "reps": 20 },
+                  { "id": "bulgarian_split_squat", "sets": 4, "reps": 12, "note": "each leg" },
+                  { "id": "leg_press", "sets": 4, "reps": 20 },
+                  { "id": "calf_raise", "sets": 4, "reps": 25 },
+                  { "id": "dead_bugs", "sets": 4, "reps": 15 },
+                  { "id": "supine_single_leg_raise", "sets": 4, "reps": 15 }
+                ]
+              },
+              {
+                "label": "Day 3 – Mobility & Core",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 30 },
+                  { "id": "thoracic_foam_rolling", "duration": 20 },
+                  { "id": "90_90_hip_rotation", "sets": 4, "reps": 12 },
+                  { "id": "sciatic_nerve_floss", "sets": 4, "reps": 12 },
+                  { "id": "shoulder_controlled_rotation", "sets": 4, "reps": 12 },
+                  { "id": "side_planks", "sets": 4, "duration": 4 }
+                ]
+              },
+              {
+                "label": "Day 4 – Upper Body Endurance",
+                "exercises": [
+                  { "id": "dumbbell_floor_press", "sets": 4, "reps": 20 },
+                  { "id": "trx_row", "sets": 4, "reps": 20 },
+                  { "id": "face_pulls", "sets": 4, "reps": 20 },
+                  { "id": "dumbbell_lateral_raise", "sets": 4, "reps": 20 },
+                  { "id": "sit_ups", "sets": 4, "reps": 30 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Conditioning",
+                "exercises": [
+                  { "id": "kettlebell_swing", "sets": 4, "reps": 30 },
+                  { "id": "renegade_row", "sets": 4, "reps": 15 },
+                  { "id": "spider_man_push_up", "sets": 4, "reps": 15 },
+                  { "id": "med_ball_wood_chop", "sets": 4, "reps": 20 },
+                  { "id": "treadmill_running", "duration": 30 }
+                ]
+              }
+            ]
+          },
+
+          {
+            "label": "Week 4",
+            "days": [
+              {
+                "label": "Day 1 – High-Intensity Cardio",
+                "exercises": [
+                  { "id": "treadmill_intervals", "duration": 40, "note": "1 min run / 1 min walk" },
+                  { "id": "battle_ropes", "sets": 8, "duration": 3, "note": "30 sec on / 30 sec off" },
+                  { "id": "mountain_climbers", "sets": 5, "duration": 5 },
+                  { "id": "plank", "sets": 3, "duration": 3 },
+                  { "id": "russian_twists", "sets": 4, "reps": 40 }
+                ]
+              },
+              {
+                "label": "Day 2 – Lower Body Endurance",
+                "exercises": [
+                  { "id": "cyclist_squat", "sets": 4, "reps": 20 },
+                  { "id": "bulgarian_split_squat", "sets": 4, "reps": 12, "note": "each leg" },
+                  { "id": "leg_press", "sets": 4, "reps": 20 },
+                  { "id": "calf_raise", "sets": 4, "reps": 25 },
+                  { "id": "dead_bugs", "sets": 4, "reps": 15 },
+                  { "id": "supine_single_leg_raise", "sets": 4, "reps": 15 }
+                ]
+              },
+              {
+                "label": "Day 3 – Mobility & Core",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 30 },
+                  { "id": "thoracic_foam_rolling", "duration": 20 },
+                  { "id": "90_90_hip_rotation", "sets": 4, "reps": 12 },
+                  { "id": "sciatic_nerve_floss", "sets": 4, "reps": 12 },
+                  { "id": "shoulder_controlled_rotation", "sets": 4, "reps": 12 },
+                  { "id": "side_planks", "sets": 4, "duration": 4 }
+                ]
+              },
+              {
+                "label": "Day 4 – Upper Body Endurance",
+                "exercises": [
+                  { "id": "dumbbell_floor_press", "sets": 4, "reps": 20 },
+                  { "id": "trx_row", "sets": 4, "reps": 20 },
+                  { "id": "face_pulls", "sets": 4, "reps": 20 },
+                  { "id": "dumbbell_lateral_raise", "sets": 4, "reps": 20 },
+                  { "id": "sit_ups", "sets": 4, "reps": 30 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Conditioning",
+                "exercises": [
+                  { "id": "kettlebell_swing", "sets": 4, "reps": 30 },
+                  { "id": "renegade_row", "sets": 4, "reps": 15 },
+                  { "id": "spider_man_push_up", "sets": 4, "reps": 15 },
+                  { "id": "med_ball_wood_chop", "sets": 4, "reps": 20 },
+                  { "id": "treadmill_running", "duration": 30 }
+                ]
+              }
+            ]
+          }
+
+        ]
+      }
+
+      
+    }
+  }
+}

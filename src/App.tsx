@@ -8,6 +8,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import WorkoutTemplate from './pages/WorkoutTemplate';
 import MealsPage from './pages/MealsPage';
 import AnalyticsPage from './pages/AnalyticsPage'; 
+import WorkoutPlanPage from './pages/WorkoutPlanPage';
 
 function AppRoutes() {
   const { currentUser, loading } = useAuth();
@@ -63,10 +64,17 @@ function AppRoutes() {
           </ProtectedRoute>
         } 
       />
-
-      <Route 
-        path="/meals" 
+<Route 
+        path="/plan" 
         element={
+        <ProtectedRoute>
+          <WorkoutPlanPage />
+        </ProtectedRoute>
+        }
+      />
+<Route 
+       path="/meals" 
+       element={
           <ProtectedRoute>
              <MealsPage />
            </ProtectedRoute>
@@ -83,6 +91,31 @@ function AppRoutes() {
       />
 
       <Route path="*" element={<Navigate to="/" replace />} />
+<Route 
+       path="/meals" 
+       element={
+          <ProtectedRoute>
+             <MealsPage />
+           </ProtectedRoute>
+         } 
+      />
+
+      <Route 
+        path="/analytics" 
+        element={
+          <ProtectedRoute>
+            <AnalyticsPage />
+          </ProtectedRoute>
+        } 
+      />
+      <Route 
+        path="/plan" 
+        element={
+        <ProtectedRoute>
+          <WorkoutPlanPage />
+        </ProtectedRoute>
+        }
+      />
     </Routes>
   );
 }

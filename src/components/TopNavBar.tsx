@@ -9,9 +9,9 @@ interface TopNavBarProps {
     title: string
     setTitle: (newTitle: string) => void
     onBack: () => void
-    onAdd: () => void
+    onAdd?: () => void
     onSave?: () => void
-    onDelete:() => void
+    onDelete?:() => void
 }
 
 export default function TopNavBar({ 

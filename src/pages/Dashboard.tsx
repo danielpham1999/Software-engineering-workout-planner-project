@@ -244,16 +244,35 @@ const getMetricValue = (metric: string) => {
               </div>
             </div>
 
-            {/* Content Sections */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {/* Recent Workouts will present workouts as prop*/}
-              <div className='lg:col-span-2'>   
-                <RecentWorkouts 
-                  workouts={recentWorkouts}
-                  onNewWorkout={() => setShowTitleModal(true)} 
-                  onWorkoutsChange={refreshWorkouts} 
-                />
-              </div>
+        {/* Content Sections */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Recent Workouts will present workouts as prop*/}
+          <div className='lg:col-span-2'>   
+            <RecentWorkouts 
+              workouts={recentWorkouts}
+              onNewWorkout={() => setShowTitleModal(true)}  
+            />
+          </div>
+
+          <ProfileModal
+            show={showProfileModal}
+            onClose={() => setShowProfileModal(false)}
+          />
+
+          <SettingsModal
+            show={showSettingsModal}
+            onClose={() => setShowSettingsModal(false)}
+          />
+
+          {/*wire title promt modal to new workout button */}
+          <TitlePromptModal
+            show={showTitleModal}
+            onClose={() => setShowTitleModal(false)}
+            onConfirm={(title) => {
+              setShowTitleModal(false);
+              navigate('/workout', { state: { title: title || 'New Workout' } });
+            }}
+          />
 
               {/* Upcoming & Progress */}
               <div className="space-y-6">

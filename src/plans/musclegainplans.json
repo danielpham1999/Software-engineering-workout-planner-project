@@ -1,0 +1,835 @@
+{
+  "__collections__": {
+    "musclegainplans": {
+      "muscle_gain_beginner": {
+        "id": "muscle_gain_beginner",
+        "name": "Muscle Gain Beginner",
+        "level": "beginner",
+        "type": "musclegain",
+        "createdBy": "admin",
+        "createdAt": "2025-11-08T00:19:00Z",
+        "weeks": [
+          {
+            "label": "Week 1",
+            "days": [
+              {
+                "label": "Day 1 – Upper Body Push",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 5 },
+                  { "id": "dumbbell_bench_press", "sets": 3, "reps": 10 },
+                  { "id": "machine_chest_press", "sets": 3, "reps": 10 },
+                  { "id": "dumbbell_shoulder_press", "sets": 3, "reps": 10 },
+                  { "id": "dumbbell_lateral_raise", "sets": 3, "reps": 12 },
+                  { "id": "cable_triceps_pushdown", "sets": 3, "reps": 12 },
+                  { "id": "overhead_triceps_extension", "sets": 3, "reps": 12 },
+                  { "id": "plank", "sets": 3, "duration": 3, "note": "each set 1 minute" }
+                ]
+              },
+              {
+                "label": "Day 2 – Lower Body",
+                "exercises": [
+                  { "id": "treadmill_walking", "duration": 5 },
+                  { "id": "goblet_squat", "sets": 3, "reps": 12 },
+                  { "id": "leg_press", "sets": 3, "reps": 12 },
+                  { "id": "romanian_deadlift", "sets": 3, "reps": 10 },
+                  { "id": "glute_bridge", "sets": 3, "reps": 15 },
+                  { "id": "calf_raise", "sets": 3, "reps": 15 },
+                  { "id": "side_leg_raise", "sets": 2, "reps": 15 },
+                  { "id": "dead_bugs", "sets": 3, "reps": 10 }
+                ]
+              },
+              {
+                "label": "Day 3 – Active Recovery",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 10 },
+                  { "id": "thoracic_foam_rolling", "duration": 10 },
+                  { "id": "sciatic_nerve_floss", "sets": 2, "reps": 10 },
+                  { "id": "banded_hip_mobilization", "sets": 2, "reps": 10 },
+                  { "id": "90_90_hip_rotation", "sets": 2, "reps": 10 }
+                ]
+              },
+              {
+                "label": "Day 4 – Upper Body Pull",
+                "exercises": [
+                  { "id": "treadmill_intervals", "duration": 5 },
+                  { "id": "lat_pulldown", "sets": 3, "reps": 12 },
+                  { "id": "seated_row", "sets": 3, "reps": 12 },
+                  { "id": "dumbbell_single_arm_row", "sets": 3, "reps": 10 },
+                  { "id": "face_pulls", "sets": 3, "reps": 12 },
+                  { "id": "barbell_curl", "sets": 3, "reps": 12 },
+                  { "id": "hammer_curl", "sets": 3, "reps": 12 },
+                  { "id": "superman", "sets": 3, "reps": 12 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Strength",
+                "exercises": [
+                  { "id": "barbell_squat", "sets": 3, "reps": 8 },
+                  { "id": "dumbbell_floor_press", "sets": 3, "reps": 10 },
+                  { "id": "trx_row", "sets": 3, "reps": 10 },
+                  { "id": "kettlebell_swing", "sets": 3, "reps": 15 },
+                  { "id": "battle_ropes", "sets": 3, "duration": 1, "note": "20 sec bursts" },
+                  { "id": "sit_ups", "sets": 3, "reps": 15 },
+                  { "id": "side_planks", "sets": 2, "duration": 1, "note": "each side 1 minute" }
+                ]
+              }
+            ]
+          },
+
+          {
+            "label": "Week 2",
+            "days": [
+              {
+                "label": "Day 1 – Upper Body Push",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 5 },
+                  { "id": "dumbbell_bench_press", "sets": 3, "reps": 10 },
+                  { "id": "machine_chest_press", "sets": 3, "reps": 10 },
+                  { "id": "dumbbell_shoulder_press", "sets": 3, "reps": 10 },
+                  { "id": "dumbbell_lateral_raise", "sets": 3, "reps": 12 },
+                  { "id": "cable_triceps_pushdown", "sets": 3, "reps": 12 },
+                  { "id": "overhead_triceps_extension", "sets": 3, "reps": 12 },
+                  { "id": "plank", "sets": 3, "duration": 3, "note": "each set 1 minute" }
+                ]
+              },
+              {
+                "label": "Day 2 – Lower Body",
+                "exercises": [
+                  { "id": "treadmill_walking", "duration": 5 },
+                  { "id": "goblet_squat", "sets": 3, "reps": 12 },
+                  { "id": "leg_press", "sets": 3, "reps": 12 },
+                  { "id": "romanian_deadlift", "sets": 3, "reps": 10 },
+                  { "id": "glute_bridge", "sets": 3, "reps": 15 },
+                  { "id": "calf_raise", "sets": 3, "reps": 15 },
+                  { "id": "side_leg_raise", "sets": 2, "reps": 15 },
+                  { "id": "dead_bugs", "sets": 3, "reps": 10 }
+                ]
+              },
+              {
+                "label": "Day 3 – Active Recovery",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 10 },
+                  { "id": "thoracic_foam_rolling", "duration": 10 },
+                  { "id": "sciatic_nerve_floss", "sets": 2, "reps": 10 },
+                  { "id": "banded_hip_mobilization", "sets": 2, "reps": 10 },
+                  { "id": "90_90_hip_rotation", "sets": 2, "reps": 10 }
+                ]
+              },
+              {
+                "label": "Day 4 – Upper Body Pull",
+                "exercises": [
+                  { "id": "treadmill_intervals", "duration": 5 },
+                  { "id": "lat_pulldown", "sets": 3, "reps": 12 },
+                  { "id": "seated_row", "sets": 3, "reps": 12 },
+                  { "id": "dumbbell_single_arm_row", "sets": 3, "reps": 10 },
+                  { "id": "face_pulls", "sets": 3, "reps": 12 },
+                  { "id": "barbell_curl", "sets": 3, "reps": 12 },
+                  { "id": "hammer_curl", "sets": 3, "reps": 12 },
+                  { "id": "superman", "sets": 3, "reps": 12 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Strength",
+                "exercises": [
+                  { "id": "barbell_squat", "sets": 3, "reps": 8 },
+                  { "id": "dumbbell_floor_press", "sets": 3, "reps": 10 },
+                  { "id": "trx_row", "sets": 3, "reps": 10 },
+                  { "id": "kettlebell_swing", "sets": 3, "reps": 15 },
+                  { "id": "battle_ropes", "sets": 3, "duration": 1, "note": "20 sec bursts" },
+                  { "id": "sit_ups", "sets": 3, "reps": 15 },
+                  { "id": "side_planks", "sets": 2, "duration": 2, "note": "each side 1 minute" }
+                ]
+              }
+            ]
+          },
+
+          {
+            "label": "Week 3",
+            "days": [
+              {
+                "label": "Day 1 – Upper Body Push",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 5 },
+                  { "id": "dumbbell_bench_press", "sets": 4, "reps": 10 },
+                  { "id": "machine_chest_press", "sets": 4, "reps": 10 },
+                  { "id": "dumbbell_shoulder_press", "sets": 4, "reps": 10 },
+                  { "id": "dumbbell_lateral_raise", "sets": 4, "reps": 12 },
+                  { "id": "cable_triceps_pushdown", "sets": 4, "reps": 12 },
+                  { "id": "overhead_triceps_extension", "sets": 4, "reps": 12 },
+                  { "id": "plank", "sets": 3, "duration": 3, "note": "each set 1 minute" }
+                ]
+              },
+              {
+                "label": "Day 2 – Lower Body",
+                "exercises": [
+                  { "id": "treadmill_walking", "duration": 5 },
+                  { "id": "goblet_squat", "sets": 4, "reps": 12 },
+                  { "id": "leg_press", "sets": 4, "reps": 12 },
+                  { "id": "romanian_deadlift", "sets": 4, "reps": 10 },
+                  { "id": "glute_bridge", "sets": 4, "reps": 15 },
+                  { "id": "calf_raise", "sets": 4, "reps": 15 },
+                  { "id": "side_leg_raise", "sets": 4, "reps": 15 },
+                  { "id": "dead_bugs", "sets": 4, "reps": 10 }
+                ]
+              },
+              {
+                "label": "Day 3 – Active Recovery",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 20 },
+                  { "id": "thoracic_foam_rolling", "duration": 20 },
+                  { "id": "sciatic_nerve_floss", "sets": 3, "reps": 10 },
+                  { "id": "banded_hip_mobilization", "sets": 3, "reps": 10 },
+                  { "id": "90_90_hip_rotation", "sets": 3, "reps": 10 }
+                ]
+              },
+              {
+                "label": "Day 4 – Upper Body Pull",
+                "exercises": [
+                  { "id": "treadmill_intervals", "duration": 5 },
+                  { "id": "lat_pulldown", "sets": 4, "reps": 12 },
+                  { "id": "seated_row", "sets": 4, "reps": 12 },
+                  { "id": "dumbbell_single_arm_row", "sets": 4, "reps": 10 },
+                  { "id": "face_pulls", "sets": 4, "reps": 12 },
+                  { "id": "barbell_curl", "sets": 4, "reps": 12 },
+                  { "id": "hammer_curl", "sets": 4, "reps": 12 },
+                  { "id": "superman", "sets": 4, "reps": 12 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Strength",
+                "exercises": [
+                  { "id": "barbell_squat", "sets": 4, "reps": 8 },
+                  { "id": "dumbbell_floor_press", "sets": 4, "reps": 10 },
+                  { "id": "trx_row", "sets": 4, "reps": 10 },
+                  { "id": "kettlebell_swing", "sets": 4, "reps": 15 },
+                  { "id": "battle_ropes", "sets": 3, "duration": 2, "note": "30 sec bursts" },
+                  { "id": "sit_ups", "sets": 3, "reps": 15 },
+                  { "id": "side_planks", "sets": 3, "duration": 3, "note": "each side 1 minute" }
+                ]
+              }
+            ]
+          },
+
+          {
+            "label": "Week 4",
+            "days": [
+              {
+                "label": "Day 1 – Upper Body Push",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 5 },
+                  { "id": "dumbbell_bench_press", "sets": 4, "reps": 10 },
+                  { "id": "machine_chest_press", "sets": 4, "reps": 10 },
+                  { "id": "dumbbell_shoulder_press", "sets": 4, "reps": 10 },
+                  { "id": "dumbbell_lateral_raise", "sets": 4, "reps": 12 },
+                  { "id": "cable_triceps_pushdown", "sets": 4, "reps": 12 },
+                  { "id": "overhead_triceps_extension", "sets": 4, "reps": 12 },
+                  { "id": "plank", "sets": 3, "duration": 3, "note": "each set 1 minute" }
+                ]
+              },
+              {
+                "label": "Day 2 – Lower Body",
+                "exercises": [
+                  { "id": "treadmill_walking", "duration": 5 },
+                  { "id": "goblet_squat", "sets": 4, "reps": 12 },
+                  { "id": "leg_press", "sets": 4, "reps": 12 },
+                  { "id": "romanian_deadlift", "sets": 4, "reps": 10 },
+                  { "id": "glute_bridge", "sets": 4, "reps": 15 },
+                  { "id": "calf_raise", "sets": 4, "reps": 15 },
+                  { "id": "side_leg_raise", "sets": 4, "reps": 15 },
+                  { "id": "dead_bugs", "sets": 4, "reps": 10 }
+                ]
+              },
+              {
+                "label": "Day 3 – Active Recovery",
+                "exercises": [
+                  { "id": "incline_treadmill_walk", "duration": 20 },
+                  { "id": "thoracic_foam_rolling", "duration": 20 },
+                  { "id": "sciatic_nerve_floss", "sets": 3, "reps": 10 },
+                  { "id": "banded_hip_mobilization", "sets": 3, "reps": 10 },
+                  { "id": "90_90_hip_rotation", "sets": 3, "reps": 10 }
+                ]
+              },
+              {
+                "label": "Day 4 – Upper Body Pull",
+                "exercises": [
+                  { "id": "treadmill_intervals", "duration": 5 },
+                  { "id": "lat_pulldown", "sets": 4, "reps": 12 },
+                  { "id": "seated_row", "sets": 4, "reps": 12 },
+                  { "id": "dumbbell_single_arm_row", "sets": 4, "reps": 10 },
+                  { "id": "face_pulls", "sets": 4, "reps": 12 },
+                  { "id": "barbell_curl", "sets": 4, "reps": 12 },
+                  { "id": "hammer_curl", "sets": 4, "reps": 12 },
+                  { "id": "superman", "sets": 4, "reps": 12 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Strength",
+                "exercises": [
+                  { "id": "barbell_squat", "sets": 4, "reps": 8 },
+                  { "id": "dumbbell_floor_press", "sets": 4, "reps": 10 },
+                  { "id": "trx_row", "sets": 4, "reps": 10 },
+                  { "id": "kettlebell_swing", "sets": 4, "reps": 15 },
+                  { "id": "battle_ropes", "sets": 3, "duration": 2, "note": "30 sec bursts" },
+                  { "id": "sit_ups", "sets": 3, "reps": 15 },
+                  { "id": "side_planks", "sets": 3, "duration": 3, "note": "each side 1 minute" }
+                ]
+              }
+            ]
+          }
+
+        ]
+      },
+
+      "muscle_gain_intermediate": {
+        "id": "muscle_gain_intermediate",
+        "name": "Muscle Gain Intermediate",
+        "level": "intermediate",
+        "type": "musclegain",
+        "createdBy": "admin",
+        "createdAt": "2025-11-08T00:37:00Z",
+        "weeks": [
+          {
+            "label": "Week 1",
+            "days": [
+              {
+                "label": "Day 1 – Chest & Triceps",
+                "exercises": [
+                  { "id": "barbell_bench_press", "sets": 4, "reps": 8 },
+                  { "id": "incline_dumbbell_press", "sets": 3, "reps": 10 },
+                  { "id": "cable_fly", "sets": 3, "reps": 12 },
+                  { "id": "dip", "sets": 3, "reps": 10 },
+                  { "id": "skull_crusher", "sets": 3, "reps": 12 },
+                  { "id": "overhead_triceps_extension", "sets": 3, "reps": 12 },
+                  { "id": "treadmill_intervals", "duration": 10 }
+                ]
+              },
+              {
+                "label": "Day 2 – Legs & Core",
+                "exercises": [
+                  { "id": "barbell_squat", "sets": 4, "reps": 8 },
+                  { "id": "leg_press", "sets": 3, "reps": 12 },
+                  { "id": "romanian_deadlift", "sets": 3, "reps": 10 },
+                  { "id": "walking_lunge", "sets": 3, "reps": 12, "note": "each leg" },
+                  { "id": "calf_raise", "sets": 4, "reps": 15 },
+                  { "id": "leg_raises", "sets": 3, "reps": 15 },
+                  { "id": "russian_twists", "sets": 3, "reps": 20 }
+                ]
+              },
+              {
+                "label": "Day 3 – Back & Biceps",
+                "exercises": [
+                  { "id": "barbell_bent_over_row", "sets": 4, "reps": 8 },
+                  { "id": "lat_pulldown", "sets": 3, "reps": 12 },
+                  { "id": "single_arm_t_bar_row", "sets": 3, "reps": 10 },
+                  { "id": "chin_up", "sets": 3, "reps": 8 },
+                  { "id": "cable_curl", "sets": 3, "reps": 12 },
+                  { "id": "hammer_curl", "sets": 3, "reps": 12 },
+                  { "id": "superman", "sets": 3, "reps": 15 }
+                ]
+              },
+              {
+                "label": "Day 4 – Shoulders & Mobility",
+                "exercises": [
+                  { "id": "dumbbell_shoulder_press", "sets": 4, "reps": 10 },
+                  { "id": "rear_delt_fly", "sets": 3, "reps": 12 },
+                  { "id": "face_pulls", "sets": 3, "reps": 12 },
+                  { "id": "landmine_press", "sets": 3, "reps": 10 },
+                  { "id": "shoulder_controlled_rotation", "sets": 2, "reps": 10 },
+                  { "id": "thoracic_foam_rolling", "duration": 10 },
+                  { "id": "90_90_hip_rotation", "sets": 2, "reps": 10 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Power",
+                "exercises": [
+                  { "id": "barbell_deadlift", "sets": 4, "reps": 6 },
+                  { "id": "front_squat", "sets": 3, "reps": 8 },
+                  { "id": "dumbbell_floor_press", "sets": 3, "reps": 10 },
+                  { "id": "inverted_row", "sets": 3, "reps": 10 },
+                  { "id": "battle_ropes", "sets": 5, "duration": 5, "note": "30 sec on / 30 sec off" },
+                  { "id": "mountain_climbers", "sets": 3, "duration": 3 },
+                  { "id": "plank", "sets": 3, "duration": 3 }
+                ]
+              }
+            ]
+          },
+
+          {
+            "label": "Week 2",
+            "days": [
+              {
+                "label": "Day 1 – Chest & Triceps",
+                "exercises": [
+                  { "id": "barbell_bench_press", "sets": 4, "reps": 8 },
+                  { "id": "incline_dumbbell_press", "sets": 3, "reps": 10 },
+                  { "id": "cable_fly", "sets": 3, "reps": 12 },
+                  { "id": "dip", "sets": 3, "reps": 10 },
+                  { "id": "skull_crusher", "sets": 3, "reps": 12 },
+                  { "id": "overhead_triceps_extension", "sets": 3, "reps": 12 },
+                  { "id": "treadmill_intervals", "duration": 10 }
+                ]
+              },
+              {
+                "label": "Day 2 – Legs & Core",
+                "exercises": [
+                  { "id": "barbell_squat", "sets": 4, "reps": 8 },
+                  { "id": "leg_press", "sets": 3, "reps": 12 },
+                  { "id": "romanian_deadlift", "sets": 3, "reps": 10 },
+                  { "id": "walking_lunge", "sets": 3, "reps": 12, "note": "each leg" },
+                  { "id": "calf_raise", "sets": 4, "reps": 15 },
+                  { "id": "leg_raises", "sets": 3, "reps": 15 },
+                  { "id": "russian_twists", "sets": 3, "reps": 20 }
+                ]
+              },
+              {
+                "label": "Day 3 – Back & Biceps",
+                "exercises": [
+                  { "id": "barbell_bent_over_row", "sets": 4, "reps": 8 },
+                  { "id": "lat_pulldown", "sets": 3, "reps": 12 },
+                  { "id": "single_arm_t_bar_row", "sets": 3, "reps": 10 },
+                  { "id": "chin_up", "sets": 3, "reps": 8 },
+                  { "id": "cable_curl", "sets": 3, "reps": 12 },
+                  { "id": "hammer_curl", "sets": 3, "reps": 12 },
+                  { "id": "superman", "sets": 3, "reps": 15 }
+                ]
+              },
+              {
+                "label": "Day 4 – Shoulders & Mobility",
+                "exercises": [
+                  { "id": "dumbbell_shoulder_press", "sets": 4, "reps": 10 },
+                  { "id": "rear_delt_fly", "sets": 3, "reps": 12 },
+                  { "id": "face_pulls", "sets": 3, "reps": 12 },
+                  { "id": "landmine_press", "sets": 3, "reps": 10 },
+                  { "id": "shoulder_controlled_rotation", "sets": 2, "reps": 10 },
+                  { "id": "thoracic_foam_rolling", "duration": 10 },
+                  { "id": "90_90_hip_rotation", "sets": 2, "reps": 10 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Power",
+                "exercises": [
+                  { "id": "barbell_deadlift", "sets": 4, "reps": 6 },
+                  { "id": "front_squat", "sets": 3, "reps": 8 },
+                  { "id": "dumbbell_floor_press", "sets": 3, "reps": 10 },
+                  { "id": "inverted_row", "sets": 3, "reps": 10 },
+                  { "id": "battle_ropes", "sets": 5, "duration": 5, "note": "30 sec on / 30 sec off" },
+                  { "id": "mountain_climbers", "sets": 3, "duration": 3 },
+                  { "id": "plank", "sets": 3, "duration": 3 }
+                ]
+              }
+            ]
+          },
+
+          {
+            "label": "Week 3",
+            "days": [
+              {
+                "label": "Day 1 – Chest & Triceps",
+                "exercises": [
+                  { "id": "barbell_bench_press", "sets": 4, "reps": 8 },
+                  { "id": "incline_dumbbell_press", "sets": 3, "reps": 10 },
+                  { "id": "cable_fly", "sets": 3, "reps": 12 },
+                  { "id": "dip", "sets": 3, "reps": 10 },
+                  { "id": "skull_crusher", "sets": 3, "reps": 12 },
+                  { "id": "overhead_triceps_extension", "sets": 3, "reps": 12 },
+                  { "id": "treadmill_intervals", "duration": 10 }
+                ]
+              },
+              {
+                "label": "Day 2 – Legs & Core",
+                "exercises": [
+                  { "id": "barbell_squat", "sets": 4, "reps": 8 },
+                  { "id": "leg_press", "sets": 3, "reps": 12 },
+                  { "id": "romanian_deadlift", "sets": 3, "reps": 10 },
+                  { "id": "walking_lunge", "sets": 3, "reps": 12, "note": "each leg" },
+                  { "id": "calf_raise", "sets": 4, "reps": 15 },
+                  { "id": "leg_raises", "sets": 3, "reps": 15 },
+                  { "id": "russian_twists", "sets": 3, "reps": 20 }
+                ]
+              },
+              {
+                "label": "Day 3 – Back & Biceps",
+                "exercises": [
+                  { "id": "barbell_bent_over_row", "sets": 4, "reps": 8 },
+                  { "id": "lat_pulldown", "sets": 3, "reps": 12 },
+                  { "id": "single_arm_t_bar_row", "sets": 3, "reps": 10 },
+                  { "id": "chin_up", "sets": 3, "reps": 8 },
+                  { "id": "cable_curl", "sets": 3, "reps": 12 },
+                  { "id": "hammer_curl", "sets": 3, "reps": 12 },
+                  { "id": "superman", "sets": 3, "reps": 15 }
+                ]
+              },
+              {
+                "label": "Day 4 – Shoulders & Mobility",
+                "exercises": [
+                  { "id": "dumbbell_shoulder_press", "sets": 4, "reps": 10 },
+                  { "id": "rear_delt_fly", "sets": 3, "reps": 12 },
+                  { "id": "face_pulls", "sets": 3, "reps": 12 },
+                  { "id": "landmine_press", "sets": 3, "reps": 10 },
+                  { "id": "shoulder_controlled_rotation", "sets": 2, "reps": 10 },
+                  { "id": "thoracic_foam_rolling", "duration": 10 },
+                  { "id": "90_90_hip_rotation", "sets": 2, "reps": 10 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Power",
+                "exercises": [
+                  { "id": "barbell_deadlift", "sets": 4, "reps": 6 },
+                  { "id": "front_squat", "sets": 3, "reps": 8 },
+                  { "id": "dumbbell_floor_press", "sets": 3, "reps": 10 },
+                  { "id": "inverted_row", "sets": 3, "reps": 10 },
+                  { "id": "battle_ropes", "sets": 5, "duration": 5, "note": "30 sec on / 30 sec off" },
+                  { "id": "mountain_climbers", "sets": 3, "duration": 3 },
+                  { "id": "plank", "sets": 3, "duration": 3 }
+                ]
+              }
+            ]
+          },
+
+          {
+            "label": "Week 4",
+            "days": [
+              {
+                "label": "Day 1 – Chest & Triceps",
+                "exercises": [
+                  { "id": "barbell_bench_press", "sets": 4, "reps": 8 },
+                  { "id": "incline_dumbbell_press", "sets": 3, "reps": 10 },
+                  { "id": "cable_fly", "sets": 3, "reps": 12 },
+                  { "id": "dip", "sets": 3, "reps": 10 },
+                  { "id": "skull_crusher", "sets": 3, "reps": 12 },
+                  { "id": "overhead_triceps_extension", "sets": 3, "reps": 12 },
+                  { "id": "treadmill_intervals", "duration": 10 }
+                ]
+              },
+              {
+                "label": "Day 2 – Legs & Core",
+                "exercises": [
+                  { "id": "barbell_squat", "sets": 4, "reps": 8 },
+                  { "id": "leg_press", "sets": 3, "reps": 12 },
+                  { "id": "romanian_deadlift", "sets": 3, "reps": 10 },
+                  { "id": "walking_lunge", "sets": 3, "reps": 12, "note": "each leg" },
+                  { "id": "calf_raise", "sets": 4, "reps": 15 },
+                  { "id": "leg_raises", "sets": 3, "reps": 15 },
+                  { "id": "russian_twists", "sets": 3, "reps": 20 }
+                ]
+              },
+              {
+                "label": "Day 3 – Back & Biceps",
+                "exercises": [
+                  { "id": "barbell_bent_over_row", "sets": 4, "reps": 8 },
+                  { "id": "lat_pulldown", "sets": 3, "reps": 12 },
+                  { "id": "single_arm_t_bar_row", "sets": 3, "reps": 10 },
+                  { "id": "chin_up", "sets": 3, "reps": 8 },
+                  { "id": "cable_curl", "sets": 3, "reps": 12 },
+                  { "id": "hammer_curl", "sets": 3, "reps": 12 },
+                  { "id": "superman", "sets": 3, "reps": 15 }
+                ]
+              },
+              {
+                "label": "Day 4 – Shoulders & Mobility",
+                "exercises": [
+                  { "id": "dumbbell_shoulder_press", "sets": 4, "reps": 10 },
+                  { "id": "rear_delt_fly", "sets": 3, "reps": 12 },
+                  { "id": "face_pulls", "sets": 3, "reps": 12 },
+                  { "id": "landmine_press", "sets": 3, "reps": 10 },
+                  { "id": "shoulder_controlled_rotation", "sets": 2, "reps": 10 },
+                  { "id": "thoracic_foam_rolling", "duration": 10 },
+                  { "id": "90_90_hip_rotation", "sets": 2, "reps": 10 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Power",
+                "exercises": [
+                  { "id": "barbell_deadlift", "sets": 4, "reps": 6 },
+                  { "id": "front_squat", "sets": 3, "reps": 8 },
+                  { "id": "dumbbell_floor_press", "sets": 3, "reps": 10 },
+                  { "id": "inverted_row", "sets": 3, "reps": 10 },
+                  { "id": "battle_ropes", "sets": 5, "duration": 5, "note": "30 sec on / 30 sec off" },
+                  { "id": "mountain_climbers", "sets": 3, "duration": 3 },
+                  { "id": "plank", "sets": 3, "duration": 3 }
+                ]
+              }
+            ]
+          }
+
+        ]
+      },
+
+      "muscle_gain_advanced": {
+        "id": "muscle_gain_advanced",
+        "name": "Muscle Gain Advanced",
+        "level": "advanced",
+        "type": "musclegain",
+        "createdBy": "admin",
+        "createdAt": "2025-11-08T01:00:00Z",
+        "weeks": [
+          {
+            "label": "Week 1",
+            "days": [
+              {
+                "label": "Day 1 – Push Power",
+                "exercises": [
+                  { "id": "barbell_bench_press", "sets": 5, "reps": 5 },
+                  { "id": "incline_archer_push_up", "sets": 3, "reps": 8 },
+                  { "id": "cable_fly", "sets": 3, "reps": 12 },
+                  { "id": "landmine_press", "sets": 3, "reps": 10 },
+                  { "id": "dumbbell_lateral_raise", "sets": 3, "reps": 15 },
+                  { "id": "close_grip_bench", "sets": 3, "reps": 10 },
+                  { "id": "skull_crusher", "sets": 3, "reps": 12 }
+                ]
+              },
+              {
+                "label": "Day 2 – Pull Power",
+                "exercises": [
+                  { "id": "pendlay_row", "sets": 5, "reps": 5 },
+                  { "id": "chin_up", "sets": 4, "reps": 8 },
+                  { "id": "landmine_t_bar_row", "sets": 3, "reps": 10 },
+                  { "id": "chest_supported_dumbbell_row", "sets": 3, "reps": 12 },
+                  { "id": "preacher_curl", "sets": 3, "reps": 12 },
+                  { "id": "cable_curl", "sets": 3, "reps": 15 },
+                  { "id": "dead_hang", "duration": 2 }
+                ]
+              },
+              {
+                "label": "Day 3 – Legs & Core",
+                "exercises": [
+                  { "id": "front_squat", "sets": 4, "reps": 6 },
+                  { "id": "hack_squat", "sets": 3, "reps": 10 },
+                  { "id": "bulgarian_split_squat", "sets": 3, "reps": 10, "note": "each leg" },
+                  { "id": "hip_thrust", "sets": 4, "reps": 12 },
+                  { "id": "nordic_hamstring_curl", "sets": 3, "reps": 8 },
+                  { "id": "hanging_knee_raise", "sets": 3, "reps": 12 },
+                  { "id": "supine_single_leg_raise", "sets": 3, "reps": 15 }
+                ]
+              },
+              {
+                "label": "Day 4 – Conditioning & Mobility",
+                "exercises": [
+                  { "id": "treadmill_running", "duration": 20 },
+                  { "id": "mountain_climbers", "sets": 3, "duration": 1 },
+                  { "id": "spider_man_push_up", "sets": 3, "reps": 10 },
+                  { "id": "med_ball_wood_chop", "sets": 3, "reps": 15 },
+                  { "id": "shoulder_controlled_rotation", "sets": 2, "reps": 10 },
+                  { "id": "90_90_hip_rotation", "sets": 2, "reps": 10 },
+                  { "id": "thoracic_foam_rolling", "duration": 10 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Strength",
+                "exercises": [
+                  { "id": "barbell_deadlift", "sets": 5, "reps": 5 },
+                  { "id": "cyclist_squat", "sets": 3, "reps": 10 },
+                  { "id": "dumbbell_bench_press", "sets": 3, "reps": 10 },
+                  { "id": "gorilla_row", "sets": 3, "reps": 12 },
+                  { "id": "renegade_row", "sets": 3, "reps": 10 },
+                  { "id": "battle_ropes", "sets": 5, "duration": 1, "note": "30 sec on / 30 sec off" },
+                  { "id": "plank", "sets": 3, "duration": 1 }
+                ]
+              }
+            ]
+          },
+
+          {
+            "label": "Week 2",
+            "days": [
+              {
+                "label": "Day 1 – Push Power",
+                "exercises": [
+                  { "id": "barbell_bench_press", "sets": 5, "reps": 5 },
+                  { "id": "incline_archer_push_up", "sets": 3, "reps": 8 },
+                  { "id": "cable_fly", "sets": 3, "reps": 12 },
+                  { "id": "landmine_press", "sets": 3, "reps": 10 },
+                  { "id": "dumbbell_lateral_raise", "sets": 3, "reps": 15 },
+                  { "id": "close_grip_bench", "sets": 3, "reps": 10 },
+                  { "id": "skull_crusher", "sets": 3, "reps": 12 }
+                ]
+              },
+              {
+                "label": "Day 2 – Pull Power",
+                "exercises": [
+                  { "id": "pendlay_row", "sets": 5, "reps": 5 },
+                  { "id": "chin_up", "sets": 4, "reps": 8 },
+                  { "id": "landmine_t_bar_row", "sets": 3, "reps": 10 },
+                  { "id": "chest_supported_dumbbell_row", "sets": 3, "reps": 12 },
+                  { "id": "preacher_curl", "sets": 3, "reps": 12 },
+                  { "id": "cable_curl", "sets": 3, "reps": 15 },
+                  { "id": "dead_hang", "duration": 2 }
+                ]
+              },
+              {
+                "label": "Day 3 – Legs & Core",
+                "exercises": [
+                  { "id": "front_squat", "sets": 4, "reps": 6 },
+                  { "id": "hack_squat", "sets": 3, "reps": 10 },
+                  { "id": "bulgarian_split_squat", "sets": 3, "reps": 10, "note": "each leg" },
+                  { "id": "hip_thrust", "sets": 4, "reps": 12 },
+                  { "id": "nordic_hamstring_curl", "sets": 3, "reps": 8 },
+                  { "id": "hanging_knee_raise", "sets": 3, "reps": 12 },
+                  { "id": "supine_single_leg_raise", "sets": 3, "reps": 15 }
+                ]
+              },
+              {
+                "label": "Day 4 – Conditioning & Mobility",
+                "exercises": [
+                  { "id": "treadmill_running", "duration": 20 },
+                  { "id": "mountain_climbers", "sets": 3, "duration": 1 },
+                  { "id": "spider_man_push_up", "sets": 3, "reps": 10 },
+                  { "id": "med_ball_wood_chop", "sets": 3, "reps": 15 },
+                  { "id": "shoulder_controlled_rotation", "sets": 2, "reps": 10 },
+                  { "id": "90_90_hip_rotation", "sets": 2, "reps": 10 },
+                  { "id": "thoracic_foam_rolling", "duration": 10 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Strength",
+                "exercises": [
+                  { "id": "barbell_deadlift", "sets": 5, "reps": 5 },
+                  { "id": "cyclist_squat", "sets": 3, "reps": 10 },
+                  { "id": "dumbbell_bench_press", "sets": 3, "reps": 10 },
+                  { "id": "gorilla_row", "sets": 3, "reps": 12 },
+                  { "id": "renegade_row", "sets": 3, "reps": 10 },
+                  { "id": "battle_ropes", "sets": 5, "duration": 1, "note": "30 sec on / 30 sec off" },
+                  { "id": "plank", "sets": 3, "duration": 1 }
+                ]
+              }
+            ]
+          },
+
+          {
+            "label": "Week 3",
+            "days": [
+              {
+                "label": "Day 1 – Push Power",
+                "exercises": [
+                  { "id": "barbell_bench_press", "sets": 5, "reps": 5 },
+                  { "id": "incline_archer_push_up", "sets": 3, "reps": 8 },
+                  { "id": "cable_fly", "sets": 3, "reps": 12 },
+                  { "id": "landmine_press", "sets": 3, "reps": 10 },
+                  { "id": "dumbbell_lateral_raise", "sets": 3, "reps": 15 },
+                  { "id": "close_grip_bench", "sets": 3, "reps": 10 },
+                  { "id": "skull_crusher", "sets": 3, "reps": 12 }
+                ]
+              },
+              {
+                "label": "Day 2 – Pull Power",
+                "exercises": [
+                  { "id": "pendlay_row", "sets": 5, "reps": 5 },
+                  { "id": "chin_up", "sets": 4, "reps": 8 },
+                  { "id": "landmine_t_bar_row", "sets": 3, "reps": 10 },
+                  { "id": "chest_supported_dumbbell_row", "sets": 3, "reps": 12 },
+                  { "id": "preacher_curl", "sets": 3, "reps": 12 },
+                  { "id": "cable_curl", "sets": 3, "reps": 15 },
+                  { "id": "dead_hang", "duration": 2 }
+                ]
+              },
+              {
+                "label": "Day 3 – Legs & Core",
+                "exercises": [
+                  { "id": "front_squat", "sets": 4, "reps": 6 },
+                  { "id": "hack_squat", "sets": 3, "reps": 10 },
+                  { "id": "bulgarian_split_squat", "sets": 3, "reps": 10, "note": "each leg" },
+                  { "id": "hip_thrust", "sets": 4, "reps": 12 },
+                  { "id": "nordic_hamstring_curl", "sets": 3, "reps": 8 },
+                  { "id": "hanging_knee_raise", "sets": 3, "reps": 12 },
+                  { "id": "supine_single_leg_raise", "sets": 3, "reps": 15 }
+                ]
+              },
+              {
+                "label": "Day 4 – Conditioning & Mobility",
+                "exercises": [
+                  { "id": "treadmill_running", "duration": 20 },
+                  { "id": "mountain_climbers", "sets": 3, "duration": 1 },
+                  { "id": "spider_man_push_up", "sets": 3, "reps": 10 },
+                  { "id": "med_ball_wood_chop", "sets": 3, "reps": 15 },
+                  { "id": "shoulder_controlled_rotation", "sets": 2, "reps": 10 },
+                  { "id": "90_90_hip_rotation", "sets": 2, "reps": 10 },
+                  { "id": "thoracic_foam_rolling", "duration": 10 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Strength",
+                "exercises": [
+                  { "id": "barbell_deadlift", "sets": 5, "reps": 5 },
+                  { "id": "cyclist_squat", "sets": 3, "reps": 10 },
+                  { "id": "dumbbell_bench_press", "sets": 3, "reps": 10 },
+                  { "id": "gorilla_row", "sets": 3, "reps": 12 },
+                  { "id": "renegade_row", "sets": 3, "reps": 10 },
+                  { "id": "battle_ropes", "sets": 5, "duration": 1, "note": "30 sec on / 30 sec off" },
+                  { "id": "plank", "sets": 3, "duration": 1 }
+                ]
+              }
+            ]
+          },
+
+          {
+            "label": "Week 4",
+            "days": [
+              {
+                "label": "Day 1 – Push Power",
+                "exercises": [
+                  { "id": "barbell_bench_press", "sets": 5, "reps": 5 },
+                  { "id": "incline_archer_push_up", "sets": 3, "reps": 8 },
+                  { "id": "cable_fly", "sets": 3, "reps": 12 },
+                  { "id": "landmine_press", "sets": 3, "reps": 10 },
+                  { "id": "dumbbell_lateral_raise", "sets": 3, "reps": 15 },
+                  { "id": "close_grip_bench", "sets": 3, "reps": 10 },
+                  { "id": "skull_crusher", "sets": 3, "reps": 12 }
+                ]
+              },
+              {
+                "label": "Day 2 – Pull Power",
+                "exercises": [
+                  { "id": "pendlay_row", "sets": 5, "reps": 5 },
+                  { "id": "chin_up", "sets": 4, "reps": 8 },
+                  { "id": "landmine_t_bar_row", "sets": 3, "reps": 10 },
+                  { "id": "chest_supported_dumbbell_row", "sets": 3, "reps": 12 },
+                  { "id": "preacher_curl", "sets": 3, "reps": 12 },
+                  { "id": "cable_curl", "sets": 3, "reps": 15 },
+                  { "id": "dead_hang", "duration": 2 }
+                ]
+              },
+              {
+                "label": "Day 3 – Legs & Core",
+                "exercises": [
+                  { "id": "front_squat", "sets": 4, "reps": 6 },
+                  { "id": "hack_squat", "sets": 3, "reps": 10 },
+                  { "id": "bulgarian_split_squat", "sets": 3, "reps": 10, "note": "each leg" },
+                  { "id": "hip_thrust", "sets": 4, "reps": 12 },
+                  { "id": "nordic_hamstring_curl", "sets": 3, "reps": 8 },
+                  { "id": "hanging_knee_raise", "sets": 3, "reps": 12 },
+                  { "id": "supine_single_leg_raise", "sets": 3, "reps": 15 }
+                ]
+              },
+              {
+                "label": "Day 4 – Conditioning & Mobility",
+                "exercises": [
+                  { "id": "treadmill_running", "duration": 20 },
+                  { "id": "mountain_climbers", "sets": 3, "duration": 1 },
+                  { "id": "spider_man_push_up", "sets": 3, "reps": 10 },
+                  { "id": "med_ball_wood_chop", "sets": 3, "reps": 15 },
+                  { "id": "shoulder_controlled_rotation", "sets": 2, "reps": 10 },
+                  { "id": "90_90_hip_rotation", "sets": 2, "reps": 10 },
+                  { "id": "thoracic_foam_rolling", "duration": 10 }
+                ]
+              },
+              {
+                "label": "Day 5 – Full Body Strength",
+                "exercises": [
+                  { "id": "barbell_deadlift", "sets": 5, "reps": 5 },
+                  { "id": "cyclist_squat", "sets": 3, "reps": 10 },
+                  { "id": "dumbbell_bench_press", "sets": 3, "reps": 10 },
+                  { "id": "gorilla_row", "sets": 3, "reps": 12 },
+                  { "id": "renegade_row", "sets": 3, "reps": 10 },
+                  { "id": "battle_ropes", "sets": 5, "duration": 1, "note": "30 sec on / 30 sec off" },
+                  { "id": "plank", "sets": 3, "duration": 1 }
+                ]
+              }
+            ]
+          }
+
+        ]
+      }
+
+    }
+  }
+}

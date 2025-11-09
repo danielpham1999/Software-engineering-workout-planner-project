@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ExerciseData } from "../types/Types";
-import { fetchExercises } from "../firebase/ExerciseService";
+import { fetchExercises } from "../firebase/WorkoutService";
 
 interface SearchPopUpProps {
     show: boolean
@@ -33,18 +33,28 @@ export default function SearchPopUp({ show, onClose, onSelectExercise, onCreateE
     const muscleOptions = [
         "Muscle group",
         "Full Body",
-        
-        "Chest", 
+        // Chest muscle group
+        "Middle Chest", 
+        "Outer Chest",
+        "Lower Chest",
+        "Upper Chest",
+        "Inner Chest",
+        // Shoulders and arms
         "Shoulders", 
-        "Bicep", 
-        "Tricep", 
-        
-        "Back",
+        "Biceps", 
+        "Triceps", 
+        "Forearms",
+        // Back muscle group
+        "Middle Back",
         "Lower Back",
         "Upper Back",
-        
+        "Lats",
+        "Traps",
+        "Rear Delts",
+        // Core
+        "Hip Flexors",
         "Core", 
-        
+        // Legs muscle group
         "Glutes", 
         "Hamstrings", 
         "Quads", 
@@ -60,7 +70,8 @@ export default function SearchPopUp({ show, onClose, onSelectExercise, onCreateE
         "Resistance Band", 
         "Exercise Mat",
 
-        "Cable Machine", 
+        "Cable Machine",
+        "Chest Press Machine", 
 
         "Smith Machine", 
         "Leg Press", 
@@ -71,6 +82,16 @@ export default function SearchPopUp({ show, onClose, onSelectExercise, onCreateE
         "Cardio Machine", 
         "Kettlebell", 
         "Ankle Station",
+        "Plate",
+        "Landmine Base",
+        "Medicine Ball",
+        "Dip Bars",
+        "Abs Wheel",
+        "Foam Roller",
+        "Treadmill",
+        "StairMaster",
+        "Battle Ropes",
+        "Pull-Up Bars",
     ]
     const exerciseTypeOptions = ["Type", "Strength", "Endurance", "Mobility"]
 
