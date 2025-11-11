@@ -98,6 +98,34 @@ export const getRecentWorkouts = async (userId: string): Promise<WorkoutData[]> 
   return workouts
 }
 
+// Fetch all workouts for a user (used by analytics)
+export const getAllWorkouts = async (userId: string): Promise<WorkoutData[]> => {
+  const workoutsRef = collection(db, 'users', userId, 'workouts')
+  const snapshot = await getDocs(query(workoutsRef, orderBy('createdAt', 'desc')))
+
+  const workouts: WorkoutData[] = []
+  for (const docSnap of snapshot.docs) {
+    const workout = docSnap.data() as WorkoutData
+    const workoutId = docSnap.id
+    const exercisesRef = collection(db, 'users', userId, 'workouts', workoutId, 'exerciseItems')
+    const exercisesSnap = await getDocs(exercisesRef)
+    const totalDuration = exercisesSnap.docs.reduce((sum, exDoc) => {
+      const ex = exDoc.data();
+      const duration = typeof ex.duration === 'number' ? ex.duration : 0;
+      return sum + duration;
+    }, 0)
+
+    workouts.push({
+      ...workout,
+      id: workoutId,
+      duration: totalDuration,
+      exercises: exercisesSnap.size
+    })
+  }
+
+  return workouts
+}
+
 export const clearAllWorkouts = async (userId: string) => {
   try {
     const workoutsRef = collection(db, 'users', userId, 'workouts');
