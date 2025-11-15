@@ -13,6 +13,10 @@ import { goalConfigs } from '../config/goalConfigs';
 import ProfileModal from '../components/ProfileModal';
 import SettingsModal from '../components/SettingsModal';
 import WorkoutsTabContent from '../components/WorkoutsTabContent';
+import { getUserProfile } from '../firebase/UserService';
+import type { UserProfile } from '../types/Types';
+import PlanSelectorModal from '../components/PlanSelectorModal';
+import { fetchUserPlan } from '../firebase/WorkoutService';
 
 export default function Dashboard() {
   const { currentUser, goal}= useAuth();
@@ -23,6 +27,36 @@ export default function Dashboard() {
   const config = goalConfigs[goal || 'general_fitness'] || goalConfigs.general_fitness;
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
+  const [showPlanSelector, setShowPlanSelector] = useState(false);
+  const [hasActivePlan, setHasActivePlan] = useState<boolean | null>(null);
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+
+  useEffect(() => {
+    const fetchUserProfile = async () => {
+      if (!currentUser) return;
+      try {
+        const profile = await getUserProfile(currentUser.uid);
+        setUserProfile(profile);
+      } catch (error) {
+        console.error('Failed to fetch user profile:', error);
+      }
+    };
+    fetchUserProfile();
+  }, [currentUser]);
+
+  useEffect(() => {
+    const checkPlan = async () => {
+      if (!currentUser) return;
+      try {
+        const plan = await fetchUserPlan(currentUser.uid);
+        setHasActivePlan(plan !== null);
+      } catch (error) {
+        console.error('Failed to check plan:', error);
+        setHasActivePlan(false);
+      }
+    };
+    checkPlan();
+  }, [currentUser]);
 
   //Fetch workouts inside useEffect
   useEffect(() => {
@@ -59,7 +93,7 @@ export default function Dashboard() {
   const handleLogout = async () => {
     try {
       await signOut(auth);
-      navigate('/auth');
+      navigate('/login', { replace: true });
     } catch (error) {
       console.error('Logout failed:', error);
     }
@@ -106,6 +140,19 @@ const getMetricValue = (metric: string) => {
   // TODO: Calculate real values from Firestore
   return '0';
 };
+
+const capitalizeFirstLetter = (name: string) => {
+    if (!name) return '';
+    return name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+  };
+
+  // Get display name
+  const getDisplayName = () => {
+    if (userProfile?.name) {
+      return capitalizeFirstLetter(userProfile.name);
+    }
+    return currentUser?.email?.split('@')[0] || 'User';
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-black text-white overflow-hidden">
@@ -163,7 +210,7 @@ const getMetricValue = (metric: string) => {
       <main className="relative max-w-7xl mx-auto px-6 py-8">
         {/* Welcome Section */}
         <div className="mb-8">
-          <h2 className="text-4xl font-bold mb-2">Welcome, {currentUser?.email?.split('@')[0]}! </h2>
+          <h2 className="text-4xl font-bold mb-2">Welcome, {getDisplayName()}! </h2>
           <p className="text-gray-400">{config.motivationalMessage}</p>
         </div>
         
@@ -302,8 +349,11 @@ const getMetricValue = (metric: string) => {
                     >
                       📊 View Analytics
                     </button>
-                    <button className="w-full px-4 py-2 bg-purple-500/20 hover:bg-purple-500/30 rounded-lg transition-all text-sm font-medium border border-purple-500/30">
-                      🎯 Create Plan
+                    <button
+                      onClick={() => navigate('/plan')}
+                      className="w-full px-4 py-2 bg-purple-500/20 hover:bg-purple-500/30 rounded-lg transition-all text-sm font-medium border border-purple-500/30"
+                    >
+                      {hasActivePlan ? '🎯 Manage Plan' : '🎯 Create Plan'}
                     </button>
                     <button
                       onClick={() => navigate('/meals')}
@@ -311,9 +361,21 @@ const getMetricValue = (metric: string) => {
                     >
                       🍽️ Meal Tracker
                     </button>
-                    <button className="w-full px-4 py-2 bg-pink-500/20 hover:bg-pink-500/30 rounded-lg transition-all text-sm font-medium border border-pink-500/30">
-                      🏆 View Goals
-                    </button>
+                    {hasActivePlan ? (
+                      <button
+                        onClick={() => setShowPlanSelector(true)}
+                        className="w-full px-4 py-2 bg-blue-500/20 hover:bg-blue-500/30 rounded-lg transition-all text-sm font-medium border border-blue-500/30"
+                      >
+                        🔄 Switch Plan
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => setShowPlanSelector(true)}
+                        className="w-full px-4 py-2 bg-purple-500/20 hover:bg-purple-500/30 rounded-lg transition-all text-sm font-medium border border-purple-500/30"
+                      >
+                        📋 Choose Workout Plan
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>
@@ -351,6 +413,16 @@ const getMetricValue = (metric: string) => {
         show={showTitleModal}
         onClose={() => setShowTitleModal(false)}
         onConfirm={handleConfirmTitle}
+      />
+      <PlanSelectorModal
+        show={showPlanSelector}
+        onClose={() => setShowPlanSelector(false)}
+        onPlanSelected={() => {
+          setShowPlanSelector(false);
+          setHasActivePlan(true);
+          // Optionally refresh the page or show a success message
+          alert('Workout plan assigned successfully!');
+        }}
       />
     </div>
   );

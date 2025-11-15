@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth, db} from "../firebase";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Zap } from "lucide-react";
 import { doc, setDoc } from "firebase/firestore";
 import { useAuth } from "../context/AuthContext";
+
 
 interface SignupProps {
   onToggle: () => void;
@@ -18,7 +19,11 @@ const Signup: React.FC<SignupProps> = ({ onToggle, initialGoal }) => {
   const [error, setError] = useState<string>("");
   const [selectedGoal, setSelectedGoal] = useState<string>(initialGoal ?? 'general');
   const navigate = useNavigate();
-   const { setGoal: setAuthGoal } = useAuth();
+  const { setGoal: setAuthGoal } = useAuth();
+  const routeLocation = useLocation();
+  const [loading, setLoading] = useState<boolean>(false);
+
+  const onboardingData = routeLocation.state?.onboardingData;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,25 +34,38 @@ const Signup: React.FC<SignupProps> = ({ onToggle, initialGoal }) => {
       return;
     }
 
+    if (!onboardingData) {
+      setError("Please complete the onboarding process first");
+      navigate('/goal-selection');
+      return;
+    }
+
+    setLoading(true);
+
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
 
        // Save user profile with goal to Firestore
       await setDoc(doc(db, "users", user.uid), {
+        uid: user.uid,
         email: user.email,
-        goal: selectedGoal,
+        name: onboardingData.name,
+        height: parseFloat(onboardingData.height),
+        heightUnit: onboardingData.heightUnit,
+        weight: parseFloat(onboardingData.weight),
+        weightUnit: onboardingData.weightUnit,
+        goal: onboardingData.goal,
+        experienceLevel: onboardingData.experienceLevel,
         createdAt: new Date().toISOString(),
-        workoutsCompleted: 0,
-        totalVolume: 0,
-        caloriesBurned: 0,
-        streak: 0,
+        onboardingCompleted: true,
       });
 
-      setAuthGoal(selectedGoal);
+      console.log('User created successfully:', user.uid);
 
-      navigate("/dashboard");
+      navigate("/dashboard", { replace: true });
     } catch (error: any) {
+      console.error('Signup error:', error);
       switch (error.code) {
         case "auth/email-already-in-use":
           setError("This email is already registered");
@@ -61,6 +79,7 @@ const Signup: React.FC<SignupProps> = ({ onToggle, initialGoal }) => {
         default:
           setError(error.message || "Signup failed");
       }
+      setLoading(false);
     }
   };
 

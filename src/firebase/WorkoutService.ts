@@ -1,6 +1,7 @@
 import { db } from '../firebase'
 import { collection, doc, setDoc, getDocs, query, getDoc, orderBy, limit, serverTimestamp, deleteDoc, writeBatch, updateDoc} from 'firebase/firestore'
 import type { WorkoutData, ExerciseData, WorkoutPlan, WorkoutDay, WorkoutWeek } from '../types/Types'
+import type { ExperienceLevel } from '../types/Types';
 
 // Save a workout to firestore with current user id
 export const saveWorkout = async (
@@ -238,47 +239,351 @@ export const fetchUserPlan = async (userId: string): Promise<WorkoutPlan | null>
   };
 };
 
+function getCollectionNameFromGoal(goal: string): string {
+  const collectionMap: Record<string, string> = {
+    'muscle_gain': 'musclegainplans',
+    'weight_loss': 'weightlossplans',
+    'endurance': 'enduranceplans',
+    'general_fitness': 'generalfitnessplans',
+  };
 
-// save user created plan
-export const saveUserPlan = async (userId: string, plan: WorkoutPlan) => {
-  const planId = plan.id || crypto.randomUUID();
-  const planRef = doc(db, 'users', userId, 'plans/custom', planId);
+  return collectionMap[goal] || 'generalfitnessplans';
+}
 
-  // Save plan metadata
-  await setDoc(planRef, {
-    name: plan.name,
-    type: plan.type,
-    createdBy: plan.createdBy,
-    startDate: plan.startDate,
-    createdAt: serverTimestamp(),
-  });
+// Map user goal format to plan type format
+function mapGoalToPlanType(goal: string): string {
+  const typeMap: Record<string, string> = {
+    'muscle_gain': 'musclegain',
+    'weight_loss': 'weightloss',
+    'endurance': 'endurance',
+    'general_fitness': 'generalfitness',
+  };
+  
+  return typeMap[goal] || goal.replace('_', '').toLowerCase();
+}
 
-  // Save each week
-  for (let weekIndex = 0; weekIndex < plan.weeks.length; weekIndex++) {
-    const week = plan.weeks[weekIndex];
-    const weekRef = doc(collection(planRef, 'weeks'), `week-${weekIndex + 1}`);
-    await setDoc(weekRef, {
-      label: week.label,
-    });
-
-    // Save each day in the week
-    for (let dayIndex = 0; dayIndex < week.days.length; dayIndex++) {
-      const day = week.days[dayIndex];
-      const dayRef = doc(collection(weekRef, 'days'), day.id);
-      await setDoc(dayRef, {
-        label: day.label,
-        notes: day.notes,
-        completed: day.completed,
-        exerciseIds: day.exerciseIds,
+export async function fetchPresetPlans(
+  goal: string,
+  experienceLevel: ExperienceLevel
+): Promise<WorkoutPlan[]> {
+  try {
+    console.log('🔍 === FETCHING PRESET PLANS ===');
+    console.log('User Goal:', goal);
+    console.log('User Experience Level:', experienceLevel);
+    
+    // Search in ALL plan collections since we're filtering by type field now
+    const allCollections = [
+      'musclegainplans',
+      'weightlossplans', 
+      'enduranceplans',
+      'generalfitnessplans',
+      'athleticperformanceplans'
+    ];
+    
+    const planType = mapGoalToPlanType(goal);
+    console.log('Mapped plan type:', planType);
+    
+    const allPlans: WorkoutPlan[] = [];
+    let totalDocsChecked = 0;
+    
+    // Search through all collections
+    for (const collectionName of allCollections) {
+      console.log(`\n📁 Checking collection: ${collectionName}`);
+      const plansRef = collection(db, collectionName);
+      const snapshot = await getDocs(plansRef);
+      
+      console.log(`   Found ${snapshot.size} documents in ${collectionName}`);
+      totalDocsChecked += snapshot.size;
+      
+      snapshot.forEach((docSnap) => {
+        const data = docSnap.data();
+        
+        console.log(`\n   📄 Document: ${docSnap.id}`);
+        console.log('      Full data:', JSON.stringify(data, null, 2));
+        
+        // Filter by BOTH type (goal) AND level (experience)
+        const planType_db = (data.type || '').toLowerCase().trim();
+        const planGoal = (data.goal || '').toLowerCase().trim();
+        const planLevel = (data.experienceLevel || data.level || '').toLowerCase().trim();
+        const userLevel = (experienceLevel || '').toLowerCase().trim();
+        const userGoal = planType.toLowerCase().trim();
+        
+        const typeMatch = planType_db === userGoal || planGoal === userGoal;
+        const levelMatch = planLevel === userLevel;
+        
+        console.log('      Comparison:');
+        console.log(`         Plan type: "${planType_db}" vs User goal: "${userGoal}" = ${planType_db === userGoal}`);
+        console.log(`         Plan goal: "${planGoal}" vs User goal: "${userGoal}" = ${planGoal === userGoal}`);
+        console.log(`         Plan level: "${planLevel}" vs User level: "${userLevel}" = ${levelMatch}`);
+        console.log(`         ✅ Type Match: ${typeMatch}, Level Match: ${levelMatch}`);
+        
+        // Match if type/goal matches AND level matches
+        if (typeMatch && levelMatch) {
+          console.log('      ⭐ MATCH FOUND! Adding to results');
+          allPlans.push({
+            id: docSnap.id,
+            ...data
+          } as WorkoutPlan);
+        } else {
+          console.log('      ❌ No match');
+        }
       });
+    }
 
-      // Save exercises for the day
-      for (const exercise of day.exercises) {
-        const exerciseRef = doc(collection(dayRef, 'exerciseItems'), exercise.id);
-        await setDoc(exerciseRef, {
-          ...exercise,
+    console.log(`\n✅ Total documents checked: ${totalDocsChecked}`);
+    console.log(`✅ Matching plans found: ${allPlans.length}`);
+    
+    // If no exact matches, show plans that match just the goal/type
+    if (allPlans.length === 0) {
+      console.log('\n⚠️ No exact matches, trying fallback (goal-only match)');
+      for (const collectionName of allCollections) {
+        const plansRef = collection(db, collectionName);
+        const snapshot = await getDocs(plansRef);
+        
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data();
+          const planType_db = (data.type || '').toLowerCase();
+          const planGoal = (data.goal || '').toLowerCase();
+          const userGoal = planType.toLowerCase();
+          
+          if (planType_db === userGoal || planGoal === userGoal) {
+            console.log(`   📌 Fallback match: ${docSnap.id}`);
+            allPlans.push({
+              id: docSnap.id,
+              ...docSnap.data()
+            } as WorkoutPlan);
+          }
         });
       }
+      console.log(`✅ Fallback plans found: ${allPlans.length}`);
     }
+    
+    console.log('🏁 === FETCH COMPLETE ===\n');
+    return allPlans;
+  } catch (error) {
+    console.error('❌ Error fetching preset plans:', error);
+    return [];
+  }
+}
+
+/**
+ * Assigns a workout plan to a user based on their goal and experience level
+ */
+export async function assignWorkoutPlan(
+  uid: string,
+  goal: string,
+  experienceLevel: ExperienceLevel
+): Promise<void> {
+  try {
+    console.log('=== Starting assignWorkoutPlan ===');
+    console.log('User ID:', uid);
+    console.log('Goal:', goal);
+    console.log('Experience Level:', experienceLevel);
+
+    // Step 1: Fetch matching preset plans
+    const presetPlans = await fetchPresetPlans(goal, experienceLevel);
+
+    if (presetPlans.length > 0) {
+      console.log('Found preset plan:', presetPlans[0].name);
+      
+      const selectedPlan = presetPlans[0];
+      
+      // Step 2: Create user's custom plan from preset
+      const userPlan: WorkoutPlan = {
+        ...selectedPlan,
+        id: 'custom', // Important: set ID to 'custom'
+        type: 'custom',
+        createdBy: uid,
+        startDate: new Date().toISOString(),
+      };
+
+      // Step 3: Save to user's plans subcollection
+      await saveUserPlan(uid, userPlan);
+      console.log('User plan saved successfully');
+
+      // Step 4: Update user document with assigned plan reference
+      const userRef = doc(db, 'users', uid);
+      await setDoc(userRef, { 
+        assignedPlanId: selectedPlan.id,
+        activePlanId: 'custom', // Reference to the saved plan
+        planAssignedAt: new Date().toISOString()
+      }, { merge: true });
+      
+      console.log('User document updated with plan reference');
+    } else {
+      console.warn('No preset plan found, creating empty plan');
+      
+      // Create empty plan structure if no preset found
+      const emptyPlan: WorkoutPlan = {
+        id: 'custom', // Important: set ID to 'custom'
+        type: 'custom',
+        name: `My ${goal.replace('_', ' ')} Plan`,
+        goal,
+        experienceLevel,
+        createdBy: uid,
+        startDate: new Date().toISOString(),
+        weeks: Array.from({ length: 4 }, (_, i) => ({
+          id: `week-${i + 1}`,
+          label: `Week ${i + 1}`,
+          days: [],
+        })),
+      };
+
+      await saveUserPlan(uid, emptyPlan);
+      console.log('Empty plan created');
+    }
+    
+    console.log('=== assignWorkoutPlan completed ===');
+  } catch (error) {
+    console.error('❌ Error in assignWorkoutPlan:', error);
+    throw error;
+  }
+}
+
+/**
+ * Get a specific preset plan by ID
+ */
+export async function getPresetPlan(goal: string, planId: string): Promise<WorkoutPlan | null> {
+  try {
+    const collectionName = getCollectionNameFromGoal(goal);
+    const planRef = doc(db, collectionName, planId);
+    const planSnap = await getDoc(planRef);
+
+    if (planSnap.exists()) {
+      return { id: planSnap.id, ...planSnap.data() } as WorkoutPlan;
+    }
+    return null;
+  } catch (error) {
+    console.error('Error fetching preset plan:', error);
+    return null;
+  }
+}
+
+/**
+ * Switch user to a different preset plan
+ */
+export async function switchToPresetPlan(uid: string, planId: string): Promise<void> {
+  try {
+    console.log('🔄 Switching to preset plan:', planId);
+    
+    // First get user's goal to know which collection to look in
+    const userRef = doc(db, 'users', uid);
+    const userSnap = await getDoc(userRef);
+    
+    if (!userSnap.exists()) {
+      throw new Error('User not found');
+    }
+    
+    const userData = userSnap.data();
+    const goal = userData.goal;
+    
+    console.log('User goal:', goal);
+
+    const presetPlan = await getPresetPlan(goal, planId);
+
+    if (!presetPlan) {
+      throw new Error('Preset plan not found');
+    }
+    
+    console.log('Found preset plan:', presetPlan.name);
+
+    const userPlan: WorkoutPlan = {
+      ...presetPlan,
+      id: 'custom', // Important: set ID to 'custom'
+      type: 'custom',
+      createdBy: uid,
+      startDate: new Date().toISOString(),
+    };
+
+    await saveUserPlan(uid, userPlan);
+    
+    console.log('✅ Plan saved to user');
+
+    await setDoc(userRef, { 
+      assignedPlanId: planId,
+      activePlanId: 'custom',
+      planAssignedAt: new Date().toISOString()
+    }, { merge: true });
+    
+    console.log('✅ User document updated');
+  } catch (error) {
+    console.error('❌ Error switching preset plan:', error);
+    throw error;
+  }
+}
+// save user created plan
+export const saveUserPlan = async (userId: string, plan: WorkoutPlan) => {
+  try {
+    console.log('💾 Saving plan for user:', userId);
+    console.log('Plan data:', plan);
+    
+    // IMPORTANT: Path should be users/{userId}/plans/custom (4 segments)
+    const planRef = doc(db, 'users', userId, 'plans', 'custom');
+
+    // Save plan metadata
+    await setDoc(planRef, {
+      name: plan.name,
+      type: plan.type,
+      goal: plan.goal,
+      experienceLevel: plan.experienceLevel || plan.level,
+      createdBy: plan.createdBy,
+      startDate: plan.startDate,
+      createdAt: serverTimestamp(),
+    });
+    
+    console.log('✅ Plan metadata saved');
+
+    // Check if weeks exist
+    if (!plan.weeks || plan.weeks.length === 0) {
+      console.log('⚠️ No weeks data to save');
+      return;
+    }
+
+    // Save each week
+    for (let weekIndex = 0; weekIndex < plan.weeks.length; weekIndex++) {
+      const week = plan.weeks[weekIndex];
+      const weekRef = doc(collection(planRef, 'weeks'), `week-${weekIndex + 1}`);
+      await setDoc(weekRef, {
+        label: week.label || `Week ${weekIndex + 1}`,
+      });
+      
+      console.log(`✅ Week ${weekIndex + 1} saved`);
+
+      // Check if days exist
+      if (!week.days || week.days.length === 0) {
+        console.log(`⚠️ No days in week ${weekIndex + 1}`);
+        continue;
+      }
+
+      // Save each day in the week
+      for (let dayIndex = 0; dayIndex < week.days.length; dayIndex++) {
+        const day = week.days[dayIndex];
+        const dayRef = doc(collection(weekRef, 'days'), day.id || `day-${dayIndex + 1}`);
+        await setDoc(dayRef, {
+          label: day.label || `Day ${dayIndex + 1}`,
+          notes: day.notes || '',
+          completed: day.completed || false,
+          exerciseIds: day.exerciseIds || [],
+        });
+        
+        console.log(`✅ Day ${dayIndex + 1} saved`);
+
+        // Save exercises for the day
+        if (day.exercises && day.exercises.length > 0) {
+          for (const exercise of day.exercises) {
+            const exerciseRef = doc(collection(dayRef, 'exerciseItems'), exercise.id || crypto.randomUUID());
+            await setDoc(exerciseRef, {
+              ...exercise,
+            });
+          }
+          console.log(`✅ ${day.exercises.length} exercises saved for day ${dayIndex + 1}`);
+        }
+      }
+    }
+    
+    console.log('🎉 Plan saved successfully!');
+  } catch (error) {
+    console.error('❌ Error saving plan:', error);
+    throw error;
   }
 };

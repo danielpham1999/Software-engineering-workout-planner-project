@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { X, TrendingUp, Award, Calendar, Check } from 'lucide-react';
+import { X, TrendingUp, Award, Calendar, Check, User, Scale, Ruler } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { doc, getDoc, updateDoc } from 'firebase/firestore';
 import { db } from '../firebase';
+import { getUserProfile } from '../firebase/UserService';
+import { calculateBMI, getBMICategory, unitConversions } from '../utils/unitConversions';
+import type { UserProfile } from '../types/Types';
 
 interface ProfileModalProps {
   show: boolean;
@@ -30,6 +33,7 @@ export default function ProfileModal({ show, onClose }: ProfileModalProps) {
     avatarStyle: 'bottts',
     avatarSeed: ''
   });
+  const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [showAvatarSelector, setShowAvatarSelector] = useState(false);
   const [selectedStyle, setSelectedStyle] = useState('bottts');
@@ -87,6 +91,9 @@ export default function ProfileModal({ show, onClose }: ProfileModalProps) {
           setSelectedStyle(avatarStyle);
           setSelectedSeed(avatarSeed);
         }
+        const userProfile = await getUserProfile(currentUser.uid);
+        setProfile(userProfile);
+        
       } catch (error) {
         console.error('Error fetching user stats:', error);
       } finally {
@@ -136,6 +143,11 @@ export default function ProfileModal({ show, onClose }: ProfileModalProps) {
   };
 
   const goalDisplay = getGoalDisplay();
+
+  const bmi = profile
+    ? calculateBMI(profile.weight, profile.weightUnit, profile.height, profile.heightUnit)
+    : null;
+  const bmiInfo = bmi ? getBMICategory(bmi) : null;
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
@@ -205,6 +217,64 @@ export default function ProfileModal({ show, onClose }: ProfileModalProps) {
                   <span>Member since {userStats.memberSince}</span>
                 </div>
               </div>
+
+              {profile && (
+                <div className="space-y-3">
+                  <h3 className="text-lg font-semibold text-white flex items-center gap-2">
+                    <User className="text-blue-400" size={20} />
+                    Physical Stats
+                  </h3>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    {/* Height */}
+                    <div className="p-4 rounded-lg bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border border-blue-400/30">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Ruler className="text-blue-400" size={18} />
+                        <span className="text-sm text-gray-400">Height</span>
+                      </div>
+                      <div className="text-2xl font-bold text-white">
+                        {unitConversions.formatHeight(profile.height, profile.heightUnit)}
+                      </div>
+                    </div>
+
+                    {/* Weight */}
+                    <div className="p-4 rounded-lg bg-gradient-to-br from-purple-500/10 to-pink-500/10 border border-purple-400/30">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Scale className="text-purple-400" size={18} />
+                        <span className="text-sm text-gray-400">Weight</span>
+                      </div>
+                      <div className="text-2xl font-bold text-white">
+                        {unitConversions.formatWeight(profile.weight, profile.weightUnit)}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* BMI Card */}
+                  {bmi && bmiInfo && (
+                    <div className="p-4 rounded-lg bg-gradient-to-br from-green-500/10 to-emerald-500/10 border border-green-400/30">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <div className="text-sm text-gray-400 mb-1">Body Mass Index</div>
+                          <div className="text-3xl font-bold text-white">{bmi.toFixed(1)}</div>
+                        </div>
+                        <div className={`text-xl font-semibold ${bmiInfo.color}`}>
+                          {bmiInfo.category}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Experience Level */}
+                  {profile.experienceLevel && (
+                    <div className="p-4 rounded-lg bg-white/5 border border-white/10">
+                      <div className="text-sm text-gray-400 mb-1">Experience Level</div>
+                      <div className="text-lg font-semibold text-white capitalize">
+                        {profile.experienceLevel}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Avatar Selector Modal */}
               {showAvatarSelector && (

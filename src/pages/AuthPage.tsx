@@ -1,13 +1,13 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useLocation } from "react-router-dom";
 import Login from '../components/login';
 import Signup from '../components/signup';
 
 const AuthPage = () => {
   const location = useLocation();
-  const selectedGoal = location.state?.selectedGoal;
-  
-  const [showLogin, setShowLogin] = useState(!selectedGoal);
+  const onboardingData = location.state?.onboardingData;
+  const selectedGoal = location.state?.selectedGoal;  
+  const [showLogin, setShowLogin] = useState(!onboardingData && !selectedGoal);
 
   return showLogin ? (
     <Login onToggle={() => setShowLogin(false)} />

@@ -57,7 +57,7 @@ const GoalSelection: React.FC = () => {
   const handleContinue = () => {
     if (selectedGoal) {
       // Navigate to auth page with selected goal
-      navigate('/auth', { state: { selectedGoal } });
+      navigate('/onboarding', { state: { selectedGoal } });
     }
   };
 
@@ -139,15 +139,7 @@ const GoalSelection: React.FC = () => {
               : 'bg-gray-700 text-gray-500 cursor-not-allowed'
           }`}
         >
-          Continue to Sign Up
-        </button>
-
-        {/* Skip option */}
-        <button
-          onClick={() => navigate('/auth')}
-          className="mt-4 text-gray-400 hover:text-white transition-colors text-sm underline"
-        >
-          Skip for now
+          Continue
         </button>
       </div>
     </div>

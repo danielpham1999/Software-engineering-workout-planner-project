@@ -87,6 +87,10 @@ const Login: React.FC<LoginProps> = ({ onToggle }) => {
     }
   };
 
+   const handleSignupClick = () => {
+    navigate('/goal-selection');
+  };
+
   return (
     <div className="relative w-full h-screen bg-gradient-to-br from-blue-400 via-purple-500 to-pink-500 overflow-hidden">
       
@@ -153,7 +157,7 @@ const Login: React.FC<LoginProps> = ({ onToggle }) => {
             <button
               type="button"
               className="text-yellow-300 underline hover:text-yellow-200"
-              onClick={() => navigate('/signup')}
+              onClick={handleSignupClick}
             >
               Sign Up
             </button>
