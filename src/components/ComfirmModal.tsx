@@ -1,12 +1,12 @@
 import React from "react"
 
 interface ConfirmModalProps {
-  show: boolean
-  title?: string
-  message?: string
-  actionType?: 'workout' | 'save' | 'duplicate' | 'exercise'
-  onConfirm: () => void
-  onCancel: () => void
+  show: boolean,
+  title?: string,
+  message?: string,
+  actionType?: 'workout' | 'save' | 'duplicate' | 'exercise' | 'saveChanges' | 'savePlan' | 'saveChangesPlan' | 'deletePlan',
+  onConfirm: () => void,
+  onCancel: () => void,
 }
 export default function ConfirmModal ({
   show,
@@ -24,6 +24,10 @@ export default function ConfirmModal ({
       case 'exercise': return 'Delete';
       case 'duplicate': return 'Save';
       case 'save': return 'Save';
+      case 'saveChanges': return 'Save Changes';
+      case 'savePlan': return 'Save Plan';
+      case 'saveChangesPlan': return 'Save Changes';
+      case 'deletePlan': return 'Delete Plan';
       default: return 'Confirm';
     }
   };
@@ -34,6 +38,10 @@ export default function ConfirmModal ({
       case 'exercise': return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';
       case 'duplicate': return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';
       case 'save': return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';
+      case 'saveChanges': return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';
+      case 'savePlan': return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';
+      case 'saveChangesPlan': return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';
+      case 'deletePlan': return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';
       default: return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';
     }
   };

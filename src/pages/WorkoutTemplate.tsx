@@ -2,7 +2,7 @@
   import TopNavBar from '../components/TopNavBar'
   import Exercise from '../components/Exercise'
   import SearchPopUp from '../components/SearchPopUp'
-  import type { WorkoutData, ExerciseData, WorkoutDay } from '../types/Types'
+  import type { WorkoutData, ExerciseData, WorkoutDay, WorkoutPlan } from '../types/Types'
   import { useNavigate } from 'react-router-dom'
   import ConfirmModal from '../components/ComfirmModal'
   import { useLocation } from 'react-router-dom'
@@ -10,6 +10,8 @@
   import { useAuth } from '../context/AuthContext'
   import { doc, getDoc, collection, getDocs } from 'firebase/firestore';
   import { db } from '../firebase';
+  import { usePlan } from "../context/PlanContext";
+
 
 
   export default function WorkoutTemplate() {
@@ -17,7 +19,9 @@
     const location = useLocation()
     const mode = location.state?.mode || 'standalone'; 
     const weekIndex = location.state?.weekIndex;
-    const initialTitle = location.state?.title || 'New Workout'
+    const initialTitle = location.state?.title || 'New Workout';
+    const initialExercisesFromState = location.state?.exercises || [];
+    const { plan, setPlan } = usePlan();
     const [title, setTitle] = useState(initialTitle);
     const [query, setQuery] = useState("")
     const navigate = useNavigate();
@@ -25,11 +29,19 @@
     const isNewWorkout = !workoutId;
     const onWorkoutSaved = location.state?.onWorkoutSaved;
     const [actionTarget, setActionTarget] = useState<{ 
-      type: 'exercise' | 'workout' | 'save' | 'duplicate'; payload: any } | null>(null)
+      type: 'exercise' | 'workout' | 'save' | 'duplicate' | 'saveChanges' ; payload: any } | null>(null)
 
+    let initialExercises: ExerciseData[] = initialExercisesFromState;
+
+    if ((!initialExercises || initialExercises.length === 0) && plan && typeof weekIndex === 'number') {
+      const workoutFromPlan = plan.weeks[weekIndex]?.days.find(day => day.id === workoutId);
+      if (workoutFromPlan) {
+        initialExercises = workoutFromPlan.exercises;
+      }
+    }
       
     //empty list of exercise  
-    const [exercise,setExercise] = useState<ExerciseData[]>([])
+    const [exercise,setExercise] = useState<ExerciseData[]>(initialExercises);
     const [showPopup, setShowUpop] = useState(false)
 
     //open saved workout  
@@ -67,7 +79,7 @@
               note: data.note ?? '',
             };
           });
-          
+
           setExercise(loadedExercises)
         } catch (error) {
           console.error('Failed to load workout:', error)
@@ -94,10 +106,16 @@
 
     try {
       if (mode === 'standalone') {
-        await saveWorkout(currentUser.uid, workoutData, exercise);
-      } else if (mode === 'plan' && typeof weekIndex === 'number') {
+        // standalone mode: if new -> save, if exist -> duplicate
+        if (!workoutId) {
+          await saveWorkout(currentUser.uid, workoutData, exercise);
+        } else {
+          await saveWorkout(currentUser.uid, { ...workoutData, id: crypto.randomUUID() }, exercise);
+        }
+      } else if (mode === 'plan' && typeof weekIndex === 'number' && plan) {
+        // plan mode: if new -> add, if exist -> overwrite
         const newWorkout: WorkoutDay = {
-          id: crypto.randomUUID(),
+          id: workoutId || crypto.randomUUID(),
           label: title,
           exerciseIds: exercise.map(ex => ex.id),
           notes: '',
@@ -105,9 +123,23 @@
           exercises: exercise,
         };
 
-        if (typeof onWorkoutSaved === 'function') {
-          onWorkoutSaved(newWorkout); 
+        const updatedPlan: WorkoutPlan = {
+          ...plan,
+          weeks: plan.weeks.map((week, i) =>
+            i === weekIndex ? {
+                ...week,
+                days: week.days.some((day) => day.id === newWorkout.id)
+                 //If workout exists, replace it
+                 ? week.days.map((day) =>
+                  day.id === newWorkout.id ? newWorkout : day
+                  )
+                  //Otherwise, add new workout
+                 : [...week.days, newWorkout],
+            } : week
+          )
         }
+
+        setPlan(updatedPlan);
 
         navigate('/plan'); 
       }
@@ -172,8 +204,17 @@
             navigate('/dashboard');
           }
         }}
-        onSave={() => setActionTarget({ 
-          type: isNewWorkout ? 'save' : 'duplicate', payload: null})}
+        onSave={() => {
+          if (mode === 'plan' && workoutId) {
+            //Editing existing workout in plan -> confirm overwrite
+            setActionTarget({type: 'saveChanges', payload: null});
+          } else if (mode === 'plan'){
+            setActionTarget({type: 'save', payload: null});
+          } else {
+            //New workout or standalone -> normal save/duplicate flow 
+            setActionTarget({type: isNewWorkout ? 'save' : 'duplicate', payload: null})
+          }
+        }}
         onDelete={() => setActionTarget({ type: 'workout', payload: null})}
         />
 
@@ -210,6 +251,8 @@
               ? 'Delete Workout'
               : actionTarget.type === 'duplicate'
               ? 'Duplicate Workout'
+              : actionTarget.type === 'saveChanges'
+              ? 'Save Changes'
               : 'Save Workout'
             }
             message={
@@ -219,6 +262,8 @@
               ? `Delete ${title} workout?`
               : actionTarget.type === 'duplicate'
               ? `Save ${title} as a new workout?`
+              : actionTarget.type === 'saveChanges'
+              ? `Save ${title} workout new changes?`
               : `Save ${title} workout?`
             }
             actionType={actionTarget.type}
@@ -228,19 +273,35 @@
                   handleDelete(actionTarget.payload.id);
                 
                 } else if (actionTarget.type === 'workout') {
+                  //temporary plan delete: remove from context only  
+                  if (mode === 'plan') {
+                    if(plan && typeof weekIndex === 'number') {
+                      const updatedPlan: WorkoutPlan = {
+                        ...plan,
+                        type: plan.type ?? 'custom',
+                        name: plan.name ?? 'New Plan',
+                        createdBy: plan.createdBy ?? currentUser?.uid ?? 'admin',
+                        startDate: plan.startDate ?? new Date().toISOString(),
+                        weeks: plan.weeks.map((week, i) =>
+                          i === weekIndex
+                          ? { ...week, days: week.days.filter(day => day.id !== workoutId)}
+                          : week
+                        ),
+                      };
+                    
+                      setPlan(updatedPlan)
+                    }
+                    navigate('/plan');
+                  } else {
+                  //standalone delete
                     if (!currentUser || !workoutId) {
                     console.error('Missing user or workout ID');
                     return;
                     }
-                    
                     await deleteWorkoutWithExercises(currentUser.uid, workoutId);
-                    
-                    if (mode === 'plan') {
-                      navigate('/plan');
-                    } else {
-                      navigate('/dashboard');
-                    };
-
+                    navigate('/dashboard');
+                     
+                  }; 
                 } else if (actionTarget.type === 'save' || actionTarget.type === 'duplicate') {
                     await handleSaveWorkout();
                     if (mode === 'plan') {
@@ -248,7 +309,11 @@
                     } else {
                       navigate('/dashboard');
                     }
+                } else if (actionTarget.type === 'saveChanges') {
+                  await handleSaveWorkout();
+                  navigate('/plan');
                 }
+
               } catch (error) {
                 console.error('Action failed:', error);
               } finally {

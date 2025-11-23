@@ -10,7 +10,7 @@ interface TopNavBarProps {
     setTitle: (newTitle: string) => void
     onBack: () => void
     onAdd?: () => void
-    onSave?: () => void
+    onSave?: () => void //workout-level save
     onDelete?:() => void
 }
 

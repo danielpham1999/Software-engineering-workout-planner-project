@@ -17,6 +17,8 @@ import { getUserProfile } from '../firebase/UserService';
 import type { UserProfile } from '../types/Types';
 import PlanSelectorModal from '../components/PlanSelectorModal';
 import { fetchUserPlan } from '../firebase/WorkoutService';
+import CalendarTab from '../components/CalendarTab';
+import UserSchedule from '../components/UserSchedule';
 
 export default function Dashboard() {
   const { currentUser, goal}= useAuth();
@@ -30,6 +32,7 @@ export default function Dashboard() {
   const [showPlanSelector, setShowPlanSelector] = useState(false);
   const [hasActivePlan, setHasActivePlan] = useState<boolean | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  
 
   useEffect(() => {
     const fetchUserProfile = async () => {
@@ -390,10 +393,11 @@ const capitalizeFirstLetter = (name: string) => {
 
         {/* ADDED: Schedule Tab */}
         {activeTab === 'schedule' && (
-          <div className="text-center py-12">
-            <div className="text-6xl mb-4">📅</div>
-            <p className="text-gray-400">Schedule view coming soon!</p>
-          </div>
+          <UserSchedule>
+            {({ workoutsByDate}) => (
+              <CalendarTab workoutsByDate={workoutsByDate}/>
+            )}
+           </UserSchedule>
         )}
       </main>
 

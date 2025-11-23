@@ -2,6 +2,7 @@ import { db } from '../firebase'
 import { collection, doc, setDoc, getDocs, query, getDoc, orderBy, limit, serverTimestamp, deleteDoc, writeBatch, updateDoc} from 'firebase/firestore'
 import type { WorkoutData, ExerciseData, WorkoutPlan, WorkoutDay, WorkoutWeek } from '../types/Types'
 import type { ExperienceLevel } from '../types/Types';
+import Exercise from '../components/Exercise';
 
 // Save a workout to firestore with current user id
 export const saveWorkout = async (
@@ -29,7 +30,7 @@ export const saveWorkout = async (
       equipment: exercise.equipment ?? ["Custom"],
       exerciseType: exercise.exerciseType ?? "Custom",
       instruction: exercise.instruction ?? "",
-      sets: exercise.sets ?? 2,
+      sets: exercise.sets ?? 1,
       reps: exercise.reps ?? 6,
       weight: exercise.weight ?? 0,
       weightUnit: exercise.weightUnit ?? "lb",
@@ -232,12 +233,52 @@ export const fetchUserPlan = async (userId: string): Promise<WorkoutPlan | null>
   return {
     id: planDocRef.id,
     type: 'custom',
-    name: planData.name,
+    name: planData.name ?? 'Untitled Plan',
+    goal: planData.goal ?? 'user_created',
+    experienceLevel: planData.experienceLevel ?? 'user_created',
     createdBy: planData.createdBy,
     startDate: planData.startDate,
     weeks,
   };
 };
+
+// Delete user plan
+export const deleteUserPlan = async (userId: string): Promise<void> => {
+  try {
+    const planRef = doc(db, 'users', userId, 'plans', 'custom');
+
+    // Delete weeks, days, and exercises subcollections
+    const weeksRef = collection(planRef, 'weeks');
+    const weeksSnap = await getDocs(weeksRef);
+
+    for (const weekDoc of weeksSnap.docs) {
+      const daysRef = collection(weekDoc.ref, 'days');
+      const daysSnap = await getDocs(daysRef);
+
+      for (const dayDoc of daysSnap.docs) {
+        const exercisesRef = collection(dayDoc.ref, 'exerciseItems');
+        const exercisesSnap = await getDocs(exercisesRef);
+
+        for (const exDoc of exercisesSnap.docs) {
+          await deleteDoc(exDoc.ref);
+        }
+
+        await deleteDoc(dayDoc.ref);
+      }
+
+      await deleteDoc(weekDoc.ref);
+    }
+
+    // Finally delete the plan doc itself
+    await deleteDoc(planRef);
+
+    console.log(" User plan deleted from Firestore");
+  } catch (error) {
+    console.error(" Error deleting user plan:", error);
+    throw error;
+  }
+};
+
 
 function getCollectionNameFromGoal(goal: string): string {
   const collectionMap: Record<string, string> = {
@@ -512,7 +553,11 @@ export async function switchToPresetPlan(uid: string, planId: string): Promise<v
   }
 }
 // save user created plan
-export const saveUserPlan = async (userId: string, plan: WorkoutPlan) => {
+export const saveUserPlan = async (
+  userId: string, 
+  plan: WorkoutPlan,
+  exerciseMap?: Record<string, ExerciseData> //pass in from WorkoutPlanPage
+) => {
   try {
     console.log('💾 Saving plan for user:', userId);
     console.log('Plan data:', plan);
@@ -522,10 +567,10 @@ export const saveUserPlan = async (userId: string, plan: WorkoutPlan) => {
 
     // Save plan metadata
     await setDoc(planRef, {
-      name: plan.name,
-      type: plan.type,
-      goal: plan.goal,
-      experienceLevel: plan.experienceLevel || plan.level,
+      name: plan.name ?? 'Untitled Plan',
+      type: plan.type ?? 'custom',
+      goal: plan.goal ?? 'user_created',
+      experienceLevel: plan.experienceLevel ?? 'user_created',
       createdBy: plan.createdBy,
       startDate: plan.startDate,
       createdAt: serverTimestamp(),
@@ -568,13 +613,29 @@ export const saveUserPlan = async (userId: string, plan: WorkoutPlan) => {
         
         console.log(`✅ Day ${dayIndex + 1} saved`);
 
-        // Save exercises for the day
+        // Save exercises for the day with full metadata
         if (day.exercises && day.exercises.length > 0) {
           for (const exercise of day.exercises) {
+            // Merge minimal present data with full metadata from exerciseMap
+            const fullExercise = exerciseMap?.[exercise.id]
+              ? { ...exerciseMap[exercise.id], ...exercise}
+              : {
+                  id: exercise.id || crypto.randomUUID(),
+                  name: exercise.name ?? "Unnamed Exercise",
+                  muscleGroup: exercise.muscleGroup ?? ["Custom"],
+                  equipment: exercise.equipment ?? ["Custom"],
+                  exerciseType: exercise.exerciseType ?? "Custom",
+                  instruction: exercise.instruction ?? "",
+                  sets: exercise.sets ?? 1,
+                  reps: exercise.reps ?? 6,
+                  weight: exercise.weight ?? 0,
+                  weightUnit: exercise.weightUnit ?? "lb",
+                  duration: exercise.duration ?? 0,
+                  note: exercise.note ?? "",  
+                };
+
             const exerciseRef = doc(collection(dayRef, 'exerciseItems'), exercise.id || crypto.randomUUID());
-            await setDoc(exerciseRef, {
-              ...exercise,
-            });
+            await setDoc(exerciseRef, fullExercise);
           }
           console.log(`✅ ${day.exercises.length} exercises saved for day ${dayIndex + 1}`);
         }

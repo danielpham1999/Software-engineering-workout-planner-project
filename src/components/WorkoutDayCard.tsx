@@ -6,26 +6,37 @@ interface WorkoutDayCardProps {
   day: WorkoutDay;
   weekIndex: number;
   dayIndex: number;
+  mode?: 'readonly' | 'plan';
 }
 
-const WorkoutDayCard: React.FC<WorkoutDayCardProps> = ({ day, weekIndex, dayIndex }) => {
+const WorkoutDayCard: React.FC<WorkoutDayCardProps> = ({ day, weekIndex, dayIndex, mode = 'readonly' }) => {
   const navigate = useNavigate();
 
   const totalDuration = day.exercises.reduce((sum, ex) => sum + (ex.duration ?? 0), 0);
   const intensity = totalDuration >= 40 ? 'High' : totalDuration >= 20 ? 'Medium' : 'Low';
 
+  const handleClick = () => {
+    if (mode === 'readonly') {
+      //navigate to read-only page
+      navigate('/day', {
+        state: { day, weekIndex, dayIndex, exercises: day.exercises },
+      })
+    } else if (mode === 'plan') {
+      //navigate to editable workout plan
+      navigate('/workout', {
+        state: {
+          workoutId: day.id,
+          title: day.label,
+          weekIndex,
+          mode: 'plan',
+        },
+      });
+    }
+  };
+
   return (
     <div
-      onClick={() =>
-        navigate('/day', {
-          state: {
-            day,
-            weekIndex,
-            dayIndex,
-            exercises: day.exercises,
-          },
-        })
-      }
+      onClick={handleClick}
       className="p-4 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all group cursor-pointer"
     >
       <div className="flex justify-between items-start mb-2">
