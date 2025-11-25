@@ -1,30 +1,28 @@
 import React, { useState } from 'react';
-import { Zap, Calendar, LogOut, User, Settings, Bell } from 'lucide-react';
+import { Zap, Calendar, LogOut, User, Settings, Bell, Dumbbell } from 'lucide-react';
 import { signOut } from 'firebase/auth';
 import { useFetcher, useNavigate } from 'react-router-dom';
 import { auth } from '../firebase';
 import { useAuth } from '../context/AuthContext';
 import TitlePromptModal from '../components/TitlePromptModal';
-import RecentWorkouts from '../components/RecentWorkouts';
-import type { Workout } from '../components/RecentWorkouts';
 import { useEffect } from 'react';
-import { getRecentWorkouts } from '../firebase/WorkoutService';
 import { goalConfigs } from '../config/goalConfigs';
 import ProfileModal from '../components/ProfileModal';
 import SettingsModal from '../components/SettingsModal';
 import WorkoutsTabContent from '../components/WorkoutsTabContent';
 import { getUserProfile } from '../firebase/UserService';
-import type { UserProfile } from '../types/Types';
+import type { UserProfile, WorkoutData, WorkoutPlan, WorkoutDay } from '../types/Types';
 import PlanSelectorModal from '../components/PlanSelectorModal';
 import { fetchUserPlan } from '../firebase/WorkoutService';
 import CalendarTab from '../components/CalendarTab';
 import UserSchedule from '../components/UserSchedule';
+import WorkoutDayCard from '../components/WorkoutDayCard';
+import dayjs from "dayjs"
 
 export default function Dashboard() {
   const { currentUser, goal}= useAuth();
   const [activeTab, setActiveTab] = useState('overview');
   const [showTitleModal, setShowTitleModal] = useState(false);
-  const [recentWorkouts, setRecentWorkouts] = useState<Workout[]>([])
   const navigate = useNavigate();
   const config = goalConfigs[goal || 'general_fitness'] || goalConfigs.general_fitness;
   const [showSettingsModal, setShowSettingsModal] = useState(false);
@@ -32,6 +30,8 @@ export default function Dashboard() {
   const [showPlanSelector, setShowPlanSelector] = useState(false);
   const [hasActivePlan, setHasActivePlan] = useState<boolean | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [todayWorkouts, setTodayWorkouts] = useState<WorkoutDay[]>([]);
+  const [upcomingWorkouts, setUpcomingWorkouts] = useState<WorkoutDay[]>([]);
   
 
   useEffect(() => {
@@ -61,37 +61,33 @@ export default function Dashboard() {
     checkPlan();
   }, [currentUser]);
 
-  //Fetch workouts inside useEffect
   useEffect(() => {
-    const fetchWorkouts = async () => {
-      if(!currentUser) return
-      try {
-        const recent = await getRecentWorkouts(currentUser.uid)
-        setRecentWorkouts(recent)
-      } catch (error) {
-        console.error('Failed to fetch workouts:', error)
+    if (!currentUser) return;
+    (async () => {
+      const plan = await fetchUserPlan(currentUser.uid);
+      if (!plan) {
+        setTodayWorkouts([]);
+        setUpcomingWorkouts([]);
+        return;
       }
-    }
 
-    fetchWorkouts()
-  }, [currentUser])
+      const todayKey = dayjs().format("YYYY-MM-DD");
+      const allDays: WorkoutDay[] = plan.weeks.flatMap((w) => w.days);
 
-  const refreshWorkouts = async () => {
-  if (!currentUser) return
-  try {
-    const recent = await getRecentWorkouts(currentUser.uid)
-    setRecentWorkouts(recent)
-  } catch (error) {
-    console.error('Failed to fetch workouts:', error)
-  }
-}
+      // Filter: only days with a valid date and exercises
+      const activeDays = allDays.filter((d) => d.date && d.exercises && d.exercises.length > 0);
 
-  const [upcomingWorkouts, setUpcomingWorkouts] = useState([
-    { name: 'Chest & Triceps', day: 'Tomorrow', time: '6:00 PM' },
-    { name: 'Back & Biceps', day: 'Friday', time: '6:00 PM' },
-    { name: 'Leg Day', day: 'Sunday', time: '10:00 AM' }
-  ]);
+      const today = activeDays.filter((d) => d.date === todayKey);
 
+      const upcoming = activeDays
+        .filter((d) => d.date! > todayKey)
+        .sort((a, b) => a.date!.localeCompare(b.date!))
+        .slice(0, 3);
+
+      setTodayWorkouts(today);
+      setUpcomingWorkouts(upcoming);
+    })();
+  }, [currentUser]);
 
   const handleLogout = async () => {
     try {
@@ -252,139 +248,186 @@ const capitalizeFirstLetter = (name: string) => {
         {/* ADDED: Tab Content - Overview Tab */}
         {activeTab === 'overview' && (
           <>
-            {/* Goal-Specific Tips */}
-            <div className="mb-8 p-6 rounded-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 backdrop-blur-sm">
-              <h3 className="text-2xl font-bold mb-4 flex items-center gap-2">
-                <span className="text-2xl">💡</span>
-                Tips for {getGoalName(goal)}
-              </h3>
-              <ul className="space-y-3">
-                {config.tips.map((tip, idx) => (
-                  <li key={idx} className="flex items-start gap-3">
-                    <span className="text-blue-400 text-xl mt-0.5">•</span>
-                    <span className="text-gray-300 text-lg">{tip}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Workout Focus Information */}
-            <div className="mb-8 p-6 rounded-xl bg-gradient-to-br from-blue-500/10 to-purple-500/10 border border-blue-400/30 backdrop-blur-sm">
-              <h3 className="text-xl font-bold mb-3 text-blue-300">Your Workout Focus</h3>
-              <p className="text-gray-300 mb-4 text-lg">{config.workoutFocus}</p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-white/5 rounded-lg p-3 border border-white/10">
-                  <span className="text-gray-400 text-sm">Recommended Sets</span>
-                  <p className="text-2xl font-bold text-blue-400">
-                    {config.setsRangeRecommendation.min}-{config.setsRangeRecommendation.max}
-                  </p>
-                </div>
-                <div className="bg-white/5 rounded-lg p-3 border border-white/10">
-                  <span className="text-gray-400 text-sm">Recommended Reps</span>
-                  <p className="text-2xl font-bold text-purple-400">
-                    {config.repsRangeRecommendation.min}-{config.repsRangeRecommendation.max}
-                  </p>
-                </div>
-                <div className="bg-white/5 rounded-lg p-3 border border-white/10">
-                  <span className="text-gray-400 text-sm">Rest Days/Week</span>
-                  <p className="text-2xl font-bold text-pink-400">
-                    {config.restDayRecommendation}
-                  </p>
-                </div>
+            {/* Row 1: Today Workout | Today Meal */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+              {/* Today’s Workout Section */}
+              <div className="p-6 rounded-xl bg-gradient-to-br from-blue-500/10 to-purple-500/10 border border-blue-400/30 backdrop-blur-sm">
+                <h3 className="flex items-center gap-2 text-2xl font-bold mb-4">
+                  <span className="text-2xl">🌞</span>
+                  <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    Today Workout
+                  </span>
+                </h3>
+                {todayWorkouts.length > 0 ? (
+                  <div className="grid grid-cols-1 gap-4">
+                    {todayWorkouts.map((day, idx) => (
+                      <WorkoutDayCard
+                        key={day.id ?? idx}
+                        day={day}
+                        weekIndex={0}
+                        dayIndex={idx}
+                        mode="plan"
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="flex flex-col space-y-4">
+                    <p className="text-gray-400">No workout scheduled today</p>
+                    <div className="flex justify-center">
+                      <button
+                        onClick={handleNewWorkout}
+                        className="px-3 py-3 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-semibold"
+                      >
+                        ➕ Create New Workout
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+              {/** Today Meal */}
+              <div className="p-6 rounded-xl bg-gradient-to-br from-blue-500/10 to-purple-500/10 border border-blue-400/30 backdrop-blur-sm">
+                <h3 className="flex items-center gap-2 text-2xl font-bold mb-4">
+                  <span className="text-2xl">🍽️</span>
+                  <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    Today Meal
+                  </span>
+                </h3>
+                  <p className="text-gray-400">No meal for today yet</p>
               </div>
             </div>
 
-        {/* Content Sections */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Recent Workouts will present workouts as prop*/}
-          <div className='lg:col-span-2'>   
-            <RecentWorkouts 
-              workouts={recentWorkouts}
-              onNewWorkout={() => setShowTitleModal(true)}  
-            />
-          </div>
-
-          <ProfileModal
-            show={showProfileModal}
-            onClose={() => setShowProfileModal(false)}
-          />
-
-          <SettingsModal
-            show={showSettingsModal}
-            onClose={() => setShowSettingsModal(false)}
-          />
-
-          {/*wire title promt modal to new workout button */}
-          <TitlePromptModal
-            show={showTitleModal}
-            onClose={() => setShowTitleModal(false)}
-            onConfirm={(title) => {
-              setShowTitleModal(false);
-              navigate('/workout', { state: { title: title || 'New Workout' } });
-            }}
-          />
-
-              {/* Upcoming & Progress */}
-              <div className="space-y-6">
-                {/* Upcoming Workouts */}
-                <div className="rounded-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 p-6 backdrop-blur-sm">
-                  <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
-                    <Calendar className="text-purple-400" size={20} />
-                    Coming Up
-                  </h3>
-                  <div className="space-y-3">
-                    {upcomingWorkouts.map((workout, idx) => (
-                      <div key={idx} className="p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-all">
-                        <p className="font-medium text-sm">{workout.name}</p>
-                        <p className="text-xs text-gray-400 mt-1">{workout.day} at {workout.time}</p>
-                      </div>
+            {/* Row 2: Coming up | Quick action */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+              {/* Coming Up */}
+              <div className="p-6 rounded-xl bg-gradient-to-br from-blue-500/10 to-purple-500/10 border border-blue-400/30 backdrop-blur-sm">
+                <h3 className="flex items-center gap-2 text-2xl font-bold mb-4">
+                  <span className="text-2xl">📆</span>
+                  <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    Upcoming Workouts
+                  </span>
+                </h3>
+                {upcomingWorkouts.length > 0 ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                    {upcomingWorkouts.map((day, idx) => (
+                      <WorkoutDayCard
+                        key={day.id ?? idx}
+                        day={day}
+                        weekIndex={0}
+                        dayIndex={idx}
+                        mode="plan"
+                      />
                     ))}
                   </div>
-                </div>
+                ) : (
+                  <p className="text-gray-400">No upcoming workouts scheduled</p>
+                )}
+              </div>
 
-                {/* Quick Actions */}
-                <div className="rounded-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 p-6 backdrop-blur-sm">
-                  <h3 className="text-lg font-bold mb-4">Quick Actions</h3>
-                  <div className="space-y-2">
-                    <button
-                      onClick={() => navigate('/analytics')}
-                      className="w-full px-4 py-2 bg-blue-500/20 hover:bg-blue-500/30 rounded-lg transition-all text-sm font-medium border border-blue-500/30"
-                    >
-                      📊 View Analytics
-                    </button>
-                    <button
-                      onClick={() => navigate('/plan')}
-                      className="w-full px-4 py-2 bg-purple-500/20 hover:bg-purple-500/30 rounded-lg transition-all text-sm font-medium border border-purple-500/30"
-                    >
-                      {hasActivePlan ? '🎯 Manage Plan' : '🎯 Create Plan'}
-                    </button>
-                    <button
-                      onClick={() => navigate('/meals')}
-                      className="w-full px-4 py-2 bg-green-500/20 hover:bg-green-500/30 rounded-lg transition-all text-sm font-medium border border-green-500/30"
-                    >
-                      🍽️ Meal Tracker
-                    </button>
-                    {hasActivePlan ? (
-                      <button
-                        onClick={() => setShowPlanSelector(true)}
-                        className="w-full px-4 py-2 bg-blue-500/20 hover:bg-blue-500/30 rounded-lg transition-all text-sm font-medium border border-blue-500/30"
-                      >
-                        🔄 Switch Plan
-                      </button>
-                    ) : (
-                      <button
-                        onClick={() => setShowPlanSelector(true)}
-                        className="w-full px-4 py-2 bg-purple-500/20 hover:bg-purple-500/30 rounded-lg transition-all text-sm font-medium border border-purple-500/30"
-                      >
-                        📋 Choose Workout Plan
-                      </button>
-                    )}
+               {/* Workout Focus */}
+              <div className="p-6 rounded-xl bg-gradient-to-br from-blue-500/10 to-purple-500/10 border border-blue-400/30 backdrop-blur-sm">
+                <h3 className="flex items-center gap-2 text-2xl font-bold mb-4">
+                  <span className="text-2xl">◎</span>
+                  <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    Workout Focus
+                  </span>
+                </h3>     
+                <p className="text-gray-300 mb-4 text-lg">{config.workoutFocus}</p>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="bg-white/5 rounded-lg p-3 border border-white/10">
+                    <span className="text-gray-400 text-sm">Recommended Sets</span>
+                    <p className="text-2xl font-bold text-blue-400">
+                      {config.setsRangeRecommendation.min}-{config.setsRangeRecommendation.max}
+                    </p>
+                  </div>
+                  <div className="bg-white/5 rounded-lg p-3 border border-white/10">
+                    <span className="text-gray-400 text-sm">Recommended Reps</span>
+                    <p className="text-2xl font-bold text-purple-400">
+                      {config.repsRangeRecommendation.min}-{config.repsRangeRecommendation.max}
+                    </p>
+                  </div>
+                  <div className="bg-white/5 rounded-lg p-3 border border-white/10">
+                    <span className="text-gray-400 text-sm">Rest Days/Week</span>
+                    <p className="text-2xl font-bold text-pink-400">
+                      {config.restDayRecommendation}
+                    </p>
                   </div>
                 </div>
+              </div>
+
+            </div>
+
+            {/* Row 3: Workout Focus | Tips */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+{/* Quick Actions */}
+              <div className="p-6 rounded-xl bg-gradient-to-br from-blue-500/10 to-purple-500/10 border border-blue-400/30 backdrop-blur-sm">
+                <h3 className="flex items-center gap-2 text-2xl font-bold mb-4">
+                  <span className="text-2xl">🚀</span>
+                  <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    Quick Actions
+                  </span>
+                </h3>     
+                <div className="space-y-2">
+                  <button
+                    onClick={() => navigate('/analytics')}
+                    className="w-full px-4 py-2 bg-blue-500/20 hover:bg-blue-500/30 rounded-lg transition-all text-sm font-medium border border-blue-500/30"
+                  >
+                    📊 View Analytics
+                  </button>
+                  <button
+                    onClick={() => navigate('/plan')}
+                    className="w-full px-4 py-2 bg-purple-500/20 hover:bg-purple-500/30 rounded-lg transition-all text-sm font-medium border border-purple-500/30"
+                  >
+                    {hasActivePlan ? '🎯 Manage Plan' : '🎯 Create Plan'}
+                  </button>
+                  <button
+                    onClick={() => navigate('/meals')}
+                    className="w-full px-4 py-2 bg-green-500/20 hover:bg-green-500/30 rounded-lg transition-all text-sm font-medium border border-green-500/30"
+                  >
+                    📋 Meal Tracker
+                  </button>
+                  {hasActivePlan ? (
+                    <button
+                      onClick={() => setShowPlanSelector(true)}
+                      className="w-full px-4 py-2 bg-blue-500/20 hover:bg-blue-500/30 rounded-lg transition-all text-sm font-medium border border-blue-500/30"
+                    >
+                      🔄 Switch Plan
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => setShowPlanSelector(true)}
+                      className="w-full px-4 py-2 bg-purple-500/20 hover:bg-purple-500/30 rounded-lg transition-all text-sm font-medium border border-purple-500/30"
+                    >
+                      📋 Choose Workout Plan
+                    </button>
+                  )}
+                </div>
+              </div>  
+
+             
+
+              {/* Tips */}
+              <div className="p-6 rounded-xl bg-gradient-to-br from-blue-500/10 to-purple-500/10 border border-blue-400/30 backdrop-blur-sm">
+                <h3 className="flex items-center gap-2 text-2xl font-bold mb-4">
+                  <span className="text-2xl">💡</span>
+                  <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    Tips for {getGoalName(goal)}
+                  </span>
+                </h3>
+
+                <ul className="space-y-3">
+                  {config.tips.map((tip, idx) => (
+                    <li key={idx} className="flex items-start gap-3">
+                      <span className="text-blue-400 text-xl mt-0.5">•</span>
+                      <span className="text-gray-300 text-lg">{tip}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </>
         )}
+
 
         {/* ADDED: Workouts Tab */}
         {activeTab === 'workouts' && (

@@ -41,6 +41,8 @@ export type WorkoutDay = {
   exerciseIds?: string[],
   completed?: boolean;
   notes?:string;
+  date?: string | null;
+  order?: number,
 }
 
 // a week in a workout plan

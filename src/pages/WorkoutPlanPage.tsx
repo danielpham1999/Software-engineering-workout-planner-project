@@ -67,32 +67,6 @@ const handleCreateNewPlan = () => {
   setPlan(emptyPlan);
 };
 
-
-  // const handleSavePlan = async () => {
-  //   if (!plan || !currentUser) {
-  //     console.error("Missing user or plan");
-  //     return;
-  //   }
-    
-  //   const safePlan: WorkoutPlan = {
-  //     ...plan,
-  //     type: plan.type ?? 'custom',
-  //     name: plan.name ?? 'Untitle Plan',
-  //     createdBy: plan.createdBy ?? currentUser.uid,
-  //     startDate: plan.startDate ?? new Date().toISOString(),
-  //     weeks: plan.weeks ?? [],
-  //   }
-
-  //   try {
-  //     await saveUserPlan(currentUser.uid, safePlan);
-  //     console.log("Plan saved successfully");
-  //     navigate('/dashboard');
-  //   } catch (error) {
-  //     console.error("Failed to save plan:", error);
-  //   }
-  // };
-
-
   if (loading) return <p className="text-white p-6">Loading your plan...</p>;
 
   return (

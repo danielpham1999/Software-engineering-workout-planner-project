@@ -135,18 +135,18 @@ export default function WorkoutsTabContent() {
       {/* Workout List */}
       <div className="space-y-3">
         {filteredWorkouts.length === 0 ? (
-          <div className="text-center py-12 text-gray-400">
+          <div className="text-center py-12 ">
             <div className="text-6xl mb-4">🏋️</div>
             {searchQuery || filterIntensity !== 'All' ? (
               <p>No workouts found matching your filters</p>
             ) : (
               <div>
-                <p className="mb-4">No workouts yet. Start your fitness journey!</p>
+                <p className="mb-4 text-gray-400">No workouts yet. Start your fitness journey!</p>
                 <button
                   onClick={() => navigate('/workout')}
-                  className="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-semibold"
+                  className="px-3 py-3 text-white-400 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-semibold"
                 >
-                  Create First Workout
+                 ➕ Create First Workout
                 </button>
               </div>
             )}

@@ -2,7 +2,7 @@ import { db } from '../firebase'
 import { collection, doc, setDoc, getDocs, query, getDoc, orderBy, limit, serverTimestamp, deleteDoc, writeBatch, updateDoc} from 'firebase/firestore'
 import type { WorkoutData, ExerciseData, WorkoutPlan, WorkoutDay, WorkoutWeek } from '../types/Types'
 import type { ExperienceLevel } from '../types/Types';
-import Exercise from '../components/Exercise';
+import dayjs from "dayjs";
 
 // Save a workout to firestore with current user id
 export const saveWorkout = async (
@@ -184,7 +184,7 @@ export const fetchUserPlan = async (userId: string): Promise<WorkoutPlan | null>
     const weekData = weekDoc.data();
 
     const daysRef = collection(weeksRef, weekId, 'days');
-    const daysSnap = await getDocs(daysRef);
+    const daysSnap = await getDocs(query(daysRef, orderBy('order', 'asc')));
 
     const days: WorkoutDay[] = [];
 
@@ -218,6 +218,8 @@ export const fetchUserPlan = async (userId: string): Promise<WorkoutPlan | null>
         id: dayId,
         label: dayData.label,
         notes: dayData.notes,
+        date:dayData.date,
+        order:dayData.order,
         completed: dayData.completed,
         exercises,
       });
@@ -577,6 +579,7 @@ export const saveUserPlan = async (
     });
     
     console.log('✅ Plan metadata saved');
+    const startDate = dayjs(plan.startDate);
 
     // Check if weeks exist
     if (!plan.weeks || plan.weeks.length === 0) {
@@ -600,21 +603,33 @@ export const saveUserPlan = async (
         continue;
       }
 
+      // Calculate the start date for this week
+      const weekStartDate = startDate.add(weekIndex, "week");
+
       // Save each day in the week
       for (let dayIndex = 0; dayIndex < week.days.length; dayIndex++) {
         const day = week.days[dayIndex];
         const dayRef = doc(collection(weekRef, 'days'), day.id || `day-${dayIndex + 1}`);
+        
+        // Calculate the calendar date for this day
+        const dayDate = weekStartDate.add(dayIndex, "day").format("YYYY-MM-DD");
+
+        // Skip rest/empty days
+        const isRestDay = !day.exercises || day.exercises.length === 0;
+        
         await setDoc(dayRef, {
           label: day.label || `Day ${dayIndex + 1}`,
-          notes: day.notes || '',
+          notes: day.notes || "",
           completed: day.completed || false,
           exerciseIds: day.exerciseIds || [],
+          date: isRestDay ? null : dayDate, // null if rest, otherwise real date
+          order: dayIndex,
         });
         
         console.log(`✅ Day ${dayIndex + 1} saved`);
 
         // Save exercises for the day with full metadata
-        if (day.exercises && day.exercises.length > 0) {
+        if (!isRestDay && day.exercises.length > 0) {
           for (const exercise of day.exercises) {
             // Merge minimal present data with full metadata from exerciseMap
             const fullExercise = exerciseMap?.[exercise.id]
