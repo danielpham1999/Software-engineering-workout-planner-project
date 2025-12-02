@@ -37,17 +37,34 @@ const goals = [
     description: 'Stay active and healthy',
     emoji: '🎯',
   },
+];
+
+const experienceLevels = [
   {
-    id: 'athletic_performance',
-    title: 'Athletic Performance',
-    description: 'Peak performance training',
-    emoji: '📈',
+    id: 'beginner',
+    title: 'Beginner',
+    description: 'New to fitness training',
+    emoji: '🌱',
+  },
+  {
+    id: 'intermediate',
+    title: 'Intermediate',
+    description: '6+ months of training',
+    emoji: '💪',
+  },
+  {
+    id: 'advanced',
+    title: 'Advanced',
+    description: '2+ years of training',
+    emoji: '🔥',
   },
 ];
 
 export default function SettingsModal({ show, onClose }: SettingsModalProps) {
   const { currentUser, goal, setGoal } = useAuth();
   const [selectedGoal, setSelectedGoal] = useState<string>(goal || 'general_fitness');
+  const [selectedExperience, setSelectedExperience] = useState<string>('beginner');
+  const [initialExperience, setInitialExperience] = useState<string>('beginner');
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [showConfirmClear, setShowConfirmClear] = useState(false);
@@ -61,6 +78,31 @@ export default function SettingsModal({ show, onClose }: SettingsModalProps) {
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [changingPassword, setChangingPassword] = useState(false);
+
+   React.useEffect(() => {
+    const loadUserData = async () => {
+      if (!currentUser) return;
+      
+      try {
+        const userRef = doc(db, 'users', currentUser.uid);
+        const userDoc = await getDoc(userRef);
+        
+        if (userDoc.exists()) {
+          const userData = userDoc.data();
+          if (userData.experienceLevel) {
+            setSelectedExperience(userData.experienceLevel);
+            setInitialExperience(userData.experienceLevel);
+          }
+        }
+      } catch (error) {
+        console.error('Error loading user data:', error);
+      }
+    };
+
+    if (show) {
+      loadUserData();
+    }
+  }, [currentUser, show]);
 
   if (!show) return null;
 
@@ -83,6 +125,7 @@ export default function SettingsModal({ show, onClose }: SettingsModalProps) {
       // Update existing document
       await updateDoc(userRef, {
         goal: selectedGoal,
+        experienceLevel: selectedExperience,
         goalUpdatedAt: new Date().toISOString(),
       });
     } else {
@@ -90,6 +133,7 @@ export default function SettingsModal({ show, onClose }: SettingsModalProps) {
       await setDoc(userRef, {
         email: currentUser.email,
         goal: selectedGoal,
+        experienceLevel: selectedExperience, 
         goalUpdatedAt: new Date().toISOString(),
         createdAt: new Date().toISOString(),
         workoutsCompleted: 0,
@@ -102,7 +146,10 @@ export default function SettingsModal({ show, onClose }: SettingsModalProps) {
     // Update goal in context
     setGoal(selectedGoal);
 
-    setMessage({ type: 'success', text: 'Goal updated successfully!' });
+    // Update initial experience to new value
+    setInitialExperience(selectedExperience);
+
+    setMessage({ type: 'success', text: 'Settings updated successfully!' });
     
     // Close modal after 1.5 seconds
     setTimeout(() => {
@@ -354,6 +401,41 @@ export default function SettingsModal({ show, onClose }: SettingsModalProps) {
           </div>
 
           <div className="space-y-3">
+            <h3 className="text-lg font-semibold text-white">Experience Level</h3>
+            <p className="text-sm text-gray-400">
+              Select your current fitness experience to get appropriate workout intensity
+            </p>
+            
+            {/* Experience Level Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {experienceLevels.map((level) => (
+                <button
+                  key={level.id}
+                  onClick={() => setSelectedExperience(level.id)}
+                  className={`text-left p-4 rounded-xl border-2 transition-all ${
+                    selectedExperience === level.id
+                      ? 'bg-purple-500/20 border-purple-400/50 scale-[1.02]'
+                      : 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20'
+                  }`}
+                >
+                  <div className="flex flex-col items-center text-center gap-2">
+                    <div className="text-3xl">{level.emoji}</div>
+                    <div>
+                      <h4 className="font-semibold text-white mb-1">{level.title}</h4>
+                      <p className="text-xs text-gray-400">{level.description}</p>
+                    </div>
+                    {selectedExperience === level.id && (
+                      <div className="w-5 h-5 rounded-full bg-purple-500 flex items-center justify-center">
+                        <span className="text-white text-xs">✓</span>
+                      </div>
+                    )}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-3">
               <h3 className="text-lg font-semibold text-red-400">⚠️ Danger Zone</h3>
               <div className="bg-red-500/5 rounded-lg p-4 border-2 border-red-500/30">
                 <div className="flex items-start gap-3 mb-3">
@@ -397,14 +479,14 @@ export default function SettingsModal({ show, onClose }: SettingsModalProps) {
             </button>
             <button
               onClick={handleSaveGoal}
-              disabled={saving || selectedGoal === goal}
+              disabled={saving || (selectedGoal === goal && selectedExperience === initialExperience)}
               className={`px-6 py-2 rounded-lg font-semibold transition-all ${
-                saving || selectedGoal === goal
+                saving || (selectedGoal === goal && selectedExperience === initialExperience)
                   ? 'bg-gray-600 text-gray-400 cursor-not-allowed'
                   : 'bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white'
               }`}
             >
-              {saving ? 'Saving Goal...' : 'Save Goal Changes'}
+              {saving ? 'Saving Changes...' : 'Save Changes'}
             </button>
           </div>
         </div>
