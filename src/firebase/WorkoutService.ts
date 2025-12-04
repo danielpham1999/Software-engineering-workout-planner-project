@@ -177,6 +177,11 @@ export const fetchUserPlan = async (userId: string): Promise<WorkoutPlan | null>
   const weeksRef = collection(planDocRef, 'weeks');
   const weeksSnap = await getDocs(weeksRef);
 
+  const masterExercisesSnap = await getDocs(collection(db, 'exercises'));
+  const masterExercisesMap = new Map(
+    masterExercisesSnap.docs.map(doc => [doc.id, { id: doc.id, ...doc.data() }])
+  );
+
   const weeks: WorkoutWeek[] = [];
 
   for (const weekDoc of weeksSnap.docs) {
@@ -197,29 +202,30 @@ export const fetchUserPlan = async (userId: string): Promise<WorkoutPlan | null>
 
       const exercises: ExerciseData[] = exercisesSnap.docs.map(exDoc => {
         const data = exDoc.data();
+        const masterExercise = masterExercisesMap.get(exDoc.id) as any;
+        
         return {
           id: exDoc.id,
-          name: data.name ?? "Unnamed Exercise",
-          exerciseType: data.exerciseType ?? "Custom",
+          name: (data.name || masterExercise?.name || "Unnamed Exercise") as string,
+          exerciseType: (data.exerciseType || masterExercise?.exerciseType || "Custom") as string,
           sets: data.sets ?? 2,
           reps: data.reps ?? 6,
           duration: data.duration ?? 0,
           weight: data.weight ?? 0,
-          weightUnit: data.weightUnit ?? "lb",
-          muscleGroup: data.muscleGroup ?? ["Custom"],
-          equipment: data.equipment ?? ["Custom"],
-          instruction: data.instruction ?? "",
-          note: data.note ?? "",
+          weightUnit: (data.weightUnit ?? "lb") as "lb" | "kg",
+          muscleGroup: (data.muscleGroup || masterExercise?.muscleGroup || ["Custom"]) as string[],
+          equipment: (data.equipment || masterExercise?.equipment || ["Custom"]) as string[],
+          instruction: (data.instruction || masterExercise?.instruction || "") as string,
+          note: (data.note ?? "") as string,
         };
       });
-
 
       days.push({
         id: dayId,
         label: dayData.label,
         notes: dayData.notes,
-        date:dayData.date,
-        order:dayData.order,
+        date: dayData.date,
+        order: dayData.order,
         completed: dayData.completed,
         exercises,
       });

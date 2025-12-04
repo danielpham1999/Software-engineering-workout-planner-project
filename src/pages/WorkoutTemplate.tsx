@@ -11,6 +11,7 @@
   import { doc, getDoc, collection, getDocs } from 'firebase/firestore';
   import { db } from '../firebase';
   import { usePlan } from "../context/PlanContext";
+  import { fetchExercises } from '../firebase/WorkoutService';
 
 
 
@@ -27,7 +28,6 @@
     const navigate = useNavigate();
     const workoutId = location.state?.workoutId;
     const isNewWorkout = !workoutId;
-    const onWorkoutSaved = location.state?.onWorkoutSaved;
     const [actionTarget, setActionTarget] = useState<{ 
       type: 'exercise' | 'workout' | 'save' | 'duplicate' | 'saveChanges' ; payload: any } | null>(null)
 
@@ -88,6 +88,43 @@
 
       fetchWorkout();
     }, [workoutId, currentUser]);
+    
+    useEffect(() => {
+      const enrichExercises = async () => {
+        if (exercise.length === 0) return;
+        
+        const needsEnrichment = exercise.some(ex => 
+          !ex.name || 
+          ex.name === "Unnamed Exercise" || 
+          ex.name === "New Exercise"
+        );
+        
+        if (!needsEnrichment) return;
+        
+        try {
+          const masterExercises = await fetchExercises();
+          const masterMap = new Map(masterExercises.map(ex => [ex.id, ex]));
+          
+          const enrichedExercises = exercise.map(ex => {
+            const master = masterMap.get(ex.id);
+            return master ? {
+              ...ex,
+              name: master.name,
+              muscleGroup: ex.muscleGroup && ex.muscleGroup[0] !== "Custom" ? ex.muscleGroup : master.muscleGroup,
+              equipment: ex.equipment && ex.equipment[0] !== "Custom" ? ex.equipment : master.equipment,
+              exerciseType: ex.exerciseType !== "Custom" ? ex.exerciseType : master.exerciseType,
+              instruction: ex.instruction || master.instruction,
+            } : ex;
+          });
+          
+          setExercise(enrichedExercises);
+        } catch (error) {
+          console.error('Failed to enrich exercises:', error);
+        }
+      };
+      enrichExercises();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [exercise.length]);
 
     //handle save workout
     const handleSaveWorkout = async () => {
