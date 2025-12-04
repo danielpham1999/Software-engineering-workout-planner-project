@@ -1,0 +1,45 @@
+type User @table {
+  displayName: String!
+  email: String
+  photoUrl: String
+  createdAt: Timestamp!
+}
+
+type Exercise @table {
+  user: User
+  name: String!
+  description: String
+  targetMuscleGroups: [String]
+  createdAt: Timestamp!
+}
+
+type WorkoutRoutine @table {
+  user: User
+  name: String!
+  description: String
+  createdAt: Timestamp!
+}
+
+type RoutineExercise @table(key: ["workoutRoutine", "exercise"]) {
+  workoutRoutine: WorkoutRoutine!
+  exercise: Exercise!
+  sets: Int!
+  reps: Int!
+  order: Int!
+  targetWeight: Float
+}
+
+type WorkoutSession @table {
+  user: User
+  workoutRoutine: WorkoutRoutine
+  sessionDate: Date!
+  createdAt: Timestamp!
+}
+
+type SessionPerformance @table(key: ["workoutSession", "exercise"]) {
+  workoutSession: WorkoutSession!
+  exercise: Exercise!
+  setsPerformed: Int!
+  repsPerformed: Int!
+  weightUsed: Float
+}

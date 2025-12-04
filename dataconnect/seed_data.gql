@@ -1,0 +1,100 @@
+mutation CreateSeedData @transaction @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      displayName: "demouser1",
+      createdAt: "2024-04-26T10:00:00Z",
+      email: "demouser1@example.com",
+      photoUrl: "https://example.com/demouser1.jpg"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      displayName: "demouser2",
+      createdAt: "2024-04-26T11:00:00Z",
+      email: "demouser2@example.com",
+      photoUrl: "https://example.com/demouser2.jpg"
+    }
+  ])
+  workoutRoutine_insertMany(data: [
+    {
+      id: "650e8400-e29b-41d4-a716-446655440002",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      createdAt: "2024-04-26T12:00:00Z",
+      name: "Full Body Workout",
+      description: "A comprehensive workout routine."
+    },
+    {
+      id: "650e8400-e29b-41d4-a716-446655440003",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      createdAt: "2024-04-26T13:00:00Z",
+      name: "Cardio Blast",
+      description: "An intense cardio workout."
+    }
+  ])
+  exercise_insertMany(data: [
+    {
+      id: "750e8400-e29b-41d4-a716-446655440004",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      createdAt: "2024-04-26T14:00:00Z",
+      name: "Bench Press",
+      description: "A classic chest exercise",
+      targetMuscleGroups: ["chest", "triceps"]
+    },
+    {
+      id: "750e8400-e29b-41d4-a716-446655440005",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      createdAt: "2024-04-26T15:00:00Z",
+      name: "Running",
+      description: "A fundamental cardio exercise",
+      targetMuscleGroups: ["legs", "cardiovascular"]
+    }
+  ])
+  routineExercise_insertMany(data: [
+    {
+      workoutRoutineId: "650e8400-e29b-41d4-a716-446655440002",
+      exerciseId: "750e8400-e29b-41d4-a716-446655440004",
+      order: 1,
+      reps: 10,
+      sets: 3,
+      targetWeight: 100.0
+    },
+    {
+      workoutRoutineId: "650e8400-e29b-41d4-a716-446655440003",
+      exerciseId: "750e8400-e29b-41d4-a716-446655440005",
+      order: 1,
+      reps: 1,
+      sets: 1,
+      targetWeight: 0.0
+    }
+  ])
+  workoutSession_insertMany(data: [
+    {
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      workoutRoutineId: "650e8400-e29b-41d4-a716-446655440002",
+      createdAt: "2024-04-27T09:00:00Z",
+      sessionDate: "2024-04-27"
+    },
+    {
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      workoutRoutineId: "650e8400-e29b-41d4-a716-446655440003",
+      createdAt: "2024-04-27T10:00:00Z",
+      sessionDate: "2024-04-27"
+    }
+  ])
+  sessionPerformance_insertMany(data: [
+    {
+      workoutSessionId: "850e8400-e29b-41d4-a716-446655440006",
+      exerciseId: "750e8400-e29b-41d4-a716-446655440004",
+      repsPerformed: 10,
+      setsPerformed: 3,
+      weightUsed: 100.0
+    },
+    {
+      workoutSessionId: "850e8400-e29b-41d4-a716-446655440007",
+      exerciseId: "750e8400-e29b-41d4-a716-446655440005",
+      repsPerformed: 1,
+      setsPerformed: 1,
+      weightUsed: 0.0
+    }
+  ])
+}

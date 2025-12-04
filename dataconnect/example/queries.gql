@@ -1,0 +1,33 @@
+mutation CreateUser @auth(level: USER) {
+  user_insert(data: {
+    id_expr: "uuidV4()"
+    createdAt_expr: "request.time"
+    displayName: "New User"
+    email: "newuser@example.com"
+  })
+}
+
+query ListExercises @auth(level: USER) {
+  exercises {
+    id
+    name
+    description
+  }
+}
+
+mutation UpdateExercise($id: UUID!, $name: String) @auth(level: USER) {
+  exercise_update(
+    key: { id: $id }
+    data: {
+      name: $name
+    }
+  )
+}
+
+query ListPublicWorkoutRoutines @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  workoutRoutines {
+    id
+    name
+    description
+  }
+}
