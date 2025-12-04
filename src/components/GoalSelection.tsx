@@ -39,15 +39,6 @@ const goals = [
     bgColor: 'bg-green-500/20',
     borderColor: 'border-green-500/50',
   },
-  {
-    id: 'athletic_performance',
-    title: 'Athletic Performance',
-    description: 'Peak performance training',
-    icon: TrendingUp,
-    color: 'from-purple-500 to-violet-500',
-    bgColor: 'bg-purple-500/20',
-    borderColor: 'border-purple-500/50',
-  },
 ];
 
 const GoalSelection: React.FC = () => {

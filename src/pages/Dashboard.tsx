@@ -18,6 +18,7 @@ import CalendarTab from '../components/CalendarTab';
 import UserSchedule from '../components/UserSchedule';
 import WorkoutDayCard from '../components/WorkoutDayCard';
 import dayjs from "dayjs"
+import { getDashboardMetrics, type DashboardMetrics } from '../firebase/AnalyticsService';
 
 export default function Dashboard() {
   const { currentUser, goal}= useAuth();
@@ -32,6 +33,18 @@ export default function Dashboard() {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [todayWorkouts, setTodayWorkouts] = useState<WorkoutDay[]>([]);
   const [upcomingWorkouts, setUpcomingWorkouts] = useState<WorkoutDay[]>([]);
+  const [metrics, setMetrics] = useState<DashboardMetrics>({
+  totalVolume: 0,
+  personalRecords: 0,
+  workoutsThisWeek: 0,
+  currentStreak: 0,
+  caloriesBurned: 0,
+  activeMinutes: 0,
+  averageHeartRate: 0,
+  powerOutput: 0,
+  recoveryScore: 0,
+});
+
   
 
   useEffect(() => {
@@ -89,6 +102,20 @@ export default function Dashboard() {
     })();
   }, [currentUser]);
 
+  useEffect(() => {
+  const fetchMetrics = async () => {
+    if (!currentUser) return;
+    try {
+      const dashboardMetrics = await getDashboardMetrics(currentUser.uid);
+      setMetrics(dashboardMetrics);
+    } catch (error) {
+      console.error('Failed to fetch dashboard metrics:', error);
+    }
+  };
+  
+  fetchMetrics();
+}, [currentUser]);
+
   const handleLogout = async () => {
     try {
       await signOut(auth);
@@ -136,8 +163,28 @@ const getMetricIcon = (metric: string) => {
 };
 
 const getMetricValue = (metric: string) => {
-  // TODO: Calculate real values from Firestore
-  return '0';
+  switch (metric) {
+    case 'Total Volume':
+      return metrics.totalVolume.toLocaleString() + ' lbs';
+    case 'Personal Records':
+      return metrics.personalRecords.toString();
+    case 'Workouts This Week':
+      return metrics.workoutsThisWeek.toString();
+    case 'Streak':
+      return metrics.currentStreak.toString() + ' days';
+    case 'Calories Burned':
+      return metrics.caloriesBurned.toLocaleString() + ' cal';
+    case 'Active Minutes':
+      return metrics.activeMinutes.toLocaleString() + ' min';
+    case 'Average Heart Rate':
+      return metrics.averageHeartRate > 0 ? metrics.averageHeartRate + ' bpm' : 'N/A';
+    case 'Power Output':
+      return metrics.powerOutput.toLocaleString() + ' W';
+    case 'Recovery Score':
+      return metrics.recoveryScore + '/100';
+    default:
+      return '0';
+  }
 };
 
 const capitalizeFirstLetter = (name: string) => {
