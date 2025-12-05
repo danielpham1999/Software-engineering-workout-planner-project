@@ -9,7 +9,7 @@ interface WorkoutDayCardProps {
   day: WorkoutDay;
   weekIndex: number;
   dayIndex: number;
-  mode?: 'readonly' | 'plan';
+  mode?: 'readonly' | 'plan' | 'active';
 }
 
 const WorkoutDayCard: React.FC<WorkoutDayCardProps> = ({ day, weekIndex, dayIndex, mode = 'readonly' }) => {
@@ -44,6 +44,17 @@ const WorkoutDayCard: React.FC<WorkoutDayCardProps> = ({ day, weekIndex, dayInde
           exercises: day.exercises,
         },
       });
+    } else if (mode === 'active') {
+      //navigate from dashboard to TodayWorkout or UpcomingWorkout 
+      navigate('/workout', {
+        state: {
+          workoutId: day.id,
+          title: day.label,
+          weekIndex,
+          mode: 'active',
+          exercises: day.exercises,
+        }
+      })
     }
   };
 

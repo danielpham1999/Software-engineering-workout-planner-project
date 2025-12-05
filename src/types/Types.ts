@@ -73,6 +73,7 @@ export type WorkoutData = {
   intensity: 'Low' | 'Medium' | 'High';
   exercises: number;
   createdAt?: any;
+  completed?: boolean;
 };
 
 export type GoalType = 'weightloss' | 'musclegain' | 'endurance' | 'generalfitness' | 'athletic';

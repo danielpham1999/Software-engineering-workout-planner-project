@@ -9,7 +9,7 @@ import DeleteButton from "./DeleteButton";
 import type { ExerciseData } from "../types/Types"; 
 
 
-// Interface that WorkoutTemplate uses to track data
+// Interface that WorkoutPage uses to track data
 export interface ExerciseLogData {
   id: string;
   name: string;
@@ -34,7 +34,7 @@ const Exercise: React.FC<ExerciseProps> = ({ id, name, onRequestDelete, onLogCha
 
   const handleSetsChange = (newSets: SetInput[]) => {
     setLoggedSets(newSets);
-    // Pass the detailed set data up to the parent (WorkoutTemplate)
+    // Pass the detailed set data up to the parent (WorkoutPage)
     onLogChange({ id, name: exercise.name, sets: newSets });
   };
 

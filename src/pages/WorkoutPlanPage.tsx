@@ -9,6 +9,7 @@ import TitlePromptModal from '../components/TitlePromptModal';
 import { useLocation } from 'react-router-dom';
 import { usePlan } from "../context/PlanContext";
 import ConfirmModal from '../components/ComfirmModal';
+import dayjs from 'dayjs';
 
 
 export default function WorkoutPlanPage() {
@@ -92,7 +93,7 @@ const handleCreateNewPlan = () => {
                 <>  */}
                 {week.days.map((day, dayIndex) => (
                   <WorkoutDayCard
-                    key={day.id || dayIndex}
+                    key={day.id}
                     day={day}
                     weekIndex={weekIndex}
                     dayIndex={dayIndex}
@@ -184,11 +185,16 @@ const handleCreateNewPlan = () => {
         onClose={() => setShowTitleModal(false)}
         onConfirm={(title) => {
           setShowTitleModal(false);
+          const newDayId = crypto.randomUUID();
+          const todayDate = dayjs().format("YYYY-MM-DD"); 
+          
           navigate('/workout', {
             state: {
               title: title || 'New workout',
               weekIndex: targetWeek,
+              workoutId: newDayId,
               mode: 'plan',
+              date: todayDate,
             },
           });
         }}

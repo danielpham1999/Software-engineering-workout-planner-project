@@ -4,7 +4,7 @@ interface ConfirmModalProps {
   show: boolean,
   title?: string,
   message?: string,
-  actionType?: 'workout' | 'save' | 'duplicate' | 'exercise' | 'saveChanges' | 'savePlan' | 'saveChangesPlan' | 'deletePlan',
+  actionType?: 'workout' | 'save' | 'finishWorkout' | 'exercise' | 'saveChanges' | 'savePlan' | 'saveChangesPlan' | 'deletePlan',
   onConfirm: () => void,
   onCancel: () => void,
 }
@@ -22,7 +22,7 @@ export default function ConfirmModal ({
     switch (actionType) {
       case 'workout': return 'Delete';
       case 'exercise': return 'Delete';
-      case 'duplicate': return 'Save';
+      case 'finishWorkout': return 'Finish';
       case 'save': return 'Save';
       case 'saveChanges': return 'Save Changes';
       case 'savePlan': return 'Save Plan';
@@ -36,7 +36,7 @@ export default function ConfirmModal ({
     switch (actionType) {
       case 'workout': return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';
       case 'exercise': return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';
-      case 'duplicate': return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';
+      case 'finishWorkout': return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';
       case 'save': return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';
       case 'saveChanges': return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';
       case 'savePlan': return 'px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all font-bold text-white';

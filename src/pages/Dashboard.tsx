@@ -19,6 +19,7 @@ import UserSchedule from '../components/UserSchedule';
 import WorkoutDayCard from '../components/WorkoutDayCard';
 import dayjs from "dayjs"
 import { getDashboardMetrics, type DashboardMetrics } from '../firebase/AnalyticsService';
+import { usePlan } from '../context/PlanContext';
 
 export default function Dashboard() {
   const { currentUser, goal}= useAuth();
@@ -33,6 +34,11 @@ export default function Dashboard() {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [todayWorkouts, setTodayWorkouts] = useState<WorkoutDay[]>([]);
   const [upcomingWorkouts, setUpcomingWorkouts] = useState<WorkoutDay[]>([]);
+  
+  const { plan, setPlan } = usePlan(); 
+  const todayKey = dayjs().format("YYYY-MM-DD");  
+  const allDays: WorkoutDay[] = plan?.weeks.flatMap((w) => w.days) || [];
+  const todayPlanDay = allDays.find((d) => d.date === todayKey) || null;
   const [metrics, setMetrics] = useState<DashboardMetrics>({
   totalVolume: 0,
   personalRecords: 0,
@@ -43,9 +49,7 @@ export default function Dashboard() {
   averageHeartRate: 0,
   powerOutput: 0,
   recoveryScore: 0,
-});
-
-  
+  });
 
   useEffect(() => {
     const fetchUserProfile = async () => {
@@ -85,9 +89,9 @@ export default function Dashboard() {
       }
 
       const todayKey = dayjs().format("YYYY-MM-DD");
-      const allDays: WorkoutDay[] = plan.weeks.flatMap((w) => w.days);
+      const allDays: WorkoutDay[] = plan?.weeks.flatMap((w) => w.days) || [];
 
-      // Filter: only days with a valid date and exercises
+     // Filter: only days with a valid date and exercises
       const activeDays = allDays.filter((d) => d.date && d.exercises && d.exercises.length > 0);
 
       const today = activeDays.filter((d) => d.date === todayKey);
@@ -100,7 +104,7 @@ export default function Dashboard() {
       setTodayWorkouts(today);
       setUpcomingWorkouts(upcoming);
     })();
-  }, [currentUser]);
+  }, [currentUser, plan]);
 
   useEffect(() => {
   const fetchMetrics = async () => {
@@ -305,19 +309,25 @@ const capitalizeFirstLetter = (name: string) => {
                     Today Workout
                   </span>
                 </h3>
+
                 {todayWorkouts.length > 0 ? (
-                  <div className="grid grid-cols-1 gap-4">
-                    {todayWorkouts.map((day, idx) => (
-                      <WorkoutDayCard
-                        key={day.id ?? idx}
-                        day={day}
-                        weekIndex={0}
-                        dayIndex={idx}
-                        mode="plan"
-                      />
-                    ))}
-                  </div>
+                  todayWorkouts[0].completed ? (
+                    // case 1 finished
+                    <p className="text-green-400 font-semibold text-lg">
+                      🎉 You finished today’s workout!
+                    </p>
+                  ) : (
+                    // Case 2: Exists but not finished
+                    <WorkoutDayCard
+                      key={todayWorkouts[0].id}
+                      day={todayWorkouts[0]}
+                      weekIndex={0}  
+                      dayIndex={0}
+                      mode="active"
+                    /> 
+                  )
                 ) : (
+                    // case 3: no plan workout today
                   <div className="flex flex-col space-y-4">
                     <p className="text-gray-400">No workout scheduled today</p>
                     <div className="flex justify-center">
@@ -357,7 +367,7 @@ const capitalizeFirstLetter = (name: string) => {
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
                     {upcomingWorkouts.map((day, idx) => (
                       <WorkoutDayCard
-                        key={day.id ?? idx}
+                        key={day.id}
                         day={day}
                         weekIndex={0}
                         dayIndex={idx}
@@ -511,9 +521,18 @@ const capitalizeFirstLetter = (name: string) => {
       <PlanSelectorModal
         show={showPlanSelector}
         onClose={() => setShowPlanSelector(false)}
-        onPlanSelected={() => {
+        onPlanSelected={async() => {
           setShowPlanSelector(false);
           setHasActivePlan(true);
+
+          if (currentUser?.uid) {
+            // Fetch the plan just saved
+            const userPlan = await fetchUserPlan(currentUser.uid);
+            // Update PlanContext immediately
+            setPlan(userPlan);
+            console.log("✅ Plan context updated after choosing plan");
+          }
+
           // Optionally refresh the page or show a success message
           alert('Workout plan assigned successfully!');
         }}

@@ -10,35 +10,46 @@ export const saveWorkout = async (
   workout: WorkoutData,
   exercises: ExerciseData[]
 ): Promise<void> => {
+  // Ensure a stable ID
   const workoutId = workout.id || crypto.randomUUID();
-  const workoutRef = doc(db, 'users', userId, 'workouts', workoutId)
+  const workoutRef = doc(db, 'users', userId, 'workouts', workoutId);
 
-  // save workout summary
-  await setDoc(workoutRef, {
-    ...workout,
-    createdAt: serverTimestamp()
-  })
+  // Prepare summary with defaults and completed flag 
+  const summary = {
+    id: workoutId,
+    name: workout.name ?? 'Workout',
+    date: workout.date ?? new Date().toISOString(),
+    duration: typeof workout.duration === 'number' ? workout.duration : 0,
+    intensity: workout.intensity ?? 'Low',
+    exercises: typeof workout.exercises === 'number' ? workout.exercises : exercises.length,
+    completed: Boolean(workout.completed), //  keep completed flag
+    createdAt: serverTimestamp(),          //  ordering anchor
+  };
 
-  // save exercises as subcollection
-  const exercisesRef = collection(workoutRef, 'exerciseItems')
-  for (const exercise of exercises) {
-    const exerciseId = exercise.id || crypto.randomUUID()
-    await setDoc( doc(exercisesRef, exerciseId), {
+  // Save workout summary
+  await setDoc(workoutRef, summary);
+
+  // Save exercises as subcollection (same as before)
+  const exercisesRef = collection(workoutRef, 'exerciseItems');
+  for (const ex of exercises) {
+    const exerciseId = ex.id || crypto.randomUUID();
+    await setDoc(doc(exercisesRef, exerciseId), {
       id: exerciseId,
-      name: exercise.name,
-      muscleGroup: exercise.muscleGroup ?? ["Custom"],
-      equipment: exercise.equipment ?? ["Custom"],
-      exerciseType: exercise.exerciseType ?? "Custom",
-      instruction: exercise.instruction ?? "",
-      sets: exercise.sets ?? 1,
-      reps: exercise.reps ?? 6,
-      weight: exercise.weight ?? 0,
-      weightUnit: exercise.weightUnit ?? "lb",
-      duration: exercise.duration ?? 0,
-      note: exercise.note ?? "",
-    })
+      name: ex.name ?? 'Unnamed Exercise',
+      muscleGroup: Array.isArray(ex.muscleGroup) ? ex.muscleGroup : (ex.muscleGroup ? [ex.muscleGroup] : ['Custom']),
+      equipment: Array.isArray(ex.equipment) ? ex.equipment : (ex.equipment ? [ex.equipment] : ['Custom']),
+      exerciseType: ex.exerciseType ?? 'Custom',
+      instruction: ex.instruction ?? '',
+      sets: typeof ex.sets === 'number' ? ex.sets : 1,
+      reps: typeof ex.reps === 'number' ? ex.reps : 6,
+      weight: typeof ex.weight === 'number' ? ex.weight : 0,
+      weightUnit: ex.weightUnit ?? 'lb',
+      duration: typeof ex.duration === 'number' ? ex.duration : 0,
+      note: ex.note ?? '',
+    });
   }
-}
+};
+
 
 // Delete workout with all exercises inside
 export const deleteWorkoutWithExercises = async (userId: string, workoutId: string) => {
