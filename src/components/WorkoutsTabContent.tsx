@@ -30,7 +30,7 @@
               const workout = docSnap.data() as WorkoutData;
               const workoutId = docSnap.id;
 
-              // 🔑 Fetch exercises subcollection
+              // Fetch exercises subcollection
               const exercisesRef = collection(db, 'users', currentUser.uid, 'workouts', workoutId, 'exerciseItems');
               const exercisesSnap = await getDocs(exercisesRef);
               const exerciseItems: ExerciseData[] = exercisesSnap.docs.map(exDoc => exDoc.data() as ExerciseData);
