@@ -306,7 +306,7 @@ const capitalizeFirstLetter = (name: string) => {
                 <h3 className="flex items-center gap-2 text-2xl font-bold mb-4">
                   <span className="text-2xl">🌞</span>
                   <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                    Today Workout
+                    Today's Workout
                   </span>
                 </h3>
 
@@ -346,7 +346,7 @@ const capitalizeFirstLetter = (name: string) => {
                 <h3 className="flex items-center gap-2 text-2xl font-bold mb-4">
                   <span className="text-2xl">🍽️</span>
                   <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                    Today Meal
+                    Today's Meal
                   </span>
                 </h3>
                   <p className="text-gray-400">No meal for today yet</p>
